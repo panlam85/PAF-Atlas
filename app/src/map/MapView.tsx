@@ -8,7 +8,7 @@ import {
   setSelectedFeatureFilter,
   syncSourcesAndLayers
 } from "./layers";
-import { loadBaseStyle } from "./style";
+import { baseStyle } from "./style";
 
 type MapViewProps = {
   layers: LayersByKey | null;
@@ -94,71 +94,55 @@ export default function MapView({
       return;
     }
 
-    let destroyed = false;
-    let createdMap: Map | null = null;
+    const map = new maplibregl.Map({
+      container: containerRef.current,
+      style: baseStyle,
+      center: [23.723, 37.9745],
+      zoom: 14.2
+    });
 
-    const create = async () => {
-      const style = await loadBaseStyle(maplibregl);
-      if (destroyed || !containerRef.current) {
+    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    mapRef.current = map;
+    onMapReady(map);
+
+    map.on("click", (event) => {
+      const match = map.queryRenderedFeatures(event.point, {
+        layers: interactiveLayerIds
+      })[0];
+
+      if (!match) {
+        onFeatureSelect(null);
         return;
       }
 
-      const map = new maplibregl.Map({
-        container: containerRef.current,
-        style,
-        center: [23.723, 37.9745],
-        zoom: 14.2
-      });
+      const properties = (match.properties || {}) as Record<string, unknown>;
+      const parsedSourceIds = parseSourceIds(properties.source_ids);
 
-      map.addControl(new maplibregl.NavigationControl(), "top-right");
-      mapRef.current = map;
-      createdMap = map;
-      onMapReady(map);
-
-      map.on("click", (event) => {
-        const match = map.queryRenderedFeatures(event.point, {
-          layers: interactiveLayerIds
-        })[0];
-
-        if (!match) {
-          onFeatureSelect(null);
-          return;
+      onFeatureSelect({
+        type: "Feature",
+        geometry: match.geometry,
+        properties: {
+          ...properties,
+          id: String(properties.id ?? ""),
+          name: String(properties.name ?? ""),
+          kind: String(properties.kind ?? ""),
+          confidence: String(properties.confidence ?? "working") as AtlasFeature["properties"]["confidence"],
+          source_ids: parsedSourceIds
         }
-
-        const properties = (match.properties || {}) as Record<string, unknown>;
-        const parsedSourceIds = parseSourceIds(properties.source_ids);
-
-        onFeatureSelect({
-          type: "Feature",
-          geometry: match.geometry,
-          properties: {
-            ...properties,
-            id: String(properties.id ?? ""),
-            name: String(properties.name ?? ""),
-            kind: String(properties.kind ?? ""),
-            confidence: String(properties.confidence ?? "working") as AtlasFeature["properties"]["confidence"],
-            source_ids: parsedSourceIds
-          }
-        });
       });
+    });
 
-      interactiveLayerIds.forEach((layerId) => {
-        map.on("mouseenter", layerId, () => {
-          map.getCanvas().style.cursor = "pointer";
-        });
-        map.on("mouseleave", layerId, () => {
-          map.getCanvas().style.cursor = "";
-        });
+    interactiveLayerIds.forEach((layerId) => {
+      map.on("mouseenter", layerId, () => {
+        map.getCanvas().style.cursor = "pointer";
       });
-    };
-
-    create().catch((error) => {
-      console.error("Failed to initialize map view:", error);
+      map.on("mouseleave", layerId, () => {
+        map.getCanvas().style.cursor = "";
+      });
     });
 
     return () => {
-      destroyed = true;
-      createdMap?.remove();
+      map.remove();
       mapRef.current = null;
     };
   }, [onFeatureSelect, onMapReady]);

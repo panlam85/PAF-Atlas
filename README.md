@@ -61,16 +61,8 @@ Every feature in every layer must include:
 
 - Data normalization and schema enforcement are in place.
 - App scaffold, layer rendering, feature panel with citations, confidence legend, and guided-tour controls are implemented.
-- PMTiles basemap integration is implemented with automatic fallback to Carto Positron when `app/public/tiles/attica-basemap.pmtiles` is missing.
-
-## PMTiles basemap setup
-
-1. Place `attica-basemap.pmtiles` at:
-   - `app/public/tiles/attica-basemap.pmtiles`
-2. Start the app:
-   - `cd app`
-   - `npm run dev`
-3. If the PMTiles file or metadata is unavailable, the app falls back to Carto Positron automatically.
+- Day 2 baseline uses hosted Carto Positron as the basemap.
+- PMTiles basemap is intentionally deferred to Phase 2.
 
 ## Deploy (static)
 

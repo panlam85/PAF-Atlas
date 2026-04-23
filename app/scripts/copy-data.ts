@@ -8,9 +8,7 @@ const destDir = path.join(appRoot, "public", "data");
 
 async function main() {
   await fs.mkdir(destDir, { recursive: true });
-  const layerFiles = (await fs.readdir(srcLayersDir)).filter((name) =>
-    name.endsWith(".geojson")
-  );
+  const layerFiles = (await fs.readdir(srcLayersDir)).filter((name) => name.endsWith(".geojson"));
 
   for (const fileName of layerFiles) {
     await fs.copyFile(path.join(srcLayersDir, fileName), path.join(destDir, fileName));

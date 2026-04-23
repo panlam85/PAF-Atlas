@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite",
     "predev": "npm run copy-data",
-    "copy-data": "node scripts/copy-data.mjs",
-    "validate-data": "node scripts/validate-data.mjs",
+    "copy-data": "node --experimental-strip-types scripts/copy-data.ts",
+    "validate-data": "node --experimental-strip-types scripts/validate-data.ts",
     "prebuild": "npm run copy-data && npm run validate-data",
     "build": "vite build",
     "preview": "vite preview",
@@ -17,7 +17,6 @@
     "ajv": "^8.17.1",
     "maplibre-gl": "^4.7.1",
     "papaparse": "^5.4.1",
-    "pmtiles": "^3.2.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.1"
