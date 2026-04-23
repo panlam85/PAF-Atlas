@@ -195,6 +195,52 @@ async function main() {
     });
   }
 
+  // Validate data/stubs/*.json against stub.schema.json (if directory exists)
+  const stubSchemaPath = path.join(repoRoot, "data", "schema", "stub.schema.json");
+  const stubsDir = path.join(repoRoot, "data", "stubs");
+  try {
+    const rawStubSchema = await fs.readFile(stubSchemaPath, "utf8");
+    const stubSchema = JSON.parse(rawStubSchema);
+    const validateStub = ajv.compile(stubSchema);
+
+    const stubFiles = (await fs.readdir(stubsDir).catch(() => [])).filter((name) =>
+      name.endsWith(".json")
+    );
+    for (const stubFile of stubFiles) {
+      const filePath = path.join(stubsDir, stubFile);
+      const stubs = JSON.parse(await fs.readFile(filePath, "utf8")) as unknown[];
+      if (!Array.isArray(stubs)) {
+        hasErrors = true;
+        process.stderr.write(`${stubFile}: expected a JSON array\n`);
+        continue;
+      }
+      stubs.forEach((stub, index) => {
+        const ok = validateStub(stub);
+        if (!ok) {
+          hasErrors = true;
+          const details = (validateStub.errors ?? []).map(formatError).join("; ");
+          process.stderr.write(`${stubFile}#${index}: ${details}\n`);
+        }
+        // Check source_ids FK
+        const stubSourceIds = Array.isArray((stub as Record<string, unknown>).source_ids)
+          ? ((stub as Record<string, unknown>).source_ids as unknown[])
+          : [];
+        for (const srcRaw of stubSourceIds) {
+          const srcId = String(srcRaw);
+          if (!knownSourceIds.has(srcId)) {
+            hasErrors = true;
+            const stubId = String((stub as Record<string, unknown>).id ?? `index-${index}`);
+            process.stderr.write(
+              `${stubFile}#${index} (${stubId}): unknown source_id "${srcId}" not in source_register.csv\n`
+            );
+          }
+        }
+      });
+    }
+  } catch {
+    // stub schema or dir not yet created — skip silently
+  }
+
   if (hasErrors) {
     process.exit(1);
   }

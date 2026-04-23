@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://periklean-athens.local/schema/stub.json",
+  "title": "Periklean Athens Feature Stub (geometry pending)",
+  "type": "object",
+  "required": ["id", "name", "kind", "confidence", "source_ids"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low", "working"]
+    },
+    "evidence_level": {
+      "enum": ["attested", "located", "identified", "conjectural"]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "region": {
+      "type": "string"
+    },
+    "part_of": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "period": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "confidence": { "not": { "const": "working" } } }
+      },
+      "then": {
+        "properties": { "source_ids": { "minItems": 1 } }
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://periklean-athens.local/schema/relation.json",
+  "title": "Attica Historical Topological Relation",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "id",
+    "subject_id",
+    "predicate",
+    "object_id",
+    "confidence",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "predicate": {
+      "enum": [
+        "near",
+        "adjacent_to",
+        "between",
+        "inside",
+        "outside",
+        "north_of",
+        "south_of",
+        "east_of",
+        "west_of",
+        "northwest_of",
+        "southeast_of",
+        "passes_through",
+        "runs_along",
+        "starts_at",
+        "leads_to",
+        "route_to",
+        "crosses",
+        "fed_by",
+        "parallel_to",
+        "part_of",
+        "contains",
+        "divides",
+        "located_in"
+      ]
+    },
+    "predicate_detail": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "object_id": {
+      "type": "string"
+    },
+    "qualifier": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string"
+    },
+    "date_range_bce": {
+      "type": "object",
+      "properties": {
+        "start": { "type": "integer" },
+        "end": { "type": "integer" }
+      }
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low", "working"]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "citation_note": {
+      "type": "string"
+    },
+    "implementation_note": {
+      "type": "string"
+    },
+    "provenance_phase": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "geometry_status": {
+      "enum": [
+        "relation_only",
+        "point_anchor",
+        "polygon_needed",
+        "route_corridor",
+        "hydrology_line",
+        "gazetteer_point",
+        "island_polygon",
+        "missing",
+        "needs_archaeological_crosscheck"
+      ]
+    }
+  }
+}

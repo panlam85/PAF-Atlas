@@ -46,7 +46,8 @@
             "camera_point",
             "stream",
             "terrain",
-            "zone"
+            "zone",
+            "civic_space"
           ]
         },
         "confidence": { "enum": ["high", "medium", "low", "working"] },
@@ -70,7 +71,11 @@
         },
         "part_of": { "type": "string" },
         "notes": { "type": "string" },
-        "period": { "type": "string" }
+        "period": { "type": "string" },
+        "vertex_status": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
       },
       "allOf": [
         {
