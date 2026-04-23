@@ -3,6 +3,7 @@ import type { LayerVisibility, ThematicLayerKey } from "../data/types";
 const labels: Record<ThematicLayerKey, string> = {
   settlements: "Settlements",
   sanctuaries: "Sanctuaries",
+  culture: "Culture",
   defense: "Defense",
   infrastructure: "Infrastructure",
   funerary: "Funerary",

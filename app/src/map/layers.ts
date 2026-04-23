@@ -118,6 +118,19 @@ const layerConfigs: LayerConfig[] = [
     }
   },
   {
+    key: "culture",
+    sourceId: "culture",
+    layerId: "culture-circle",
+    type: "circle",
+    paint: {
+      "circle-color": "#b8860b",
+      "circle-radius": 6,
+      "circle-opacity": confidenceOpacity,
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 1.5
+    }
+  },
+  {
     key: "battlefields",
     sourceId: "battlefields",
     layerId: "battlefields-fill",
@@ -155,6 +168,7 @@ const SANCTUARIES_CLUSTER_COUNT_LAYER = "sanctuaries-cluster-count";
 export const interactiveLayerIds = [
   SETTLEMENTS_LAYER,
   SANCTUARIES_LAYER,
+  "culture-circle",
   "defense-line",
   "funerary-circle",
   "infrastructure-circle",
@@ -353,6 +367,7 @@ export function syncSourcesAndLayers(map: Map, layers: LayersByKey, visibility: 
   upsertSource(map, "sanctuaries", layers.sanctuaries, true);
 
   // Non-clustered thematic sources
+  upsertSource(map, "culture", layers.culture);
   upsertSource(map, "defense", layers.defense);
   upsertSource(map, "infrastructure", layers.infrastructure);
   upsertSource(map, "funerary", layers.funerary);

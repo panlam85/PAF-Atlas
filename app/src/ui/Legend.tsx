@@ -22,6 +22,10 @@ export default function Legend() {
         <span className="swatch anchors" />
         <span>Anchors</span>
       </div>
+      <div className="legend-item">
+        <span className="swatch culture" />
+        <span>Culture (theatres / odeons / gymnasia)</span>
+      </div>
       <div className="confidence-ramp">
         <div>
           <span className="opacity-box high" /> High (1.0)

@@ -7,6 +7,7 @@ export type EvidenceLevel = "attested" | "located" | "identified" | "conjectural
 export type LayerKey =
   | "settlements"
   | "sanctuaries"
+  | "culture"
   | "defense"
   | "infrastructure"
   | "funerary"
@@ -21,6 +22,7 @@ export type LayerKey =
 export type ThematicLayerKey =
   | "settlements"
   | "sanctuaries"
+  | "culture"
   | "defense"
   | "infrastructure"
   | "funerary"

@@ -14,6 +14,7 @@ const MapView = lazy(() => import("./map/MapView"));
 const initialVisibility: LayerVisibility = {
   settlements: true,
   sanctuaries: true,
+  culture: true,
   defense: true,
   infrastructure: true,
   funerary: true,

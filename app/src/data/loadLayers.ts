@@ -3,6 +3,7 @@ import type { AtlasFeatureCollection, LayerKey, LayersByKey } from "./types";
 const layerFiles: Record<LayerKey, string> = {
   settlements: "settlements.geojson",
   sanctuaries: "sanctuaries.geojson",
+  culture: "culture.geojson",
   defense: "defense.geojson",
   infrastructure: "infrastructure.geojson",
   funerary: "funerary.geojson",
