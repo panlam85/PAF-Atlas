@@ -49,6 +49,21 @@ async function main() {
 
   let hasErrors = false;
 
+  // Collect all feature IDs for part_of reference checking
+  const allFeatureIds = new Set<string>();
+  for (const layerFile of layerFiles) {
+    const filePath = path.join(layersDir, layerFile);
+    const collection = JSON.parse(await fs.readFile(filePath, "utf8")) as FeatureCollection;
+    if (collection && Array.isArray(collection.features)) {
+      for (const feature of collection.features) {
+        const id = feature.properties?.id;
+        if (typeof id === "string" && id) {
+          allFeatureIds.add(id);
+        }
+      }
+    }
+  }
+
   for (const layerFile of layerFiles) {
     const filePath = path.join(layersDir, layerFile);
     const collection = JSON.parse(await fs.readFile(filePath, "utf8")) as FeatureCollection;
@@ -81,6 +96,15 @@ async function main() {
             `${layerFile}#${index} (${featureId}): unknown source_id "${sourceId}" not found in data/source_register.csv\n`
           );
         }
+      }
+
+      // Warn (not error) on unresolved part_of references
+      const partOf = feature.properties?.part_of;
+      if (typeof partOf === "string" && partOf && !allFeatureIds.has(partOf)) {
+        const featureId = String(feature.properties?.id ?? `index-${index}`);
+        process.stderr.write(
+          `WARN ${layerFile}#${index} (${featureId}): part_of "${partOf}" does not resolve to a known feature_id\n`
+        );
       }
     });
   }

@@ -9,16 +9,63 @@
     "geometry": { "type": "object" },
     "properties": {
       "type": "object",
-      "required": ["id", "name", "kind", "confidence", "source_ids"],
+      "required": ["id", "name", "kind", "confidence", "evidence_level", "source_ids"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
         "name": { "type": "string", "minLength": 1 },
-        "kind": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": [
+            "anchor",
+            "building",
+            "gate",
+            "road",
+            "sanctuary",
+            "wall",
+            "urban_centre",
+            "polis",
+            "deme",
+            "temple",
+            "theatre",
+            "fortress",
+            "harbour",
+            "cemetery",
+            "mining_district",
+            "mine_shaft",
+            "washery",
+            "quarry",
+            "aqueduct",
+            "river",
+            "spring",
+            "horos",
+            "boundary_marker",
+            "battlefield",
+            "camera_path",
+            "camera_point",
+            "stream",
+            "terrain",
+            "zone"
+          ]
+        },
         "confidence": { "enum": ["high", "medium", "low", "working"] },
+        "evidence_level": { "enum": ["attested", "located", "identified", "conjectural"] },
         "source_ids": {
           "type": "array",
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
         },
+        "region": {
+          "enum": [
+            "urban_Athens",
+            "Piraeus",
+            "Mesogeia",
+            "Paralia",
+            "Diakria",
+            "Trikomia",
+            "Thriasian_plain",
+            "Oropia",
+            "Laureotike"
+          ]
+        },
+        "part_of": { "type": "string" },
         "notes": { "type": "string" },
         "period": { "type": "string" }
       },
