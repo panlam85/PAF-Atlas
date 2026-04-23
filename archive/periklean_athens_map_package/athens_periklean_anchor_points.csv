@@ -1,0 +1,10 @@
+name,lat,lon,x_m,y_m,confidence,source
+Acropolis_centre,37.97195,23.72684,336.59,-227.95,high,ToposText Acropolis
+Propylaia,37.97176,23.72522,194.59,-249.08,high,ToposText Propylaia
+Pnyx,37.9715,23.7193,-324.32,-277.99,high,ToposText Pnyx
+Nymphs_Hill,37.9734,23.71822,-418.99,-66.72,high,ToposText Nymphs Hill
+Kerameikos_centre,37.9781,23.7188,-368.15,455.9,medium,ToposText Kerameis
+Rundbau_tumulus,37.97853,23.71806,-433.01,503.71,high,ToposText Rundbau tumulus
+South_Stoa_Agora,37.9741,23.72346,40.32,11.12,high,ToposText South Stoa
+Southeast_Temple_Agora,37.974061,23.724221,107.03,6.78,high,ToposText Southeast Temple
+Eridanos_visible,37.9784,23.7182,-420.74,489.26,high,ToposText Eridanos

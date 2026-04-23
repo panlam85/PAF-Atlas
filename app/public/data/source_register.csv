@@ -1,0 +1,15 @@
+source_id,source_name,citation,url,type
+topos-acropolis,ToposText Acropolis,"ToposText entry: Acropolis",https://topostext.org/search?q=Acropolis,web
+topos-propylaia,ToposText Propylaia,"ToposText entry: Propylaia",https://topostext.org/search?q=Propylaia,web
+topos-pnyx,ToposText Pnyx,"ToposText entry: Pnyx",https://topostext.org/search?q=Pnyx,web
+topos-nymphs-hill,ToposText Nymphs Hill,"ToposText entry: Nymphs Hill",https://topostext.org/search?q=Nymphs%20Hill,web
+topos-kerameis,ToposText Kerameis,"ToposText entry: Kerameis",https://topostext.org/search?q=Kerameis,web
+topos-rundbau-tumulus,ToposText Rundbau tumulus,"ToposText entry: Rundbau tumulus",https://topostext.org/search?q=Rundbau%20tumulus,web
+topos-south-stoa,ToposText South Stoa,"ToposText entry: South Stoa",https://topostext.org/search?q=South%20Stoa,web
+topos-southeast-temple,ToposText Southeast Temple,"ToposText entry: Southeast Temple",https://topostext.org/search?q=Southeast%20Temple,web
+topos-eridanos,ToposText Eridanos,"ToposText entry: Eridanos",https://topostext.org/search?q=Eridanos,web
+ascsa-agora,ASCSA Athenian Agora,"American School overview of the Agora",https://www.ascsa.edu.gr/excavations/athenian-agora,web
+kerameikos-guide-pdf,Kerameikos site guide PDF,"Kerameikos guide: Dipylon, Sacred Gate, Eridanos context",https://etickets.tap.gr/webengines/images/places/000000003/keramikos_en.pdf,web
+theocharaki-2011,Theocharaki 2011 Hesperia,"Theocharaki, A.M. (2011). The Ancient Circuit Wall of Athens. Hesperia 80(1).",https://www.ascsa.edu.gr/uploads/media/hesperia/hesp.80.1.0071.pdf,journal
+pnyx-case-study-pdf,Pnyx case study PDF,"Pnyx location and elevation case study",https://web.astronomicalheritage.org/images/astronomicalheritage.org/thematic-study/ch09cs1.pdf,web
+working-package-notes,Existing working package source notes,"Prior internal reconstruction notes from working package",local package,local

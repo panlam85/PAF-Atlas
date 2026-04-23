@@ -1,0 +1,9 @@
+layer_name,geometry_type,description,confidence_profile
+anchors_points,Point,Control points for major landmarks and reference features,high to medium
+terrain_polygons,Polygon,Generalized landforms and urban basins/plateaus,medium to low-medium
+hydrology_lines,LineString,Working reconstructed Eridanos alignment in target zone,medium
+roads_lines,LineString,Sacred Way and Panathenaic Way target-area routes,medium
+walls_lines,LineString,"Schematic Themistoklean wall line, west/northwest sector",medium-low
+camera_path_line,LineString,Primary image-generation movement corridor,working
+camera_path_points_1m,Point,Generated 1m increments for stable sequential camera positions,derived
+confidence_zones,Polygon,Confidence-coded areas for later modeling discipline,mixed

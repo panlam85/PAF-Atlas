@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://periklean-athens.local/schema/source.json",
+  "title": "Periklean Athens Source Register Row",
+  "type": "object",
+  "required": ["source_id", "source_name", "citation", "url", "type"],
+  "properties": {
+    "source_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "source_name": { "type": "string", "minLength": 1 },
+    "citation": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "minLength": 1 }
+  }
+}

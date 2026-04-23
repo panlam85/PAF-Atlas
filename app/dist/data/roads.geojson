@@ -1,0 +1,102 @@
+{
+  "type": "FeatureCollection",
+  "name": "roads_lines",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sacred Way / Eleusinian road (westbound)",
+        "kind": "road",
+        "confidence": "medium",
+        "provenance": "Kerameikos guide; relation of Sacred Gate to Eridanos and Eleusis road",
+        "road_class": "sacred_way",
+        "id": "sacred-way-eleusinian-road-westbound",
+        "source_ids": [
+          "kerameikos-guide-pdf",
+          "ascsa-agora"
+        ],
+        "period": "Periklean_5C_BCE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7235,
+            37.97485
+          ],
+          [
+            23.7218,
+            37.9758
+          ],
+          [
+            23.7198,
+            37.9771
+          ],
+          [
+            23.7185,
+            37.9779
+          ],
+          [
+            23.7173,
+            37.9786
+          ],
+          [
+            23.7158,
+            37.9793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Panathenaic Way (target area)",
+        "kind": "road",
+        "confidence": "medium",
+        "provenance": "Kerameikos guide and Agora ca. 400 BCE plan",
+        "road_class": "panathenaic_way",
+        "id": "panathenaic-way-target-area",
+        "source_ids": [
+          "kerameikos-guide-pdf",
+          "ascsa-agora"
+        ],
+        "period": "Periklean_5C_BCE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7189,
+            37.9781
+          ],
+          [
+            23.7202,
+            37.9772
+          ],
+          [
+            23.7216,
+            37.9763
+          ],
+          [
+            23.7229,
+            37.9755
+          ],
+          [
+            23.7241,
+            37.9748
+          ],
+          [
+            23.7251,
+            37.9739
+          ]
+        ]
+      }
+    }
+  ]
+}

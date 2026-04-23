@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "name": "hydrology_lines",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Eridanos stream (reconstructed classical course in target area)",
+        "kind": "stream",
+        "confidence": "medium",
+        "provenance": "based on Kerameikos guide, Agora plan, ToposText Eridanos point, and archaeological descriptions of the course through Agora and Kerameikos",
+        "water_class": "stream_reconstructed",
+        "flow_note": "Treat as small stream/valley feature, not broad scenic river.",
+        "id": "eridanos-stream-reconstructed-classical-course-in-target-area",
+        "source_ids": [
+          "kerameikos-guide-pdf",
+          "topos-eridanos"
+        ],
+        "period": "Periklean_5C_BCE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7268,
+            37.9752
+          ],
+          [
+            23.7256,
+            37.9751
+          ],
+          [
+            23.7246,
+            37.97505
+          ],
+          [
+            23.7234,
+            37.975
+          ],
+          [
+            23.7223,
+            37.9752
+          ],
+          [
+            23.7212,
+            37.9758
+          ],
+          [
+            23.7202,
+            37.9766
+          ],
+          [
+            23.7192,
+            37.9773
+          ],
+          [
+            23.7182,
+            37.9784
+          ],
+          [
+            23.7176,
+            37.979
+          ]
+        ]
+      }
+    }
+  ]
+}

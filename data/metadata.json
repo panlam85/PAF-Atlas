@@ -1,0 +1,17 @@
+{
+  "title": "Periklean Athens GIS Basemap (working archaeological/topographic package)",
+  "crs": "EPSG:32634",
+  "spatial_reference_note": "Projected in WGS 84 / UTM zone 34N for metric pathing.",
+  "scope": "Western and northwestern approach to the Acropolis with Agora-Kerameikos-Eridanos focus.",
+  "honesty_note": "This is a research-grade working basemap with explicit confidence levels, not a house-by-house definitive reconstruction of all Athens ca. 450 BCE.",
+  "layers": {
+    "anchors_points": "Key control points for Acropolis, Pnyx, Agora/Kerameikos references and visible Eridanos control.",
+    "terrain_polygons": "Generalized topographic masses and urban zones.",
+    "hydrology_lines": "Reconstructed Eridanos line in the target area.",
+    "roads_lines": "Sacred Way and Panathenaic Way target-area working alignments.",
+    "walls_lines": "Schematic western/northwestern Themistoklean wall line.",
+    "camera_path_line": "Single primary route from Eridanos/Kerameikos side toward Acropolis.",
+    "camera_path_points_1m": "Generated 1 m increments along the camera path.",
+    "confidence_zones": "Per-feature confidence coding."
+  }
+}

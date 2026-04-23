@@ -1,0 +1,648 @@
+{
+  "type": "FeatureCollection",
+  "name": "periklean_athens_working_map",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acropolis_centre",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Acropolis"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72684,
+          37.97195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Propylaia",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Propylaia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72522,
+          37.97176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pnyx",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Pnyx"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7193,
+          37.9715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nymphs_Hill",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Nymphs Hill"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.71822,
+          37.9734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kerameikos_centre",
+        "kind": "anchor",
+        "confidence": "medium",
+        "source": "ToposText Kerameis"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7188,
+          37.9781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rundbau_tumulus",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Rundbau tumulus"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.71806,
+          37.97853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "South_Stoa_Agora",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText South Stoa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72346,
+          37.9741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Southeast_Temple_Agora",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Southeast Temple"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.724221,
+          37.974061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Eridanos_visible",
+        "kind": "anchor",
+        "confidence": "high",
+        "source": "ToposText Eridanos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7182,
+          37.9784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acropolis plateau",
+        "kind": "polygon",
+        "confidence": "medium",
+        "provenance": "schematic from modern Acropolis footprint anchored to ToposText Acropolis/Propylaia and standard site plans"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.7247,
+              37.97255
+            ],
+            [
+              23.7261,
+              37.97285
+            ],
+            [
+              23.72765,
+              37.97255
+            ],
+            [
+              23.7282,
+              37.97155
+            ],
+            [
+              23.72755,
+              37.97095
+            ],
+            [
+              23.7253,
+              37.97088
+            ],
+            [
+              23.72445,
+              37.9712
+            ],
+            [
+              23.7247,
+              37.97255
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Agora core (ca. 5th c. BCE)",
+        "kind": "polygon",
+        "confidence": "medium",
+        "provenance": "schematic from ASCSA Agora plan ca. 400 B.C."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.7221,
+              37.9754
+            ],
+            [
+              23.7249,
+              37.97545
+            ],
+            [
+              23.7254,
+              37.9749
+            ],
+            [
+              23.72465,
+              37.97385
+            ],
+            [
+              23.723,
+              37.97345
+            ],
+            [
+              23.7219,
+              37.97355
+            ],
+            [
+              23.7221,
+              37.9754
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kerameikos / Dipylon-Sacred Gate zone",
+        "kind": "polygon",
+        "confidence": "medium",
+        "provenance": "schematic from Kerameikos guide plan"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.7175,
+              37.979
+            ],
+            [
+              23.7195,
+              37.9791
+            ],
+            [
+              23.7201,
+              37.9783
+            ],
+            [
+              23.7196,
+              37.9773
+            ],
+            [
+              23.7177,
+              37.9772
+            ],
+            [
+              23.7172,
+              37.9779
+            ],
+            [
+              23.7175,
+              37.979
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Areopagus",
+        "kind": "polygon",
+        "confidence": "low-medium",
+        "provenance": "schematic topographic hill outline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.7245,
+              37.973
+            ],
+            [
+              23.7254,
+              37.9732
+            ],
+            [
+              23.726,
+              37.9729
+            ],
+            [
+              23.7255,
+              37.9723
+            ],
+            [
+              23.7248,
+              37.97235
+            ],
+            [
+              23.7245,
+              37.973
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pnyx hill",
+        "kind": "polygon",
+        "confidence": "medium",
+        "provenance": "schematic hill footprint anchored to ToposText Pnyx"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.7184,
+              37.9728
+            ],
+            [
+              23.7204,
+              37.973
+            ],
+            [
+              23.7213,
+              37.9715
+            ],
+            [
+              23.7191,
+              37.9706
+            ],
+            [
+              23.7179,
+              37.9712
+            ],
+            [
+              23.7184,
+              37.9728
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hill of the Nymphs",
+        "kind": "polygon",
+        "confidence": "medium",
+        "provenance": "schematic hill footprint anchored to ToposText Nymphs Hill"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.7175,
+              37.9741
+            ],
+            [
+              23.719,
+              37.9742
+            ],
+            [
+              23.7192,
+              37.9731
+            ],
+            [
+              23.71795,
+              37.97285
+            ],
+            [
+              23.7175,
+              37.9741
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Eridanos stream (reconstructed classical course in target area)",
+        "kind": "line",
+        "confidence": "medium",
+        "provenance": "based on Kerameikos guide, Agora plan, ToposText Eridanos point, and archaeological descriptions of the course through Agora and Kerameikos"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7268,
+            37.9752
+          ],
+          [
+            23.7256,
+            37.9751
+          ],
+          [
+            23.7246,
+            37.97505
+          ],
+          [
+            23.7234,
+            37.975
+          ],
+          [
+            23.7223,
+            37.9752
+          ],
+          [
+            23.7212,
+            37.9758
+          ],
+          [
+            23.7202,
+            37.9766
+          ],
+          [
+            23.7192,
+            37.9773
+          ],
+          [
+            23.7182,
+            37.9784
+          ],
+          [
+            23.7176,
+            37.979
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sacred Way / Eleusinian road (westbound)",
+        "kind": "line",
+        "confidence": "medium",
+        "provenance": "Kerameikos guide; relation of Sacred Gate to Eridanos and Eleusis road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7235,
+            37.97485
+          ],
+          [
+            23.7218,
+            37.9758
+          ],
+          [
+            23.7198,
+            37.9771
+          ],
+          [
+            23.7185,
+            37.9779
+          ],
+          [
+            23.7173,
+            37.9786
+          ],
+          [
+            23.7158,
+            37.9793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Panathenaic Way (target area)",
+        "kind": "line",
+        "confidence": "medium",
+        "provenance": "Kerameikos guide and Agora ca. 400 BCE plan"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7189,
+            37.9781
+          ],
+          [
+            23.7202,
+            37.9772
+          ],
+          [
+            23.7216,
+            37.9763
+          ],
+          [
+            23.7229,
+            37.9755
+          ],
+          [
+            23.7241,
+            37.9748
+          ],
+          [
+            23.7251,
+            37.9739
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Themistoklean wall (western and northwestern sector, schematic)",
+        "kind": "line",
+        "confidence": "medium-low",
+        "provenance": "generalized from Theocharaki 2011 map plus textual description; working topographic guide, not trench-level line"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7194,
+            37.97885
+          ],
+          [
+            23.7199,
+            37.97815
+          ],
+          [
+            23.7192,
+            37.9777
+          ],
+          [
+            23.7182,
+            37.977
+          ],
+          [
+            23.7178,
+            37.9761
+          ],
+          [
+            23.7176,
+            37.9749
+          ],
+          [
+            23.7174,
+            37.9739
+          ],
+          [
+            23.7178,
+            37.9728
+          ],
+          [
+            23.7182,
+            37.9718
+          ],
+          [
+            23.719,
+            37.9709
+          ],
+          [
+            23.7206,
+            37.9705
+          ],
+          [
+            23.7221,
+            37.97055
+          ],
+          [
+            23.7238,
+            37.971
+          ],
+          [
+            23.7246,
+            37.97155
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Proposed camera path: Eridanos to Acropolis NW approach",
+        "kind": "line",
+        "confidence": "working",
+        "provenance": "derived for scene continuity from historically plausible movement between Kerameikos/Agora and Acropolis NW foot"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7183,
+            37.97815
+          ],
+          [
+            23.719,
+            37.9777
+          ],
+          [
+            23.72,
+            37.9769
+          ],
+          [
+            23.7213,
+            37.9761
+          ],
+          [
+            23.7226,
+            37.9752
+          ],
+          [
+            23.7237,
+            37.9744
+          ],
+          [
+            23.7247,
+            37.9735
+          ],
+          [
+            23.7257,
+            37.9727
+          ]
+        ]
+      }
+    }
+  ]
+}

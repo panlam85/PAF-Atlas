@@ -1,0 +1,26 @@
+source_id,source_name,citation,url,type
+topos-acropolis,ToposText Acropolis,"ToposText entry: Acropolis",https://topostext.org/search?q=Acropolis,web
+topos-propylaia,ToposText Propylaia,"ToposText entry: Propylaia",https://topostext.org/search?q=Propylaia,web
+topos-pnyx,ToposText Pnyx,"ToposText entry: Pnyx",https://topostext.org/search?q=Pnyx,web
+topos-nymphs-hill,ToposText Nymphs Hill,"ToposText entry: Nymphs Hill",https://topostext.org/search?q=Nymphs%20Hill,web
+topos-kerameis,ToposText Kerameis,"ToposText entry: Kerameis",https://topostext.org/search?q=Kerameis,web
+topos-rundbau-tumulus,ToposText Rundbau tumulus,"ToposText entry: Rundbau tumulus",https://topostext.org/search?q=Rundbau%20tumulus,web
+topos-south-stoa,ToposText South Stoa,"ToposText entry: South Stoa",https://topostext.org/search?q=South%20Stoa,web
+topos-southeast-temple,ToposText Southeast Temple,"ToposText entry: Southeast Temple",https://topostext.org/search?q=Southeast%20Temple,web
+topos-eridanos,ToposText Eridanos,"ToposText entry: Eridanos",https://topostext.org/search?q=Eridanos,web
+ascsa-agora,ASCSA Athenian Agora,"American School overview of the Agora",https://www.ascsa.edu.gr/excavations/athenian-agora,web
+kerameikos-guide-pdf,Kerameikos site guide PDF,"Kerameikos guide: Dipylon, Sacred Gate, Eridanos context",https://etickets.tap.gr/webengines/images/places/000000003/keramikos_en.pdf,web
+theocharaki-2011,Theocharaki 2011 Hesperia,"Theocharaki, A.M. (2011). The Ancient Circuit Wall of Athens. Hesperia 80(1).",https://www.ascsa.edu.gr/uploads/media/hesperia/hesp.80.1.0071.pdf,journal
+pnyx-case-study-pdf,Pnyx case study PDF,"Pnyx location and elevation case study",https://web.astronomicalheritage.org/images/astronomicalheritage.org/thematic-study/ch09cs1.pdf,web
+working-package-notes,Existing working package source notes,"Prior internal reconstruction notes from working package",local package,local
+theocharaki-costaki-2022,Theocharaki & Costaki 2022 Mapping Ancient Athens,"Theocharaki, A.M. & Costaki, L. (2022). Mapping Ancient Athens: A Digital Map. Athens.",https://books.google.com/books?id=F8SdEAAAQBAJ,book
+piccoli-2018,Piccoli 2018 Visualizing Cityscapes,"Piccoli, C. (2018). Visualizing Cityscapes of Classical Antiquity. Leiden University (PhD).",https://scholarlypublications.universiteitleiden.nl/access/item:2952438/download,thesis
+nevett-2011,Nevett 2011 Female Topography,"Nevett, L.C. (2011). Towards a Female Topography of the Ancient Greek City. Gender & History.",https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0424.2011.01658.x,journal
+martin-mcauliffe-2012,Martin-Mcauliffe 2012 Framing Victory,"Martin-Mcauliffe, S.L. (2012). Framing Victory: Salamis, the Athenian Acropolis, and the Agora. JSAH 71(3).",https://online.ucpress.edu/jsah/article-abstract/71/3/332/46312,journal
+alexander-2006,Alexander 2006 Ancient City of Athens,"Alexander, C.J. (2006). The Ancient City of Athens.",https://www.jstor.org/stable/25068317,journal
+goette-2012,Goette 2012 Archaeological Guide,"Goette, H.R. (2012). Athens, Attica and the Megarid: An Archaeological Guide. Routledge.",https://api.taylorfrancis.com/content/books/mono/download?identifierName=doi&identifierValue=10.4324/9780203458815&type=googlepdf,book
+rhodes-1995,Rhodes 1995 Architecture and Meaning,"Rhodes, R.F. (1995). Architecture and Meaning on the Athenian Acropolis. Cambridge UP.",https://books.google.com/books?id=EXwSypNDFlUC,book
+dueck-2020,Dueck 2020 Illiterate Geography,"Dueck, D. (2020). Illiterate Geography in Classical Athens and Rome. Routledge.",https://api.taylorfrancis.com/content/books/mono/download?identifierName=doi&identifierValue=10.4324/9781003014737&type=googlepdf,book
+talbert-2023,Talbert et al. 2023 Atlas of Classical History,"Talbert, R. et al. (2023). Atlas of Classical History.",https://books.google.com/books?id=MCOjEAAAQBAJ,book
+alcock-2002,Alcock 2002 Archaeologies of the Greek Past,"Alcock, S.E. (2002). Archaeologies of the Greek Past. Cambridge UP.",https://books.google.com/books?id=c5rx9yXv674C,book
+smith-2022,Smith 2022 Ancient Greek Landscapes GIS,"Smith, N. (2022). Towards a Study of Ancient Greek Landscapes: GIS Approaches. (chapter)",https://www.taylorfrancis.com/chapters/edit/10.1201/9780367810467-17,chapter

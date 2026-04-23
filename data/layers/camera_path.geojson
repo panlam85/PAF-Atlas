@@ -1,0 +1,66 @@
+{
+  "type": "FeatureCollection",
+  "name": "camera_path_line",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Proposed camera path: Eridanos to Acropolis NW approach",
+        "kind": "camera_path",
+        "confidence": "working",
+        "provenance": "derived for scene continuity from historically plausible movement between Kerameikos/Agora and Acropolis NW foot",
+        "path_id": "ERIDANOS_TO_ACROPOLIS_NW_01",
+        "camera_height_m": 1.6,
+        "lens_mm": 35,
+        "sun_lock": "late_afternoon_west_southwest",
+        "heading_note": "Advance southeast/uphill toward Acropolis while keeping landmark visible ahead.",
+        "id": "proposed-camera-path-eridanos-to-acropolis-nw-approach",
+        "source_ids": [],
+        "period": "Periklean_5C_BCE"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7183,
+            37.97815
+          ],
+          [
+            23.719,
+            37.9777
+          ],
+          [
+            23.72,
+            37.9769
+          ],
+          [
+            23.7213,
+            37.9761
+          ],
+          [
+            23.7226,
+            37.9752
+          ],
+          [
+            23.7237,
+            37.9744
+          ],
+          [
+            23.7247,
+            37.9735
+          ],
+          [
+            23.7257,
+            37.9727
+          ]
+        ]
+      }
+    }
+  ]
+}
