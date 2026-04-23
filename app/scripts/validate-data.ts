@@ -8,9 +8,43 @@ type FeatureCollection = {
   features: Array<{ properties?: Record<string, unknown> }>;
 };
 
+type SourceRow = {
+  source_id: string;
+  source_name: string;
+  citation: string;
+  url: string;
+  type: string;
+  notes?: string;
+};
+
 function formatError(error: ErrorObject): string {
   const where = error.instancePath || "/";
   return `${where} ${error.message ?? "validation error"}`;
+}
+
+function splitCsvLine(line: string): string[] {
+  const result: string[] = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      result.push(current);
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current);
+  return result;
 }
 
 function parseSourceIdsFromCsv(csvText: string): Set<string> {
@@ -28,26 +62,78 @@ function parseSourceIdsFromCsv(csvText: string): Set<string> {
   return ids;
 }
 
+function parseSourceRowsFromCsv(csvText: string): SourceRow[] {
+  const rows: SourceRow[] = [];
+  const lines = csvText.split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return rows;
+
+  const header = splitCsvLine(lines[0]);
+  const idxId = header.indexOf("source_id");
+  const idxName = header.indexOf("source_name");
+  const idxCitation = header.indexOf("citation");
+  const idxUrl = header.indexOf("url");
+  const idxType = header.indexOf("type");
+  const idxNotes = header.indexOf("notes");
+
+  for (let i = 1; i < lines.length; i += 1) {
+    const cols = splitCsvLine(lines[i]);
+    rows.push({
+      source_id: (cols[idxId] ?? "").trim(),
+      source_name: (cols[idxName] ?? "").trim(),
+      citation: (cols[idxCitation] ?? "").trim(),
+      url: (cols[idxUrl] ?? "").trim(),
+      type: (cols[idxType] ?? "").trim(),
+      notes: idxNotes >= 0 ? (cols[idxNotes] ?? "").trim() : undefined,
+    });
+  }
+  return rows;
+}
+
 async function main() {
   const appRoot = process.cwd();
   const repoRoot = path.resolve(appRoot, "..");
   const schemaPath = path.join(repoRoot, "data", "schema", "feature.schema.json");
+  const sourceSchemaPath = path.join(repoRoot, "data", "schema", "source.schema.json");
   const sourceRegisterPath = path.join(repoRoot, "data", "source_register.csv");
   const layersDir = path.join(repoRoot, "data", "layers");
 
   const rawSchema = await fs.readFile(schemaPath, "utf8");
   const schema = JSON.parse(rawSchema);
+  const rawSourceSchema = await fs.readFile(sourceSchemaPath, "utf8");
+  const sourceSchema = JSON.parse(rawSourceSchema);
   const sourceRegisterCsv = await fs.readFile(sourceRegisterPath, "utf8");
   const knownSourceIds = parseSourceIdsFromCsv(sourceRegisterCsv);
+  const sourceRows = parseSourceRowsFromCsv(sourceRegisterCsv);
 
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   const validateFeature = ajv.compile(schema);
+  const validateSource = ajv.compile(sourceSchema);
+
+  let hasErrors = false;
+
+  // Validate each source register row against source.schema.json
+  for (let i = 0; i < sourceRows.length; i += 1) {
+    const row = sourceRows[i];
+    const rowObj: Record<string, string> = {
+      source_id: row.source_id,
+      source_name: row.source_name,
+      citation: row.citation,
+      url: row.url,
+      type: row.type,
+    };
+    if (row.notes !== undefined) rowObj.notes = row.notes;
+
+    const ok = validateSource(rowObj);
+    if (!ok) {
+      hasErrors = true;
+      const details = (validateSource.errors ?? []).map(formatError).join("; ");
+      process.stderr.write(`source_register.csv row ${i + 2} (${row.source_id}): ${details}\n`);
+    }
+  }
 
   const layerFiles = (await fs.readdir(layersDir))
     .filter((name) => name.endsWith(".geojson"))
     .sort();
-
-  let hasErrors = false;
 
   // Collect all feature IDs for part_of reference checking
   const allFeatureIds = new Set<string>();

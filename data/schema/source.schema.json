@@ -8,7 +8,23 @@
     "source_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
     "source_name": { "type": "string", "minLength": 1 },
     "citation": { "type": "string", "minLength": 1 },
-    "url": { "type": "string", "minLength": 1 },
-    "type": { "type": "string", "minLength": 1 }
+    "url": { "type": "string" },
+    "type": {
+      "enum": [
+        "web",
+        "webGIS",
+        "book",
+        "journal",
+        "chapter",
+        "thesis",
+        "local",
+        "ancient_text",
+        "inscription",
+        "gazetteer",
+        "site_guide",
+        "reference"
+      ]
+    },
+    "notes": { "type": "string" }
   }
 }
