@@ -21,7 +21,8 @@
         "source_ids": [
           "theocharaki-2011"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "attested"
       },
       "geometry": {
         "type": "LineString",

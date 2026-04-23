@@ -22,7 +22,8 @@
         "heading_note": "Advance southeast/uphill toward Acropolis while keeping landmark visible ahead.",
         "id": "proposed-camera-path-eridanos-to-acropolis-nw-approach",
         "source_ids": [],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "conjectural"
       },
       "geometry": {
         "type": "LineString",

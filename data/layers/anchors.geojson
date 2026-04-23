@@ -19,7 +19,8 @@
         "source_ids": [
           "topos-acropolis"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -40,7 +41,8 @@
         "source_ids": [
           "topos-propylaia"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -61,7 +63,8 @@
         "source_ids": [
           "topos-pnyx"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -82,7 +85,8 @@
         "source_ids": [
           "topos-nymphs-hill"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -103,7 +107,8 @@
         "source_ids": [
           "topos-kerameis"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Point",
@@ -124,7 +129,8 @@
         "source_ids": [
           "topos-rundbau-tumulus"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -145,7 +151,8 @@
         "source_ids": [
           "topos-south-stoa"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -166,7 +173,8 @@
         "source_ids": [
           "topos-southeast-temple"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",
@@ -187,7 +195,8 @@
         "source_ids": [
           "topos-eridanos"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
       },
       "geometry": {
         "type": "Point",

@@ -22,7 +22,8 @@
           "kerameikos-guide-pdf",
           "topos-eridanos"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "LineString",

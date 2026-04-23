@@ -21,7 +21,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -76,7 +77,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -127,7 +129,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -178,7 +181,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "attested"
       },
       "geometry": {
         "type": "Polygon",
@@ -225,7 +229,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -272,7 +277,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",

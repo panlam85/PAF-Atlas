@@ -21,7 +21,8 @@
           "kerameikos-guide-pdf",
           "ascsa-agora"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "LineString",
@@ -66,7 +67,8 @@
           "kerameikos-guide-pdf",
           "ascsa-agora"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "LineString",
