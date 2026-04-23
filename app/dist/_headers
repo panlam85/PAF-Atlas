@@ -1,5 +1,0 @@
-/data/*
-  Cache-Control: public, max-age=3600
-
-/tiles/*
-  Cache-Control: public, max-age=604800, immutable
