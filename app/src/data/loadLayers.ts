@@ -1,10 +1,14 @@
 import type { AtlasFeatureCollection, LayerKey, LayersByKey } from "./types";
 
 const layerFiles: Record<LayerKey, string> = {
-  anchors: "anchors.geojson",
-  walls: "walls.geojson",
-  roads: "roads.geojson",
+  settlements: "settlements.geojson",
+  sanctuaries: "sanctuaries.geojson",
+  defense: "defense.geojson",
+  infrastructure: "infrastructure.geojson",
+  funerary: "funerary.geojson",
   hydrology: "hydrology.geojson",
+  battlefields: "battlefields.geojson",
+  roads: "roads.geojson",
   terrain: "terrain.geojson",
   confidence_zones: "confidence_zones.geojson",
   camera_path: "camera_path.geojson",

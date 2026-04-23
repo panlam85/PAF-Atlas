@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "name": "settlements",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acropolis_centre",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "acropolis-centre",
+        "source_ids": [
+          "topos-acropolis"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72684,
+          37.97195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pnyx",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "pnyx",
+        "source_ids": [
+          "topos-pnyx"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7193,
+          37.9715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nymphs_Hill",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "nymphs-hill",
+        "source_ids": [
+          "topos-nymphs-hill"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.71822,
+          37.9734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "South_Stoa_Agora",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "south-stoa-agora",
+        "source_ids": [
+          "topos-south-stoa"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72346,
+          37.9741
+        ]
+      }
+    }
+  ]
+}

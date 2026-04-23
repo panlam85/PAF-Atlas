@@ -2,21 +2,31 @@ import type { Feature, FeatureCollection, Geometry } from "geojson";
 
 export type Confidence = "high" | "medium" | "low" | "working";
 
+export type EvidenceLevel = "attested" | "located" | "identified" | "conjectural";
+
 export type LayerKey =
-  | "anchors"
-  | "walls"
-  | "roads"
+  | "settlements"
+  | "sanctuaries"
+  | "defense"
+  | "infrastructure"
+  | "funerary"
   | "hydrology"
+  | "battlefields"
   | "terrain"
   | "confidence_zones"
+  | "roads"
   | "camera_path"
   | "camera_path_points_1m";
 
 export type ThematicLayerKey =
-  | "anchors"
-  | "walls"
-  | "roads"
+  | "settlements"
+  | "sanctuaries"
+  | "defense"
+  | "infrastructure"
+  | "funerary"
   | "hydrology"
+  | "battlefields"
+  | "roads"
   | "terrain"
   | "confidence_zones";
 
@@ -25,6 +35,9 @@ export interface AtlasProperties {
   name: string;
   kind: string;
   confidence: Confidence;
+  evidence_level?: EvidenceLevel;
+  region?: string;
+  part_of?: string;
   source_ids: string[];
   notes?: string;
   period?: string;

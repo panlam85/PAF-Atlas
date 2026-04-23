@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "name": "funerary",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kerameikos_centre",
+        "kind": "cemetery",
+        "confidence": "medium",
+        "provenance": null,
+        "id": "kerameikos-centre",
+        "source_ids": [
+          "topos-kerameis"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7188,
+          37.9781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rundbau_tumulus",
+        "kind": "cemetery",
+        "confidence": "high",
+        "provenance": null,
+        "id": "rundbau-tumulus",
+        "source_ids": [
+          "topos-rundbau-tumulus"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.71806,
+          37.97853
+        ]
+      }
+    }
+  ]
+}

@@ -12,10 +12,14 @@ import TourControls from "./ui/TourControls";
 const MapView = lazy(() => import("./map/MapView"));
 
 const initialVisibility: LayerVisibility = {
-  anchors: true,
-  walls: true,
-  roads: true,
+  settlements: true,
+  sanctuaries: true,
+  defense: true,
+  infrastructure: true,
+  funerary: true,
   hydrology: true,
+  battlefields: true,
+  roads: true,
   terrain: true,
   confidence_zones: true
 };
@@ -73,11 +77,17 @@ export default function App() {
       );
   }, [layers]);
 
+  // Collect all point features across thematic layers for tour nearest-feature lookup
   const anchors = useMemo(() => {
     if (!layers) {
       return [];
     }
-    return layers.anchors.features.filter((feature) => feature.geometry.type === "Point");
+    return [
+      ...layers.settlements.features,
+      ...layers.sanctuaries.features,
+      ...layers.defense.features,
+      ...layers.funerary.features
+    ].filter((feature) => feature.geometry.type === "Point");
   }, [layers]);
 
   useEffect(() => {

@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "name": "sanctuaries",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Southeast_Temple_Agora",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "provenance": null,
+        "id": "southeast-temple-agora",
+        "source_ids": [
+          "topos-southeast-temple"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.724221,
+          37.974061
+        ]
+      }
+    }
+  ]
+}
