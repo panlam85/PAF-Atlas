@@ -23,6 +23,160 @@
           37.974061
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sounion-sanctuary",
+        "name": "Sanctuary of Poseidon, Sounion",
+        "name_grc": "ἱερὸν Ποσειδῶνος Σουνίου",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2000-sounion-deme",
+          "dinsmoor-1971-sounion",
+          "dinsmoor-sr-1974-sima",
+          "young-1956-south-attica",
+          "goette-2012"
+        ],
+        "region": "Paralia",
+        "notes": "Temple c. 444–440 BCE on Archaic foundations. Pleiades 580086. ToposText 377240SSou. Wikidata Q21705206. Precision ±30 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0246,
+          37.6502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sounion-athena",
+        "name": "Temple of Athena Sounias",
+        "name_grc": "Ἀθηνᾶς Σουνιάδος",
+        "kind": "temple",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "dinsmoor-1971-sounion",
+          "goette-2000-sounion-deme"
+        ],
+        "region": "Paralia",
+        "part_of": "sounion-sanctuary",
+        "notes": "Ionic temple on lower terrace, c. 400 m NE of Poseidon sanctuary. Precision ±40 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0240,
+          37.6530
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eleusis-sanctuary",
+        "name": "Sanctuary of Demeter, Eleusis",
+        "name_grc": "ἱερὸν Δήμητρος Ἐλευσῖνι",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mylonas-1961-eleusis",
+          "clinton-1992-myth-cult",
+          "clinton-2005-eleusis-inscriptions"
+        ],
+        "region": "Thriasian_plain",
+        "notes": "Pleiades 579910 (sanctuary-scoped; 579920 is town). ToposText 380235SEle. Wikidata Q94299853. Centre of excavated telesterion court. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.5388,
+          38.0419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "brauron-sanctuary",
+        "name": "Sanctuary of Artemis Brauronia",
+        "name_grc": "ἱερὸν Ἀρτέμιδος Βραυρωνίας",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "kahil-1977-brauron",
+          "kahil-1981-craterisque",
+          "ekroth-2003-iphigeneia",
+          "papadimitriou-1963-brauron",
+          "goette-2012"
+        ],
+        "region": "Paralia",
+        "notes": "Lon CORRECTED Round 2: 24.0317 → 23.9937 (typo; ToposText 379240SBra + Wikidata Q475497 agree). Pleiades 579879. Classical Π-stoa + temple c. 425–415 BCE. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.9937,
+          37.9262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rhamnous-sanctuary",
+        "name": "Sanctuary of Nemesis, Rhamnous",
+        "name_grc": "ἱερὸν Νεμέσεως Ῥαμνοῦντι",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "petrakos-1999-rhamnous",
+          "miles-1989-rhamnous",
+          "ober-1985-fortress-attica"
+        ],
+        "region": "Diakria",
+        "part_of": "rhamnous-fort",
+        "notes": "Agorakritos cult statue. Pleiades 580034 (sanctuary). ToposText 382240SNem. Wikidata Q94946184. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0249,
+          38.2206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "amphiareion",
+        "name": "Amphiareion of Oropos",
+        "name_grc": "Ἀμφιαράειον",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "petrakos-1997-oropos",
+          "goette-2012"
+        ],
+        "region": "Oropia",
+        "notes": "Oracular and healing sanctuary. Stoa 110 m. Pleiades 71107898 (alt: 540628 per ToposText — flagged for round-3). Wikidata Q474656. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8456,
+          38.2911
+        ]
+      }
     }
   ]
 }

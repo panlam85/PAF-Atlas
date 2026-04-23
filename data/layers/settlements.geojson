@@ -89,6 +89,99 @@
           37.9741
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "athens-asty",
+        "name": "Athens (asty)",
+        "name_grc": "Ἀθῆναι",
+        "kind": "urban_centre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "notes": "City as a whole; distinct from Acropolis anchor. Precision ±500 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7275,
+          37.9755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "piraeus-asty",
+        "name": "Piraeus",
+        "name_grc": "Πειραιεύς",
+        "kind": "urban_centre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "Piraeus",
+        "notes": "Hippodamian grid; Themistoklean foundation c.493 BCE. Precision ±300 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.6450,
+          37.9377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eleusis-asty",
+        "name": "Eleusis (town)",
+        "name_grc": "Ἐλευσίς",
+        "kind": "urban_centre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mylonas-1961-eleusis",
+          "clinton-1992-myth-cult"
+        ],
+        "region": "Thriasian_plain",
+        "notes": "Deme, sanctuary, and fortified town. Pleiades 579920 (town-scoped). Precision ±200 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.5400,
+          38.0420
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "deme-thorikos",
+        "name": "Thorikos",
+        "name_grc": "Θορικός",
+        "kind": "deme",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "Laureotike",
+        "notes": "Well-excavated deme; mining + theatre. Pleiades 580119. Precision ±100 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0525,
+          37.7390
+        ]
+      }
     }
   ]
 }

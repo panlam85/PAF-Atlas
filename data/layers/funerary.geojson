@@ -45,6 +45,101 @@
           37.97853
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "marathon-soros",
+        "name": "Soros (Tumulus of the Athenians)",
+        "name_grc": "Σορός",
+        "kind": "cemetery",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "vanderpool-1966-marathon-monument",
+          "whitley-1994-tomb-cult",
+          "petrakos-1996-marathon",
+          "krentz-2010-marathon"
+        ],
+        "region": "Diakria",
+        "notes": "192 Athenian war dead, 490 BCE. Preserved tumulus 9 m high, 50 m dia. Wikidata Q17276497. No Pleiades ID for Classical soros (32732054 is Mycenaean tholos — removed). Precision ±20 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.9725,
+          38.1222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kerameikos",
+        "name": "Kerameikos cemetery",
+        "name_grc": "Κεραμεικός",
+        "kind": "cemetery",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "notes": "Dēmosion sēma; state burial ground. ToposText 380237DKer. Wikidata Q630974. Precision ±30 m. Note: existing feature kerameikos-centre (from ToposText) is the same site at slightly different coords; this row is the master-catalog anchor."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7180,
+          37.9786
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kerameikos-horos",
+        "name": "Kerameikos horos stones (in situ)",
+        "name_grc": "ὅρος Κεραμεικοῦ",
+        "kind": "horos",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "part_of": "kerameikos",
+        "notes": "Two in-situ boundary stones; anchor for the cemetery polygon. Precision ±5 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7175,
+          37.9783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "menidi-tholos",
+        "name": "Menidi tholos tomb (Acharnai)",
+        "kind": "cemetery",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "Trikomia",
+        "notes": "Mycenaean tholos with Iron-Age hero cult reuse. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7430,
+          38.0950
+        ]
+      }
     }
   ]
 }
