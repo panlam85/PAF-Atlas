@@ -1,10 +1,14 @@
 import type { LayerVisibility, ThematicLayerKey } from "../data/types";
 
 const labels: Record<ThematicLayerKey, string> = {
-  anchors: "Anchors",
-  walls: "Walls",
-  roads: "Roads",
+  settlements: "Settlements",
+  sanctuaries: "Sanctuaries",
+  defense: "Defense",
+  infrastructure: "Infrastructure",
+  funerary: "Funerary",
   hydrology: "Hydrology",
+  battlefields: "Battlefields",
+  roads: "Roads",
   terrain: "Terrain",
   confidence_zones: "Confidence Zones"
 };
@@ -12,9 +16,32 @@ const labels: Record<ThematicLayerKey, string> = {
 type LayerToggleProps = {
   visibility: LayerVisibility;
   onChange: (next: LayerVisibility) => void;
+  onRegionChange?: (region: string | null) => void;
+  onFocus?: (preset: string) => void;
 };
 
-export default function LayerToggle({ visibility, onChange }: LayerToggleProps) {
+const REGIONS = [
+  { value: null, label: "All" },
+  { value: "urban_Athens", label: "Athens" },
+  { value: "Piraeus", label: "Piraeus" },
+  { value: "Mesogeia", label: "Mesogeia" },
+  { value: "Paralia", label: "Paralia" },
+  { value: "Diakria", label: "Diakria" },
+  { value: "Trikomia", label: "Trikomia" },
+  { value: "Thriasian_plain", label: "Thriasian" },
+  { value: "Oropia", label: "Oropia" },
+  { value: "Laureotike", label: "Laureotike" }
+] as const;
+
+const FOCUS_PRESET_LABELS: Record<string, string> = {
+  attica: "Attica",
+  athens_core: "Athens Core",
+  piraeus: "Piraeus",
+  laurion: "Laurion",
+  marathon: "Marathon"
+};
+
+export default function LayerToggle({ visibility, onChange, onRegionChange, onFocus }: LayerToggleProps) {
   const keys = Object.keys(visibility) as ThematicLayerKey[];
 
   return (
@@ -39,6 +66,44 @@ export default function LayerToggle({ visibility, onChange }: LayerToggleProps) 
           </label>
         ))}
       </fieldset>
+
+      {onRegionChange && (
+        <div className="region-filter" role="group" aria-label="Filter by region">
+          <h3>Region</h3>
+          <div className="chip-row">
+            {REGIONS.map(({ value, label }) => (
+              <button
+                key={label}
+                type="button"
+                className="chip"
+                onClick={() => onRegionChange(value)}
+                aria-label={`Filter to ${label}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {onFocus && (
+        <div className="focus-presets" role="group" aria-label="Focus map on region">
+          <h3>Focus</h3>
+          <div className="chip-row">
+            {Object.entries(FOCUS_PRESET_LABELS).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className="chip"
+                onClick={() => onFocus(key)}
+                aria-label={`Focus map on ${label}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

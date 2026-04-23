@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef } from "react";
-import type { Point } from "geojson";
-import maplibregl, { LngLatBoundsLike, type Map } from "maplibre-gl";
+import { useEffect, useRef } from "react";
+import maplibregl, { type LngLatBoundsLike, type Map } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { AtlasFeature, LayerVisibility, LayersByKey } from "../data/types";
 import {
@@ -10,6 +9,26 @@ import {
   syncSourcesAndLayers
 } from "./layers";
 import { baseStyle } from "./style";
+
+export type FocusPresetKey = "attica" | "athens_core" | "piraeus" | "laurion" | "marathon";
+
+export type FocusPreset = {
+  center: [number, number];
+  zoom: number;
+};
+
+export const FOCUS_PRESETS: Record<FocusPresetKey, FocusPreset> = {
+  attica: { center: [23.725, 37.975], zoom: 9.5 },
+  athens_core: { center: [23.723, 37.9745], zoom: 14.2 },
+  piraeus: { center: [23.645, 37.938], zoom: 13.0 },
+  laurion: { center: [24.030, 37.715], zoom: 12.5 },
+  marathon: { center: [23.964, 38.153], zoom: 12.0 }
+};
+
+const ATTICA_BBOX: LngLatBoundsLike = [
+  [23.40, 37.60],
+  [24.05, 38.35]
+];
 
 type MapViewProps = {
   layers: LayersByKey | null;
@@ -22,33 +41,6 @@ type MapViewProps = {
 
 function getExistingInteractiveLayerIds(map: Map): string[] {
   return interactiveLayerIds.filter((layerId) => Boolean(map.getLayer(layerId)));
-}
-
-function computeAnchorBounds(anchors: AtlasFeature[]): LngLatBoundsLike | null {
-  const points = anchors
-    .filter((feature) => feature.geometry.type === "Point")
-    .map((feature) => (feature.geometry as Point).coordinates as [number, number]);
-
-  if (points.length === 0) {
-    return null;
-  }
-
-  let minLon = points[0][0];
-  let maxLon = points[0][0];
-  let minLat = points[0][1];
-  let maxLat = points[0][1];
-
-  points.forEach(([lon, lat]) => {
-    minLon = Math.min(minLon, lon);
-    maxLon = Math.max(maxLon, lon);
-    minLat = Math.min(minLat, lat);
-    maxLat = Math.max(maxLat, lat);
-  });
-
-  return [
-    [minLon, minLat],
-    [maxLon, maxLat]
-  ];
 }
 
 function parseSourceIds(value: unknown): string[] {
@@ -89,11 +81,6 @@ export default function MapView({
   const mapRef = useRef<Map | null>(null);
   const hasFitInitialBoundsRef = useRef(false);
 
-  const bounds = useMemo(
-    () => (layers ? computeAnchorBounds(layers.anchors.features as AtlasFeature[]) : null),
-    [layers]
-  );
-
   useEffect(() => {
     if (!containerRef.current || mapRef.current) {
       return;
@@ -102,8 +89,8 @@ export default function MapView({
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: baseStyle,
-      center: [23.723, 37.9745],
-      zoom: 14.2
+      center: [23.725, 37.975],
+      zoom: 9.5
     });
 
     map.addControl(new maplibregl.NavigationControl(), "top-right");
@@ -167,8 +154,8 @@ export default function MapView({
 
     const sync = () => {
       syncSourcesAndLayers(map, layers, visibility);
-      if (bounds && !hasFitInitialBoundsRef.current) {
-        map.fitBounds(bounds, { padding: 60, duration: 0 });
+      if (!hasFitInitialBoundsRef.current) {
+        map.fitBounds(ATTICA_BBOX, { padding: 40, duration: 0 });
         hasFitInitialBoundsRef.current = true;
       }
     };
@@ -178,7 +165,7 @@ export default function MapView({
     } else {
       map.once("load", sync);
     }
-  }, [layers, visibility, bounds]);
+  }, [layers, visibility]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -193,7 +180,7 @@ export default function MapView({
     <div
       className="map-view"
       ref={containerRef}
-      aria-label="Map of Periklean Athens"
+      aria-label="Map of Attica — Periklean Athens Atlas"
       role="region"
       tabIndex={0}
     />
