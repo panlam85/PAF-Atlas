@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { Point } from "geojson";
 import maplibregl, { LngLatBoundsLike, type Map } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import type { AtlasFeature, LayerVisibility, LayersByKey } from "../data/types";
 import {
   interactiveLayerIds,
@@ -18,6 +19,10 @@ type MapViewProps = {
   selectedFeatureId: string | null;
   highlightedAnchorId: string | null;
 };
+
+function getExistingInteractiveLayerIds(map: Map): string[] {
+  return interactiveLayerIds.filter((layerId) => Boolean(map.getLayer(layerId)));
+}
 
 function computeAnchorBounds(anchors: AtlasFeature[]): LngLatBoundsLike | null {
   const points = anchors
@@ -106,8 +111,14 @@ export default function MapView({
     onMapReady(map);
 
     map.on("click", (event) => {
+      const layerIds = getExistingInteractiveLayerIds(map);
+      if (layerIds.length === 0) {
+        onFeatureSelect(null);
+        return;
+      }
+
       const match = map.queryRenderedFeatures(event.point, {
-        layers: interactiveLayerIds
+        layers: layerIds
       })[0];
 
       if (!match) {
@@ -132,13 +143,14 @@ export default function MapView({
       });
     });
 
-    interactiveLayerIds.forEach((layerId) => {
-      map.on("mouseenter", layerId, () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-      map.on("mouseleave", layerId, () => {
+    map.on("mousemove", (event) => {
+      const layerIds = getExistingInteractiveLayerIds(map);
+      if (layerIds.length === 0) {
         map.getCanvas().style.cursor = "";
-      });
+        return;
+      }
+      const hovered = map.queryRenderedFeatures(event.point, { layers: layerIds }).length > 0;
+      map.getCanvas().style.cursor = hovered ? "pointer" : "";
     });
 
     return () => {

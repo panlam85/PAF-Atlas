@@ -33,6 +33,7 @@ export default function App() {
   const [tourSpeed, setTourSpeed] = useState(1);
   const [tourStep, setTourStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  const [showMap, setShowMap] = useState(false);
 
   useEffect(() => {
     Promise.all([loadLayers(), loadSourceRegister()])
@@ -44,6 +45,19 @@ export default function App() {
         console.error(loadError);
         setError(loadError instanceof Error ? loadError.message : "Failed loading map data.");
       });
+  }, []);
+
+  useEffect(() => {
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    if (idle) {
+      const handle = idle(() => setShowMap(true));
+      return () => {
+        const cancelIdle = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+        cancelIdle?.(handle);
+      };
+    }
+    const timer = window.setTimeout(() => setShowMap(true), 900);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const tourPoints = useMemo(() => {
@@ -152,16 +166,20 @@ export default function App() {
         {error && <p className="error">{error}</p>}
       </aside>
       <main className="map-shell" id="map-region" tabIndex={-1}>
-        <Suspense fallback={<div className="map-loading">Loading map...</div>}>
-          <MapView
-            layers={layers}
-            visibility={visibility}
-            onFeatureSelect={setSelectedFeature}
-            onMapReady={setMap}
-            selectedFeatureId={selectedFeature?.properties.id ?? null}
-            highlightedAnchorId={highlightedAnchorId}
-          />
-        </Suspense>
+        {showMap ? (
+          <Suspense fallback={<div className="map-loading">Loading map...</div>}>
+            <MapView
+              layers={layers}
+              visibility={visibility}
+              onFeatureSelect={setSelectedFeature}
+              onMapReady={setMap}
+              selectedFeatureId={selectedFeature?.properties.id ?? null}
+              highlightedAnchorId={highlightedAnchorId}
+            />
+          </Suspense>
+        ) : (
+          <div className="map-loading">Preparing map...</div>
+        )}
       </main>
     </div>
   );
