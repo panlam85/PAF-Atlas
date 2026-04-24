@@ -7,6 +7,7 @@ import { bearingDegrees, nearestAnchorId } from "./map/camera";
 import FeaturePanel from "./ui/FeaturePanel";
 import LayerToggle from "./ui/LayerToggle";
 import Legend from "./ui/Legend";
+import StubsPanel from "./ui/StubsPanel";
 import TourControls from "./ui/TourControls";
 
 const MapView = lazy(() => import("./map/MapView"));
@@ -169,6 +170,7 @@ export default function App() {
           onSpeedChange={setTourSpeed}
           onScrub={setTourStep}
         />
+        <StubsPanel sourcesById={sourcesById} />
         <FeaturePanel
           feature={selectedFeature}
           sourcesById={sourcesById}
