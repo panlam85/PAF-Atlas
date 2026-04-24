@@ -11,19 +11,20 @@
     "url": { "type": "string" },
     "type": {
       "enum": [
-        "web",
-        "webGIS",
-        "book",
-        "journal",
-        "chapter",
-        "thesis",
-        "local",
-        "ancient_text",
+        "primary_text",
+        "archaeology",
         "inscription",
+        "iconography",
+        "later_testimony",
+        "mythographic",
+        "modern_scholarship",
         "gazetteer",
-        "site_guide",
-        "reference"
-      ]
+        "webGIS",
+        "reference",
+        "web",
+        "local"
+      ],
+      "$comment": "12-value canonical set per SCHEMA.md §2.1 (v0.1, 2026-04-24). Prior values web/webGIS/book/journal/chapter/thesis/local/ancient_text/inscription/gazetteer/site_guide/reference widened to these; book/journal/chapter/thesis fold into modern_scholarship, ancient_text → primary_text, site_guide → archaeology."
     },
     "notes": { "type": "string" }
   }

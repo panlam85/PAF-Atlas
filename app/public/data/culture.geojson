@@ -6,8 +6,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.024,
-          38.2185
+          24.0262,
+          38.2178
         ]
       },
       "properties": {
@@ -22,7 +22,7 @@
         ],
         "region": "Diakria",
         "part_of": "rhamnous-fort",
-        "notes": "Small deme theatre on the south slope of the Rhamnous fortress-deme; Hellenistic phase preserved. Coordinate precision ±40 m."
+        "notes": "Small deme theatre on the south slope of the Rhamnous fortress-deme; Hellenistic phase preserved. Coordinate precision ±40 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0262, 38.2178] (was [24.024, 38.2185])."
       }
     },
     {

@@ -471,13 +471,13 @@
           "ober-1985-fortress-attica"
         ],
         "region": "Diakria",
-        "notes": "Garrison deme; preserved circuit ~800 m perimeter. Pleiades 580097. ToposText 382240DRha. Wikidata Q1768553. Precision ±40 m."
+        "notes": "Garrison deme; preserved circuit ~800 m perimeter. Pleiades 580097. ToposText 382240DRha. Wikidata Q1768553. Precision ±40 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0258, 38.2181] (was [24.0252, 38.218])."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.0252,
-          38.218
+          24.0258,
+          38.2181
         ]
       }
     },
@@ -534,8 +534,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.226,
-          38.138
+          23.228556,
+          38.147389
         ]
       },
       "properties": {
@@ -552,7 +552,25 @@
         "region": "Megaris",
         "period": "Hellenistic",
         "name_grc": "Αἰγόσθενα",
-        "notes": "Preserved 4th-c. BCE circuit with tower keeps — one of best-surviving Greek fortifications. Xen. Hell. 5.4.17–18 records Spartan retreat through it. R5 stub."
+        "notes": "Preserved 4th-c. BCE circuit with tower keeps — one of best-surviving Greek fortifications. Xen. Hell. 5.4.17–18 records Spartan retreat through it. R5 stub. Coord revised 2026-04-24 Round-9 audit: [23.228556, 38.147389] from wikidata:Q2827860 (was [23.226, 38.138]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     }
   ]

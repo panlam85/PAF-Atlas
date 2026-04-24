@@ -109,6 +109,42 @@
         "needs_archaeological_crosscheck"
       ],
       "$comment": "Canonical 9-value geometry_status enum (Pafsa Round 5). Canonicalized from pack author variants via geometry_status_canonicalization.json."
+    },
+    "authorship": {
+      "$comment": "Optional — SCHEMA.md §6. Phase 1: populated by agent slug. Phase 2: scholar PR review.",
+      "type": "object",
+      "required": ["created_by", "created_at", "version"],
+      "properties": {
+        "created_by": {
+          "type": "object",
+          "required": ["slug", "role"],
+          "properties": {
+            "slug":         { "type": "string" },
+            "role":         { "type": "string", "enum": ["project_lead", "architect", "content_agent", "implementer", "invited_scholar"] },
+            "scholar_id":   { "type": "string" },
+            "display_name": { "type": "string" }
+          }
+        },
+        "created_at":       { "type": "string", "format": "date-time" },
+        "version":          { "type": "integer", "minimum": 1 },
+        "changeset_id":     { "type": "string" },
+        "approved_by": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slug", "role"],
+            "properties": {
+              "slug":         { "type": "string" },
+              "role":         { "type": "string", "enum": ["project_lead", "architect", "content_agent", "implementer", "invited_scholar"] },
+              "scholar_id":   { "type": "string" },
+              "display_name": { "type": "string" }
+            }
+          }
+        },
+        "approved_at":      { "type": "string", "format": "date-time" },
+        "supersedes":       { "type": "string" },
+        "source_of_record": { "type": "string", "enum": ["github_pr", "in_app_draft", "bulk_import", "manual"] }
+      }
     }
   }
 }

@@ -322,8 +322,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.533,
-          38.315
+          23.53655,
+          38.32738
         ]
       },
       "properties": {
@@ -343,7 +343,25 @@
         "region": "Boeotia",
         "period": "Classical",
         "name_grc": "Τάναγρα",
-        "notes": "Promote R5 NE / stub tanagra → full feature. Site Grimada/Gephyra area. Battle of Tanagra 457 BCE (Thuc. 1.107–108)."
+        "notes": "Promote R5 NE / stub tanagra → full feature. Site Grimada/Gephyra area. Battle of Tanagra 457 BCE (Thuc. 1.107–108). Coord revised 2026-04-24 Round-9 audit: [23.53655, 38.32738] from wikidata:Q779310 (was [23.533, 38.315]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {
@@ -470,8 +488,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.198,
-          38.43
+          23.166666,
+          38.5
         ]
       },
       "properties": {
@@ -489,7 +507,25 @@
         "region": "Boeotia",
         "period": "Classical",
         "name_grc": "Κῶπαι",
-        "notes": "On N shore of former Lake Kopais (drained 19th c.). Paus. 9.24.1. Coord approximate — marshy/disturbed context."
+        "notes": "On N shore of former Lake Kopais (drained 19th c.). Paus. 9.24.1. Coord approximate — marshy/disturbed context. Coord revised 2026-04-24 Round-9 audit: [23.166666, 38.5] from wikidata:Q5168569 (was [23.198, 38.43]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {
@@ -527,7 +563,25 @@
         "region": "Corinthia",
         "period": "Classical",
         "name_grc": "Κόρινθος",
-        "notes": "Promote R5 NE / stub corinth → full feature. Coord on Archaic/Classical agora (temple of Apollo). Note: 146 BCE Roman sack → Julian refoundation 44 BCE; this anchor refers to the Classical polis, not Roman Corinth."
+        "notes": "Promote R5 NE / stub corinth → full feature. Coord on Archaic/Classical agora (temple of Apollo). Note: 146 BCE Roman sack → Julian refoundation 44 BCE; this anchor refers to the Classical polis, not Roman Corinth. [Audit 2026-04-24] Kept current coord; rejected authority wikidata:Q103011: our stored coord is the Ancient Corinth archaeological site; Q103011 points to the modern city of Corinth ~5.4 km NE.",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {

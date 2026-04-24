@@ -193,8 +193,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.195,
-          38.063
+          23.188278,
+          38.083472
         ]
       },
       "properties": {
@@ -213,7 +213,25 @@
         "region": "Megaris",
         "period": "Classical",
         "name_grc": "Παγαί",
-        "notes": "Megarid N harbour on Corinthian Gulf (modern Alepochori area). Paus. 1.44.4. R5 stub."
+        "notes": "Megarid N harbour on Corinthian Gulf (modern Alepochori area). Paus. 1.44.4. R5 stub. Coord revised 2026-04-24 Round-9 audit: [23.188278, 38.083472] from wikidata:Q935675 (was [23.195, 38.063]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {
@@ -221,8 +239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.378,
-          37.97
+          23.358056,
+          37.978889
         ]
       },
       "properties": {
@@ -241,7 +259,25 @@
         "region": "Megaris",
         "period": "Classical",
         "name_grc": "Νίσαια",
-        "notes": "S harbour of Megara, linked to asty by Long Walls (Thuc. 1.103). Silted coastline; precision modest. R5 stub present."
+        "notes": "S harbour of Megara, linked to asty by Long Walls (Thuc. 1.103). Silted coastline; precision modest. R5 stub present. Coord revised 2026-04-24 Round-9 audit: [23.358056, 37.978889] from wikidata:Q2537089 (was [23.378, 37.97]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {

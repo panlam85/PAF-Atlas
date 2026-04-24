@@ -144,13 +144,13 @@
         ],
         "region": "Diakria",
         "part_of": "rhamnous-fort",
-        "notes": "Agorakritos cult statue. Pleiades 580034 (sanctuary). ToposText 382240SNem. Wikidata Q94946184. Precision ±50 m."
+        "notes": "Agorakritos cult statue. Pleiades 580034 (sanctuary). ToposText 382240SNem. Wikidata Q94946184. Precision ±50 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0253, 38.22] (was [24.0249, 38.2206])."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.0249,
-          38.2206
+          24.0253,
+          38.22
         ]
       }
     },
@@ -237,8 +237,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.24,
-          38.45
+          23.225441,
+          38.448329
         ]
       },
       "properties": {
@@ -255,7 +255,25 @@
         "region": "Boeotia",
         "period": "Archaic",
         "name_grc": "Ἀκραιφία / Πτῶιον",
-        "notes": "Oracle of Apollo Ptoios (Hdt. 8.135 — Mardonios's envoy consults it). Archaic period peak; continued Classical. Coord covers the town + sanctuary terrace on Mt. Ptoon."
+        "notes": "Oracle of Apollo Ptoios (Hdt. 8.135 — Mardonios's envoy consults it). Archaic period peak; continued Classical. Coord covers the town + sanctuary terrace on Mt. Ptoon. Coord revised 2026-04-24 Round-9 audit: [23.225441, 38.448329] from wikidata:Q38280967 (was [23.24, 38.45]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {
@@ -293,8 +311,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.896,
-          38.392
+          23.908675,
+          38.387206
         ]
       },
       "properties": {
@@ -311,7 +329,25 @@
         "region": "Euboea",
         "period": "Classical",
         "name_grc": "ἱερὸν Ἀρτέμιδος Ἀμαρυσίας",
-        "notes": "Located 2017 by ESAG at Paleoekklisies (modern Amarynthos). Major Eretrian extra-urban sanctuary ~10 km E of Eretria."
+        "notes": "Located 2017 by ESAG at Paleoekklisies (modern Amarynthos). Major Eretrian extra-urban sanctuary ~10 km E of Eretria. Coord revised 2026-04-24 Round-9 audit: [23.908675, 38.387206] from osm:nominatim (was [23.896, 38.392]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
       }
     },
     {
@@ -346,8 +382,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.557,
-          38.054
+          24.539,
+          37.977
         ]
       },
       "properties": {
@@ -365,7 +401,50 @@
         "region": "Euboea",
         "period": "Classical",
         "name_grc": "Γεραιστός",
-        "notes": "SE cape of Euboea; Poseidon cult. Hdt. 8.7: Persian fleet intended to round here. Precision loose — exact temple location contested."
+        "notes": "SE cape of Euboea; Poseidon cult. Hdt. 8.7: Persian fleet intended to round here. Precision loose — exact temple location contested. Coord revised 2026-04-24 Round-9 audit: [24.539, 37.977] from wikidata:Q16571362 (was [24.557, 38.054]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-24T11:23:18Z",
+          "version": 1,
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T11:23:18Z",
+          "source_of_record": "manual",
+          "changeset_id": "coord-audit-round9-2026-04-24"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "parthenon",
+        "name": "Parthenon",
+        "name_grc": "Παρθενών",
+        "kind": "temple",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "paus-periegesis-1-24"
+        ],
+        "region": "urban_Athens",
+        "period": "Classical",
+        "part_of": "acropolis-centre",
+        "notes": "Temple of Athena Parthenos, 447–432 BCE. Paus. 1.24. paus-periegesis-1-24 queued. Promoted from stub to geometry 2026-04-24 at OSM-verified centroid [23.7268, 37.9715]."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7268,
+          37.9715
+        ]
       }
     }
   ]

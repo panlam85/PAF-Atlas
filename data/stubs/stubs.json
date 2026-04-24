@@ -314,18 +314,6 @@
     "notes": "Acropolis S slope, adjacent to Theatre of Dionysos. Paus. 1.20.3."
   },
   {
-    "id": "parthenon",
-    "name": "Parthenon",
-    "name_grc": "Παρθενών",
-    "kind": "temple",
-    "confidence": "high",
-    "evidence_level": "identified",
-    "source_ids": [
-      "paus-periegesis-1-24"
-    ],
-    "notes": "Temple of Athena Parthenos, 447–432 BCE. Paus. 1.24. paus-periegesis-1-24 queued."
-  },
-  {
     "id": "erechtheion",
     "name": "Erechtheion",
     "name_grc": "Ἐρέχθειον",
