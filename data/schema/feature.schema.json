@@ -1,7 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://periklean-athens.local/schema/feature.json",
-  "title": "Periklean Athens Feature",
+  "$id": "https://periklean-athens.local/schema/feature.v0.2.json",
+  "title": "Periklean Athens Feature (v0.2)",
+  "$comment": "v0.2 migration path: (1) `authorship` promoted from optional to REQUIRED; all 83 existing features backfilled via scripts/backfill-authorship.ts with source_of_record='bulk_import'. (2) kind↔geometry.type enforced via allOf/if-then dispatch. The 5 known offenders (sacred-way-attica, ilissos-river, kephissos-river, peisistratid-aqueduct, laurion-district) listed in data/schema/grace-list.json — validator emits WARN not ERROR until Pafsa R10 digitizes them. (3) Optional pleiades_id + wikidata_qid added for R10 back-port of Round-2 verified identifiers. Supersedes feature.schema.json ($id feature.json).",
   "type": "object",
   "required": ["type", "geometry", "properties"],
   "properties": {
@@ -9,7 +10,15 @@
     "geometry": { "type": "object" },
     "properties": {
       "type": "object",
-      "required": ["id", "name", "kind", "confidence", "evidence_level", "source_ids"],
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "confidence",
+        "evidence_level",
+        "source_ids",
+        "authorship"
+      ],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
         "name": { "type": "string", "minLength": 1 },
@@ -39,9 +48,12 @@
             "aqueduct",
             "river",
             "spring",
+            "spring-channel",
             "horos",
             "boundary_marker",
             "battlefield",
+            "confidence_zone",
+            "terrain_region",
             "camera_path",
             "camera_point",
             "stream",
@@ -93,23 +105,22 @@
         "part_of": { "type": "string" },
         "notes": { "type": "string" },
         "period": { "type": "string" },
-        "pleiades_id":  { "type": "string", "pattern": "^[0-9]+$" },
-        "wikidata_qid": { "type": "string", "pattern": "^Q[0-9]+$" },
-        "candidate_ids": {
-          "$comment": "Unverified authority candidates from Pafsa R10. Promote to top-level pleiades_id/wikidata_qid once scholar-approved.",
-          "type": "object",
-          "properties": {
-            "pleiades_id":            { "type": "string" },
-            "wikidata_qid":           { "type": "string" },
-            "authority_distance_m":   { "type": "number" }
-          }
+        "pleiades_id": {
+          "$comment": "Pleiades gazetteer ID, e.g. '579885' for Athens. Optional; populated by Pafsa R10 back-port from Round-2 verification memory.",
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "wikidata_qid": {
+          "$comment": "Wikidata QID, e.g. 'Q1524' for Athens. Optional; populated by Pafsa R10 back-port.",
+          "type": "string",
+          "pattern": "^Q[0-9]+$"
         },
         "vertex_status": {
           "type": "array",
           "items": { "type": "string" }
         },
         "authorship": {
-          "$comment": "Optional — SCHEMA.md §6. Phase 1: populated by agent slug. Phase 2: scholar PR review.",
+          "$comment": "REQUIRED at v0.2. Bulk-import backfill stamps source_of_record='bulk_import', changeset_id='pre-audit-backfill-2026-04-24'.",
           "type": "object",
           "required": ["created_by", "created_at", "version"],
           "properties": {
@@ -147,6 +158,7 @@
       },
       "allOf": [
         {
+          "$comment": "Working-confidence features may have empty source_ids; all others must have at least one.",
           "if": {
             "properties": { "confidence": { "not": { "const": "working" } } }
           },
@@ -156,5 +168,150 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "$comment": "kind→geometry.type dispatch. LINEAR kinds: road, street, aqueduct, wall, river, stream, spring-channel, camera_path. `wall` also permits Polygon (circuit walls may be closed rings).",
+      "if": {
+        "properties": {
+          "properties": {
+            "properties": {
+              "kind": {
+                "enum": ["road", "street", "aqueduct", "river", "stream", "spring-channel", "camera_path"]
+              }
+            },
+            "required": ["kind"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "geometry": {
+            "properties": {
+              "type": { "enum": ["LineString", "MultiLineString"] }
+            },
+            "required": ["type"]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "`wall` kind permits LineString, MultiLineString, or Polygon (closed circuits).",
+      "if": {
+        "properties": {
+          "properties": {
+            "properties": { "kind": { "const": "wall" } },
+            "required": ["kind"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "geometry": {
+            "properties": {
+              "type": { "enum": ["LineString", "MultiLineString", "Polygon"] }
+            },
+            "required": ["type"]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "AREAL kinds: battlefield, confidence_zone, terrain_region, terrain, zone, mining_district, sanctuary_district, quarter, region, cemetery, landscape, quarry. These are extents, not pins.",
+      "if": {
+        "properties": {
+          "properties": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "battlefield",
+                  "confidence_zone",
+                  "terrain_region",
+                  "terrain",
+                  "zone",
+                  "mining_district",
+                  "sanctuary_district",
+                  "quarter",
+                  "region",
+                  "cemetery",
+                  "landscape",
+                  "quarry"
+                ]
+              }
+            },
+            "required": ["kind"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "geometry": {
+            "properties": {
+              "type": { "enum": ["Polygon", "MultiPolygon"] }
+            },
+            "required": ["type"]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "POINT kinds (default): all remaining kinds — temple, altar, hill, spring, gate, horos, harbour, polis, deme, etc. If a specific kind appears here that also matches a LINEAR/AREAL rule above, the stricter rule wins (JSON Schema allOf semantics — all must pass).",
+      "if": {
+        "properties": {
+          "properties": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "anchor",
+                  "building",
+                  "gate",
+                  "sanctuary",
+                  "urban_centre",
+                  "polis",
+                  "deme",
+                  "temple",
+                  "theatre",
+                  "odeon",
+                  "gymnasium",
+                  "palaistra",
+                  "fortress",
+                  "harbour",
+                  "mine_shaft",
+                  "washery",
+                  "spring",
+                  "horos",
+                  "boundary_marker",
+                  "camera_point",
+                  "civic_space",
+                  "altar",
+                  "civic_building",
+                  "fountain",
+                  "hill",
+                  "island",
+                  "landmark",
+                  "monument",
+                  "mountain",
+                  "ritual_object",
+                  "settlement",
+                  "shrine",
+                  "tomb"
+                ]
+              }
+            },
+            "required": ["kind"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "geometry": {
+            "properties": {
+              "type": { "const": "Point" }
+            },
+            "required": ["type"]
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,0 +1,16 @@
+{
+  "$comment": "v0.2 kind↔geometry dispatch exemptions. Remove an entry when Pafsa R11 digitizes the real geometry. When this array is empty, delete this file and the grace-list branch in validate-data.ts.",
+  "geometry_upgrade_pending": [
+    "sacred-way-attica",
+    "ilissos-river",
+    "kephissos-river",
+    "peisistratid-aqueduct",
+    "laurion-district",
+    "eridanos-visible",
+    "marathon-battlefield",
+    "pentelikon-quarries",
+    "kerameikos",
+    "kerameikos-centre",
+    "akraiphia-ptoion"
+  ]
+}

@@ -115,6 +115,10 @@ async function main() {
 
   const rawSchema = await fs.readFile(schemaPath, "utf8");
   const schema = JSON.parse(rawSchema);
+  const graceListPath = path.join(repoRoot, "data", "schema", "grace-list.json");
+  const graceList: Set<string> = await fs.readFile(graceListPath, "utf8")
+    .then((raw) => new Set<string>((JSON.parse(raw).geometry_upgrade_pending ?? []) as string[]))
+    .catch(() => new Set<string>());
   const rawSourceSchema = await fs.readFile(sourceSchemaPath, "utf8");
   const sourceSchema = JSON.parse(rawSourceSchema);
   const sourceRegisterCsv = await fs.readFile(sourceRegisterPath, "utf8");
@@ -176,13 +180,40 @@ async function main() {
       continue;
     }
 
-    collection.features.forEach((feature, index) => {
-      const ok = validateFeature(feature);
+    collection.features.forEach((rawFeature, index) => {
+      const ok = validateFeature(rawFeature);
+      const feature = rawFeature as { properties?: Record<string, unknown> };
       if (!ok) {
-        hasErrors = true;
-        const details = (validateFeature.errors ?? []).map(formatError).join("; ");
-        process.stderr.write(`${layerFile}#${index}: ${details}\n`);
-        return;
+        const featureId = String(feature.properties?.id ?? `index-${index}`);
+        const errors = validateFeature.errors ?? [];
+        const graceErrors: ErrorObject[] = [];
+        const hardErrors: ErrorObject[] = [];
+        for (const err of errors) {
+          const ip = err.instancePath ?? "";
+          const isGeometryDispatchErr =
+            ip.startsWith("/geometry") ||
+            (ip === "" && (err.keyword === "if" || err.message?.includes('match "then"')));
+          if (isGeometryDispatchErr && graceList.has(featureId)) {
+            graceErrors.push(err);
+          } else {
+            hardErrors.push(err);
+          }
+        }
+        if (graceErrors.length > 0) {
+          const details = graceErrors.map(formatError).join("; ");
+          process.stderr.write(
+            `WARN ${layerFile}#${index} (${featureId}): ${details} [grace-list: geometry_upgrade_pending]\n`
+          );
+        }
+        if (hardErrors.length > 0) {
+          hasErrors = true;
+          const details = hardErrors.map(formatError).join("; ");
+          process.stderr.write(`${layerFile}#${index} (${featureId}): ${details}\n`);
+          return;
+        }
+        if (graceErrors.length > 0 && hardErrors.length === 0) {
+          // grace-listed, no hard errors — fall through to FK checks
+        }
       }
 
       const sourceIds = Array.isArray(feature.properties?.source_ids)
