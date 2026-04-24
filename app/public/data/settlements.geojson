@@ -967,8 +967,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.245,
-          38.168
+          24.2618,
+          38.1458
         ]
       },
       "properties": {
@@ -988,21 +988,30 @@
         "region": "Euboea",
         "period": "Classical",
         "name_grc": "Στῦρα",
-        "notes": "S Euboean polis. Hdt. 6.107: horses fodder before Marathon. Position near modern Styra village.",
+        "notes": "S Euboean polis. Hdt. 6.107: horses fodder before Marathon. Position near modern Styra village. Coord revised 2026-04-24 R10 to Pleiades 541117 reprPoint (Kastro Armeno acropolis, Agios Nikolaos peak, [24.2618, 38.1458]). Was R7 orphan pin at [24.245, 38.168] = 2.9 km NW of Pleiades. R9 Nominatim candidate [24.162, 38.169] = modern Nea Styra village, 10 km W, rejected. scholar_review_pending.",
         "authorship": {
           "created_by": {
-            "slug": "pre-audit",
+            "slug": "pafsa",
             "role": "content_agent",
-            "display_name": "Pre-audit bulk import"
+            "display_name": "Pafsa"
           },
-          "created_at": "2026-04-24T00:00:00Z",
-          "version": 1,
-          "source_of_record": "bulk_import",
-          "changeset_id": "pre-audit-backfill-2026-04-24"
+          "created_at": "2026-04-24T12:37:56Z",
+          "version": 2,
+          "supersedes": "pre-audit-backfill-2026-04-24",
+          "approved_by": [
+            {
+              "slug": "panlam",
+              "role": "project_lead"
+            }
+          ],
+          "approved_at": "2026-04-24T12:37:56Z",
+          "source_of_record": "manual",
+          "changeset_id": "pafsa-r10-styra-resolution"
         },
         "candidate_ids": {
           "pleiades_id": "541117"
-        }
+        },
+        "pleiades_id": "541117"
       }
     }
   ]
