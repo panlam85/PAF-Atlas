@@ -1,8 +1,9 @@
 /**
- * EditToolbar — floating toolbar for in-app editing (Phase 1 + 2).
+ * EditToolbar — floating toolbar for in-app editing (Phase 1–4).
  *
- * Fixed position, top-center. Three mode buttons: View / Add Point / Edit Properties.
- * Keyboard: E toggles between view and the most-recently-used edit mode; Esc returns to view.
+ * Fixed position, top-center. Mode buttons: View / Add Point / Edit Properties /
+ * Move / Propose Delete / Draw Line / Draw Polygon / Relations.
+ * Keyboard: E toggles between view and add_point; Esc returns to view.
  *
  * Also contains:
  *  - "Drafts (N)" badge → opens/closes the DraftsPanel
@@ -121,6 +122,46 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd }: EditToolba
             aria-pressed={mode === "edit_properties"}
           >
             Edit props
+          </button>
+          <button
+            className={`edit-btn${mode === "move_point" ? " edit-btn--active" : ""}`}
+            onClick={() => setMode("move_point")}
+            title="Move point — click a feature to propose a new location"
+            aria-pressed={mode === "move_point"}
+          >
+            ✥ Move
+          </button>
+          <button
+            className={`edit-btn${mode === "propose_delete" ? " edit-btn--active" : ""}`}
+            onClick={() => setMode("propose_delete")}
+            title="Propose deletion — click a feature to flag for review"
+            aria-pressed={mode === "propose_delete"}
+          >
+            🗑? Delete?
+          </button>
+          <button
+            className={`edit-btn${mode === "draw_line" ? " edit-btn--active" : ""}`}
+            onClick={() => setMode("draw_line")}
+            title="Draw line — click to add vertices, double-click or Enter to finish"
+            aria-pressed={mode === "draw_line"}
+          >
+            ⟋ Line
+          </button>
+          <button
+            className={`edit-btn${mode === "draw_polygon" ? " edit-btn--active" : ""}`}
+            onClick={() => setMode("draw_polygon")}
+            title="Draw polygon — click to add vertices, click near start or Enter to close"
+            aria-pressed={mode === "draw_polygon"}
+          >
+            ⬟ Polygon
+          </button>
+          <button
+            className={`edit-btn${mode === "edit_relations" ? " edit-btn--active" : ""}`}
+            onClick={() => setMode("edit_relations")}
+            title="Add relation — propose a topological relation between features"
+            aria-pressed={mode === "edit_relations"}
+          >
+            🔗 Relations
           </button>
         </div>
 

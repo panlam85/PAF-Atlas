@@ -160,8 +160,9 @@ export default function FeatureForm({
   const initialProps = useMemo((): Partial<DraftProperties> => {
     if (!draft) return {};
     if (draft.kind === "add_point") return { ...draft.properties };
-    // edit_properties draft — expose the patch
-    return { ...draft.properties_patch };
+    if (draft.kind === "edit_properties") return { ...draft.properties_patch };
+    // Other draft kinds are not editable in this form
+    return {};
   }, [draft]);
 
   const [name, setName] = useState(initialProps.name ?? "");
@@ -181,7 +182,11 @@ export default function FeatureForm({
   // Sync form to draft if draftId changes
   useEffect(() => {
     if (!draft) return;
-    const p = draft.kind === "add_point" ? draft.properties : draft.properties_patch;
+    const p = draft.kind === "add_point"
+      ? draft.properties
+      : draft.kind === "edit_properties"
+        ? draft.properties_patch
+        : {};
     setName(p.name ?? "");
     setNameGreek(p.name_greek ?? "");
     setKind(p.kind ?? "building");

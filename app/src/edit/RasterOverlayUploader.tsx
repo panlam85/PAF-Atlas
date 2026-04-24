@@ -61,7 +61,7 @@ export default function RasterOverlayUploader({ onResult, onCancel }: Props) {
 
   // ---- Rasterize a PDF page to base64 PNG -----------------------------------
   const rasterizePdfPage = useCallback(
-    async (dataUrl: string, pageNum: number, fileName: string, fileSize: number) => {
+    async (dataUrl: string, pageNum: number, fileName: string, _fileSize: number) => {
       setPhase("processing");
       try {
         const loadingTask = pdfjs.getDocument(dataUrl);

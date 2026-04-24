@@ -18,7 +18,16 @@ import type { Confidence, EvidenceLevel } from "../data/types";
 
 // ---- Types ----------------------------------------------------------------
 
-export type EditMode = "view" | "add_point" | "edit_properties" | "pick_control_point";
+export type EditMode =
+  | "view"
+  | "add_point"
+  | "edit_properties"
+  | "pick_control_point"
+  | "move_point"
+  | "propose_delete"
+  | "draw_line"
+  | "draw_polygon"
+  | "edit_relations";
 
 // ---- Raster overlay (Phase 2) --------------------------------------------
 
@@ -54,8 +63,7 @@ export interface RasterOverlay {
   opacity: number; // 0..1
 }
 
-/** Layers that accept point-type drafts. Polygon layers (terrain, confidence_zones)
- *  are excluded — polygon authoring is Phase 4. */
+/** All layers that can receive draft features (points, lines, or polygons). */
 export type TargetLayer =
   | "settlements"
   | "sanctuaries"
@@ -64,7 +72,8 @@ export type TargetLayer =
   | "funerary"
   | "hydrology"
   | "battlefields"
-  | "culture";
+  | "culture"
+  | "terrain";
 
 export interface DraftProperties {
   id: string;
@@ -104,7 +113,89 @@ export interface EditPropertiesDraft {
   draft_author: string;
 }
 
-export type DraftFeature = AddPointDraft | EditPropertiesDraft;
+/** A move-point draft — records the intended relocation of an existing feature. */
+export interface MoveDraft {
+  kind: "move_point";
+  _draft_id: string;
+  target_feature_id: string;
+  /** Original coordinates [lng, lat], captured at draft creation. */
+  original_lnglat: [number, number];
+  /** New intended coordinates [lng, lat]. */
+  new_lnglat: [number, number];
+  /** Mandatory scholarly justification for the relocation. */
+  reason: string;
+  draft_created_at: string;
+  draft_author: string;
+}
+
+/** A propose-delete draft — soft flag against an existing canonical feature. */
+export interface DeleteProposalDraft {
+  kind: "propose_delete";
+  _draft_id: string;
+  target_feature_id: string;
+  target_layer: TargetLayer;
+  reason: string;
+  draft_created_at: string;
+  draft_author: string;
+}
+
+/** Target layers that accept LineString geometry. */
+export type LineTargetLayer = "defense" | "infrastructure" | "hydrology";
+
+/** Target layers that accept Polygon geometry. */
+export type PolygonTargetLayer = "terrain" | "battlefields";
+
+/** An add-line draft — a proposed new LineString feature. */
+export interface LineDraft {
+  kind: "add_line";
+  _draft_id: string;
+  type: "Feature";
+  geometry: { type: "LineString"; coordinates: [number, number][] };
+  properties: DraftProperties & { target_layer: LineTargetLayer; vertex_status?: string[] };
+  target_layer: LineTargetLayer;
+}
+
+/** An add-polygon draft — a proposed new Polygon feature. */
+export interface PolygonDraft {
+  kind: "add_polygon";
+  _draft_id: string;
+  type: "Feature";
+  geometry: { type: "Polygon"; coordinates: [[number, number][]] };
+  properties: DraftProperties & { target_layer: PolygonTargetLayer };
+  target_layer: PolygonTargetLayer;
+}
+
+/** A relation draft — a proposed new relation entry. */
+export interface RelationDraft {
+  kind: "add_relation";
+  _draft_id: string;
+  relation: {
+    id: string;
+    subject_id: string;
+    predicate: string;
+    predicate_detail?: string;
+    object_id: string;
+    confidence: "high" | "medium" | "low" | "working";
+    source_ids: string[];
+    citation_note?: string;
+    period?: string;
+    geometry_status?: string;
+    provenance_phase?: string | string[];
+    draft_author?: string;
+    [key: string]: unknown;
+  };
+  draft_created_at: string;
+  draft_author: string;
+}
+
+export type DraftFeature =
+  | AddPointDraft
+  | EditPropertiesDraft
+  | MoveDraft
+  | DeleteProposalDraft
+  | LineDraft
+  | PolygonDraft
+  | RelationDraft;
 
 // ---- Persistence helpers --------------------------------------------------
 
@@ -214,6 +305,49 @@ interface EditState {
    */
   addEditDraft(targetFeatureId: string, targetLayer: TargetLayer, patch: Partial<DraftProperties>): string;
 
+  /**
+   * Record a move-point draft for an existing canonical feature.
+   * Returns the new _draft_id.
+   */
+  addMoveDraft(
+    targetFeatureId: string,
+    originalLnglat: [number, number],
+    newLnglat: [number, number],
+    reason: string
+  ): string;
+
+  /**
+   * Record a propose-delete draft against an existing canonical feature.
+   * Returns the new _draft_id.
+   */
+  addDeleteProposalDraft(targetFeatureId: string, targetLayer: TargetLayer, reason: string): string;
+
+  /**
+   * Finalize a drawn line and save as LineDraft.
+   * Returns the new _draft_id.
+   */
+  addLineDraft(
+    coords: [number, number][],
+    targetLayer: LineTargetLayer,
+    properties: Partial<DraftProperties> & { vertex_status?: string[] }
+  ): string;
+
+  /**
+   * Finalize a drawn polygon and save as PolygonDraft.
+   * Returns the new _draft_id.
+   */
+  addPolygonDraft(
+    ring: [number, number][],
+    targetLayer: PolygonTargetLayer,
+    properties: Partial<DraftProperties>
+  ): string;
+
+  /**
+   * Save a relation proposal.
+   * Returns the new _draft_id.
+   */
+  addRelationDraft(relation: RelationDraft["relation"]): string;
+
   removeDraft(id: string): void;
   clearDrafts(): void;
   setSelectedDraftId(id: string | null): void;
@@ -319,6 +453,145 @@ export const useEditStore = create<EditState>((set, get) => ({
       target_feature_id: targetFeatureId,
       target_layer: targetLayer,
       properties_patch: patch,
+      draft_created_at: now,
+      draft_author: author
+    };
+
+    const updated = [...get().pendingDrafts, draft];
+    saveDrafts(updated);
+    set({ pendingDrafts: updated, selectedDraftId: id });
+    return id;
+  },
+
+  addMoveDraft(targetFeatureId, originalLnglat, newLnglat, reason) {
+    const id = nanoid();
+    const now = new Date().toISOString();
+    const author = get().author;
+
+    const draft: MoveDraft = {
+      kind: "move_point",
+      _draft_id: id,
+      target_feature_id: targetFeatureId,
+      original_lnglat: originalLnglat,
+      new_lnglat: newLnglat,
+      reason,
+      draft_created_at: now,
+      draft_author: author
+    };
+
+    const updated = [...get().pendingDrafts, draft];
+    saveDrafts(updated);
+    set({ pendingDrafts: updated, selectedDraftId: id });
+    return id;
+  },
+
+  addDeleteProposalDraft(targetFeatureId, targetLayer, reason) {
+    const id = nanoid();
+    const now = new Date().toISOString();
+    const author = get().author;
+
+    const draft: DeleteProposalDraft = {
+      kind: "propose_delete",
+      _draft_id: id,
+      target_feature_id: targetFeatureId,
+      target_layer: targetLayer,
+      reason,
+      draft_created_at: now,
+      draft_author: author
+    };
+
+    const updated = [...get().pendingDrafts, draft];
+    saveDrafts(updated);
+    set({ pendingDrafts: updated, selectedDraftId: id });
+    return id;
+  },
+
+  addLineDraft(coords, targetLayer, properties) {
+    const id = nanoid();
+    const now = new Date().toISOString();
+    const author = get().author;
+
+    const draft: LineDraft = {
+      kind: "add_line",
+      _draft_id: id,
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: coords },
+      properties: {
+        id: `line-draft-${id}`,
+        name: properties.name ?? "",
+        kind: properties.kind ?? "wall",
+        confidence: properties.confidence ?? "working",
+        evidence_level: properties.evidence_level ?? "conjectural",
+        source_ids: properties.source_ids ?? [],
+        target_layer: targetLayer,
+        _draft_id: id,
+        draft_created_at: now,
+        draft_author: author,
+        ...(properties.vertex_status ? { vertex_status: properties.vertex_status } : {}),
+        ...(properties.region ? { region: properties.region } : {}),
+        ...(properties.part_of ? { part_of: properties.part_of } : {}),
+        ...(properties.notes ? { notes: properties.notes } : {})
+      },
+      target_layer: targetLayer
+    };
+
+    const updated = [...get().pendingDrafts, draft];
+    saveDrafts(updated);
+    set({ pendingDrafts: updated, selectedDraftId: id });
+    return id;
+  },
+
+  addPolygonDraft(ring, targetLayer, properties) {
+    const id = nanoid();
+    const now = new Date().toISOString();
+    const author = get().author;
+
+    // Ensure ring is closed
+    const closed = [...ring];
+    const first = closed[0];
+    const last = closed[closed.length - 1];
+    if (first && last && (first[0] !== last[0] || first[1] !== last[1])) {
+      closed.push(first);
+    }
+
+    const draft: PolygonDraft = {
+      kind: "add_polygon",
+      _draft_id: id,
+      type: "Feature",
+      geometry: { type: "Polygon", coordinates: [closed] },
+      properties: {
+        id: `poly-draft-${id}`,
+        name: properties.name ?? "",
+        kind: properties.kind ?? "terrain",
+        confidence: properties.confidence ?? "working",
+        evidence_level: properties.evidence_level ?? "conjectural",
+        source_ids: properties.source_ids ?? [],
+        target_layer: targetLayer,
+        _draft_id: id,
+        draft_created_at: now,
+        draft_author: author,
+        ...(properties.region ? { region: properties.region } : {}),
+        ...(properties.part_of ? { part_of: properties.part_of } : {}),
+        ...(properties.notes ? { notes: properties.notes } : {})
+      },
+      target_layer: targetLayer
+    };
+
+    const updated = [...get().pendingDrafts, draft];
+    saveDrafts(updated);
+    set({ pendingDrafts: updated, selectedDraftId: id });
+    return id;
+  },
+
+  addRelationDraft(relation) {
+    const id = nanoid();
+    const now = new Date().toISOString();
+    const author = get().author;
+
+    const draft: RelationDraft = {
+      kind: "add_relation",
+      _draft_id: id,
+      relation,
       draft_created_at: now,
       draft_author: author
     };

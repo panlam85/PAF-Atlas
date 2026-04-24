@@ -167,6 +167,11 @@ export default function MapView({
         return;
       }
 
+      // draw_line / draw_polygon: clicks are handled by DrawingLayer component
+      if (currentMode === "draw_line" || currentMode === "draw_polygon") {
+        return;
+      }
+
       const layerIds = getExistingInteractiveLayerIds(map);
       if (layerIds.length === 0) {
         onFeatureSelect(null);
@@ -201,8 +206,17 @@ export default function MapView({
 
     map.on("mousemove", (event) => {
       const currentMode = editModeRef.current;
-      if (currentMode === "add_point" || currentMode === "pick_control_point") {
+      if (
+        currentMode === "add_point" ||
+        currentMode === "pick_control_point" ||
+        currentMode === "draw_line" ||
+        currentMode === "draw_polygon"
+      ) {
         map.getCanvas().style.cursor = "crosshair";
+        return;
+      }
+      if (currentMode === "move_point" || currentMode === "propose_delete") {
+        map.getCanvas().style.cursor = "pointer";
         return;
       }
       const layerIds = getExistingInteractiveLayerIds(map);
@@ -270,8 +284,15 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    if (editMode === "add_point" || editMode === "pick_control_point") {
+    if (
+      editMode === "add_point" ||
+      editMode === "pick_control_point" ||
+      editMode === "draw_line" ||
+      editMode === "draw_polygon"
+    ) {
       map.getCanvas().style.cursor = "crosshair";
+    } else if (editMode === "move_point" || editMode === "propose_delete") {
+      map.getCanvas().style.cursor = "pointer";
     } else {
       map.getCanvas().style.cursor = "";
     }

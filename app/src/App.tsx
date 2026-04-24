@@ -3,7 +3,9 @@ import type { FeatureCollection } from "geojson";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { loadLayers } from "./data/loadLayers";
 import { loadSourceRegister } from "./data/sourceRegister";
+import { loadStubs } from "./data/loadRelations";
 import type { AtlasFeature, LayerVisibility, LayersByKey, SourceRegisterRow } from "./data/types";
+import type { Stub } from "./data/loadRelations";
 import { bearingDegrees, nearestAnchorId } from "./map/camera";
 import FeaturePanel from "./ui/FeaturePanel";
 import LayerToggle from "./ui/LayerToggle";
@@ -12,9 +14,16 @@ import StubsPanel from "./ui/StubsPanel";
 import TourControls from "./ui/TourControls";
 import EditToolbar from "./edit/EditToolbar";
 import FeatureForm from "./edit/FeatureForm";
+import LineFeatureForm from "./edit/LineFeatureForm";
+import PolygonFeatureForm from "./edit/PolygonFeatureForm";
+import RelationsEditor from "./edit/RelationsEditor";
+import MoveConfirmModal from "./edit/MoveConfirmModal";
+import DeleteConfirmModal from "./edit/DeleteConfirmModal";
+import MovePointLayer from "./edit/MovePointLayer";
+import DrawingLayer from "./edit/DrawingLayer";
 import ReferencePanel from "./edit/ReferencePanel";
 import { useEditStore } from "./edit/useEditStore";
-import type { AddPointDraft } from "./edit/useEditStore";
+import type { AddPointDraft, LineDraft, PolygonDraft, TargetLayer, LineTargetLayer, PolygonTargetLayer } from "./edit/useEditStore";
 
 const MapView = lazy(() => import("./map/MapView"));
 
@@ -55,7 +64,22 @@ export default function App() {
   const selectedDraftId = useEditStore((s) => s.selectedDraftId);
   const addDraftPoint = useEditStore((s) => s.addDraftPoint);
   const addEditDraft = useEditStore((s) => s.addEditDraft);
+  const addMoveDraft = useEditStore((s) => s.addMoveDraft);
+  const addDeleteProposalDraft = useEditStore((s) => s.addDeleteProposalDraft);
+  const addLineDraft = useEditStore((s) => s.addLineDraft);
+  const addPolygonDraft = useEditStore((s) => s.addPolygonDraft);
   const rasterOverlay = useEditStore((s) => s.rasterOverlay);
+
+  // Modal state for move_point and propose_delete
+  const [moveTarget, setMoveTarget] = useState<AtlasFeature | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<AtlasFeature | null>(null);
+
+  // State for pending line/polygon draw (finalized drafts needing form)
+  const [lineDraftId, setLineDraftId] = useState<string | null>(null);
+  const [polygonDraftId, setPolygonDraftId] = useState<string | null>(null);
+
+  // Stubs loaded for relations editor autocomplete
+  const [stubs, setStubs] = useState<Stub[]>([]);
 
   // Ref holding the one-shot callback for the 2-point affine map-click picker.
   // When the 2-point georef UI wants to capture a map click, it installs a
@@ -92,6 +116,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    loadStubs()
+      .then(setStubs)
+      .catch((err) => console.error("Failed loading stubs for relations editor:", err));
+  }, []);
+
+  useEffect(() => {
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
     if (idle) {
       const handle = idle(() => setShowMap(true));
@@ -118,17 +148,36 @@ export default function App() {
   }, [layers]);
 
   // Draft features as a GeoJSON FeatureCollection for the map layer
+  // Includes add_point, add_line, and add_polygon drafts for rendering
   const draftFeatureCollection = useMemo((): FeatureCollection => {
     const addPoints = pendingDrafts.filter(
       (d): d is AddPointDraft => d.kind === "add_point"
     );
+    const addLines = pendingDrafts.filter(
+      (d): d is LineDraft => d.kind === "add_line"
+    );
+    const addPolygons = pendingDrafts.filter(
+      (d): d is PolygonDraft => d.kind === "add_polygon"
+    );
     return {
       type: "FeatureCollection",
-      features: addPoints.map((d) => ({
-        type: "Feature" as const,
-        geometry: d.geometry,
-        properties: d.properties
-      }))
+      features: [
+        ...addPoints.map((d) => ({
+          type: "Feature" as const,
+          geometry: d.geometry,
+          properties: d.properties
+        })),
+        ...addLines.map((d) => ({
+          type: "Feature" as const,
+          geometry: d.geometry,
+          properties: { ...d.properties, _draft_kind: "add_line" }
+        })),
+        ...addPolygons.map((d) => ({
+          type: "Feature" as const,
+          geometry: d.geometry,
+          properties: { ...d.properties, _draft_kind: "add_polygon" }
+        }))
+      ]
     };
   }, [pendingDrafts]);
 
@@ -252,11 +301,67 @@ export default function App() {
     (feature: AtlasFeature | null) => {
       if (editMode === "edit_properties" && feature) {
         handleEditPropertiesSelect(feature);
-      } else if (editMode !== "add_point") {
+      } else if (editMode === "move_point" && feature) {
+        // Open move confirmation modal — geometry type must be Point
+        if (feature.geometry.type === "Point") {
+          setMoveTarget(feature);
+        }
+      } else if (editMode === "propose_delete" && feature) {
+        setDeleteTarget(feature);
+      } else if (editMode !== "add_point" && editMode !== "draw_line" && editMode !== "draw_polygon") {
         setSelectedFeature(feature);
       }
     },
     [editMode, handleEditPropertiesSelect]
+  );
+
+  // Called by MoveConfirmModal on confirm
+  const handleMoveConfirm = useCallback(
+    (reason: string) => {
+      if (!moveTarget || moveTarget.geometry.type !== "Point") return;
+      const coords = moveTarget.geometry.coordinates as [number, number];
+      addMoveDraft(
+        moveTarget.properties.id,
+        coords,
+        coords, // initial new position = same; user drags the marker to the new spot
+        reason
+      );
+      setMoveTarget(null);
+    },
+    [moveTarget, addMoveDraft]
+  );
+
+  // Called by DeleteConfirmModal on confirm
+  const handleDeleteConfirm = useCallback(
+    (reason: string) => {
+      if (!deleteTarget) return;
+      const targetLayer = (deleteTarget.properties.target_layer as string | undefined) ?? "settlements";
+      addDeleteProposalDraft(
+        deleteTarget.properties.id,
+        targetLayer as TargetLayer,
+        reason
+      );
+      setDeleteTarget(null);
+    },
+    [deleteTarget, addDeleteProposalDraft]
+  );
+
+  // Called by DrawingLayer when a line drawing is finalized
+  const handleLineFinished = useCallback(
+    (coords: [number, number][], targetLayer: LineTargetLayer) => {
+      const id = addLineDraft(coords, targetLayer, {});
+      setLineDraftId(id);
+    },
+    [addLineDraft]
+  );
+
+  // Called by DrawingLayer when a polygon drawing is finalized
+  const handlePolygonFinished = useCallback(
+    (ring: [number, number][], targetLayer: PolygonTargetLayer) => {
+      const id = addPolygonDraft(ring, targetLayer, {});
+      setPolygonDraftId(id);
+    },
+    [addPolygonDraft]
   );
 
   return (
@@ -320,8 +425,42 @@ export default function App() {
           ) : (
             <div className="map-loading">Preparing map...</div>
           )}
+
+          {/* Phase 4: Move-point markers + dashed displacement lines */}
+          <MovePointLayer map={map} />
+
+          {/* Phase 4: In-progress line/polygon drawing */}
+          <DrawingLayer
+            map={map}
+            editMode={editMode}
+            onLineFinished={handleLineFinished}
+            onPolygonFinished={handlePolygonFinished}
+          />
+
           <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
         </div>
+
+        {/* Phase 4: Move confirmation modal */}
+        {moveTarget && (
+          <MoveConfirmModal
+            featureId={moveTarget.properties.id}
+            featureName={moveTarget.properties.name}
+            onConfirm={handleMoveConfirm}
+            onCancel={() => setMoveTarget(null)}
+          />
+        )}
+
+        {/* Phase 4: Delete proposal confirmation modal */}
+        {deleteTarget && (
+          <DeleteConfirmModal
+            featureId={deleteTarget.properties.id}
+            featureName={deleteTarget.properties.name}
+            onConfirm={handleDeleteConfirm}
+            onCancel={() => setDeleteTarget(null)}
+          />
+        )}
+
+        {/* Existing add-point / edit-properties form */}
         {formDraftId && (
           <FeatureForm
             mode={editMode === "edit_properties" ? "edit_properties" : "add_point"}
@@ -329,6 +468,36 @@ export default function App() {
             sourcesById={sourcesById}
             existingFeatureIds={allFeatureIds}
             onClose={() => setFormDraftId(null)}
+          />
+        )}
+
+        {/* Phase 4: Line feature form (opens after drawing finalized) */}
+        {lineDraftId && (
+          <LineFeatureForm
+            draftId={lineDraftId}
+            sourcesById={sourcesById}
+            existingFeatureIds={allFeatureIds}
+            onClose={() => setLineDraftId(null)}
+          />
+        )}
+
+        {/* Phase 4: Polygon feature form (opens after drawing finalized) */}
+        {polygonDraftId && (
+          <PolygonFeatureForm
+            draftId={polygonDraftId}
+            sourcesById={sourcesById}
+            existingFeatureIds={allFeatureIds}
+            onClose={() => setPolygonDraftId(null)}
+          />
+        )}
+
+        {/* Phase 4: Relations editor panel (form-only, no map interaction) */}
+        {editMode === "edit_relations" && (
+          <RelationsEditor
+            sourcesById={sourcesById}
+            layers={layers}
+            stubs={stubs}
+            selectedFeature={selectedFeature}
           />
         )}
       </main>

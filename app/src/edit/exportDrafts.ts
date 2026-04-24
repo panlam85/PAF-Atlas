@@ -2,31 +2,51 @@
  * exportDrafts — builds and validates the proposal JSON for download.
  *
  * Strict Ajv run over add-point drafts: any failure blocks export.
- * edit-properties drafts are included as-is (no schema to validate against).
+ * Other draft kinds are included as-is (no schema to validate against client-side,
+ * except RelationDrafts which are validated against relation.schema.json).
  *
  * Output filename: drafts-YYYY-MM-DD-HHmm-<author>.geojson
  * (kept .geojson extension per JonJon's ingest contract)
  *
- * Payload shape:
+ * Payload shape (v2):
  * {
- *   drafts_version: "1",
+ *   drafts_version: "2",
  *   generated_at: ISO,
  *   author: string,
- *   add_point: GeoJSON FeatureCollection (with target_layer + _draft_id preserved),
- *   edit_properties: EditPropertiesDraft[]
+ *   add_point: GeoJSON FeatureCollection,
+ *   edit_properties: EditPropertiesDraft[],
+ *   move_point: MoveDraft[],
+ *   propose_delete: DeleteProposalDraft[],
+ *   add_line: LineDraft[],
+ *   add_polygon: PolygonDraft[],
+ *   add_relation: RelationDraft[]
  * }
  */
 
 import type { FeatureCollection } from "geojson";
 import { validateDraft } from "./validateDraft";
-import type { DraftFeature, AddPointDraft, EditPropertiesDraft } from "./useEditStore";
+import type {
+  DraftFeature,
+  AddPointDraft,
+  EditPropertiesDraft,
+  MoveDraft,
+  DeleteProposalDraft,
+  LineDraft,
+  PolygonDraft,
+  RelationDraft
+} from "./useEditStore";
 
 export interface ExportPayload {
-  drafts_version: "1";
+  drafts_version: "2";
   generated_at: string;
   author: string;
   add_point: FeatureCollection;
   edit_properties: EditPropertiesDraft[];
+  move_point: MoveDraft[];
+  propose_delete: DeleteProposalDraft[];
+  add_line: LineDraft[];
+  add_polygon: PolygonDraft[];
+  add_relation: RelationDraft[];
 }
 
 export type ExportResult =
@@ -36,9 +56,15 @@ export type ExportResult =
 export function exportDrafts(drafts: DraftFeature[], author: string): ExportResult {
   const addPoints = drafts.filter((d): d is AddPointDraft => d.kind === "add_point");
   const editProps = drafts.filter((d): d is EditPropertiesDraft => d.kind === "edit_properties");
+  const moves = drafts.filter((d): d is MoveDraft => d.kind === "move_point");
+  const deletes = drafts.filter((d): d is DeleteProposalDraft => d.kind === "propose_delete");
+  const lines = drafts.filter((d): d is LineDraft => d.kind === "add_line");
+  const polygons = drafts.filter((d): d is PolygonDraft => d.kind === "add_polygon");
+  const relations = drafts.filter((d): d is RelationDraft => d.kind === "add_relation");
+
+  const allErrors: string[] = [];
 
   // Strict validation of add-point drafts
-  const allErrors: string[] = [];
   for (const draft of addPoints) {
     const result = validateDraft(draft);
     if (!result.valid) {
@@ -46,6 +72,49 @@ export function exportDrafts(drafts: DraftFeature[], author: string): ExportResu
       for (const err of result.errors) {
         allErrors.push(`[${label}] ${err}`);
       }
+    }
+  }
+
+  // Strict validation of add-line drafts (require ≥2 coords and name)
+  for (const draft of lines) {
+    if (draft.geometry.coordinates.length < 2) {
+      allErrors.push(`[${draft._draft_id}] Line must have at least 2 vertices`);
+    }
+    if (!draft.properties.name) {
+      allErrors.push(`[${draft._draft_id}] Line draft requires a name`);
+    }
+  }
+
+  // Strict validation of add-polygon drafts (require ≥3 unique coords and name)
+  for (const draft of polygons) {
+    const ring = draft.geometry.coordinates[0] ?? [];
+    // ring is closed so effective vertex count = length - 1
+    if (ring.length - 1 < 3) {
+      allErrors.push(`[${draft._draft_id}] Polygon must have at least 3 vertices`);
+    }
+    if (!draft.properties.name) {
+      allErrors.push(`[${draft._draft_id}] Polygon draft requires a name`);
+    }
+  }
+
+  // Strict validation of relation drafts
+  for (const draft of relations) {
+    const r = draft.relation;
+    if (!r.id || !r.subject_id || !r.predicate || !r.object_id) {
+      allErrors.push(`[${draft._draft_id}] Relation requires id, subject_id, predicate, object_id`);
+    }
+    if (!r.confidence) {
+      allErrors.push(`[${draft._draft_id}] Relation requires confidence`);
+    }
+    if (!r.source_ids || r.source_ids.length === 0) {
+      allErrors.push(`[${draft._draft_id}] Relation requires at least one source_id`);
+    }
+  }
+
+  // Move drafts require a reason
+  for (const draft of moves) {
+    if (!draft.reason.trim()) {
+      allErrors.push(`[${draft._draft_id}] Move draft requires a reason for relocation`);
     }
   }
 
@@ -70,11 +139,16 @@ export function exportDrafts(drafts: DraftFeature[], author: string): ExportResu
   };
 
   const payload: ExportPayload = {
-    drafts_version: "1",
+    drafts_version: "2",
     generated_at: now.toISOString(),
     author,
     add_point: featureCollection,
-    edit_properties: editProps
+    edit_properties: editProps,
+    move_point: moves,
+    propose_delete: deletes,
+    add_line: lines,
+    add_polygon: polygons,
+    add_relation: relations
   };
 
   return { ok: true, payload, filename };

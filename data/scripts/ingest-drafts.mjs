@@ -57,9 +57,9 @@ try {
   process.exit(1);
 }
 
-if (!proposal.drafts_version || !proposal.add_point || !proposal.edit_properties) {
+if (!proposal.drafts_version) {
   console.error(
-    "Invalid proposal format. Expected {drafts_version, add_point, edit_properties}."
+    "Invalid proposal format. Expected {drafts_version, ...}."
   );
   process.exit(1);
 }
@@ -116,6 +116,66 @@ async function getLayer(key) {
     layerCache.set(key, await loadLayer(key));
   }
   return layerCache.get(key);
+}
+
+// ---- Process move-point drafts -------------------------------------------
+
+const moveDrafts = proposal.move_point ?? [];
+console.log(`\nProcessing ${moveDrafts.length} move-point draft(s)…`);
+
+for (const move of moveDrafts) {
+  const { target_feature_id, new_lnglat, original_lnglat, reason } = move;
+  if (!target_feature_id || !new_lnglat) {
+    console.warn(`  ⚠ Skipping malformed move draft: ${move._draft_id}`);
+    continue;
+  }
+
+  // Search all layer files for the target feature
+  let found = false;
+  const layerFiles = await fs.readdir(LAYERS_DIR);
+  for (const file of layerFiles) {
+    if (!file.endsWith(".geojson")) continue;
+    const layerKey = file.replace(".geojson", "");
+    const layer = await getLayer(layerKey);
+    const idx = layer.features.findIndex((f) => f.properties?.id === target_feature_id);
+    if (idx === -1) continue;
+
+    const feature = layer.features[idx];
+    // Only move Point features
+    if (feature.geometry.type !== "Point") {
+      console.warn(`  ⚠ ${target_feature_id} is not a Point (${feature.geometry.type}) — skipping move`);
+      found = true;
+      break;
+    }
+
+    // Preserve geometry history
+    const prevCoords = feature.geometry.coordinates;
+    const geomHistory = feature.properties.geometry_history ?? [];
+    geomHistory.push({
+      coordinates: prevCoords,
+      changed_at: move.draft_created_at ?? new Date().toISOString(),
+      changed_by: move.draft_author ?? "unknown",
+      reason: reason ?? ""
+    });
+
+    layer.features[idx] = {
+      ...feature,
+      geometry: { type: "Point", coordinates: new_lnglat },
+      properties: {
+        ...feature.properties,
+        geometry_changed_from: original_lnglat ?? prevCoords,
+        geometry_history: geomHistory
+      }
+    };
+    modifiedLayers.add(layerKey);
+    console.log(`  ✥ Moved ${target_feature_id} in ${layerKey}`);
+    found = true;
+    break;
+  }
+
+  if (!found) {
+    console.warn(`  ⚠ Target feature not found in any layer: ${target_feature_id}`);
+  }
 }
 
 // ---- Process add-point drafts ---------------------------------------------
@@ -185,6 +245,192 @@ for (const patch of editProps) {
   layer.features[idx] = { ...layer.features[idx], properties: merged };
   modifiedLayers.add(target_layer);
   console.log(`  ~ Patched ${target_feature_id} in ${target_layer}`);
+}
+
+// ---- Process propose-delete drafts ----------------------------------------
+
+const deleteProposals = proposal.propose_delete ?? [];
+console.log(`\nProcessing ${deleteProposals.length} propose-delete draft(s)…`);
+
+for (const del of deleteProposals) {
+  const { target_feature_id, target_layer, reason } = del;
+  if (!target_feature_id) {
+    console.warn(`  ⚠ Skipping malformed propose-delete draft: ${del._draft_id}`);
+    continue;
+  }
+
+  // If target_layer given, check that first; otherwise search all layers
+  const searchLayers = target_layer ? [target_layer] : (await fs.readdir(LAYERS_DIR))
+    .filter((f) => f.endsWith(".geojson"))
+    .map((f) => f.replace(".geojson", ""));
+
+  let found = false;
+  for (const layerKey of searchLayers) {
+    const layer = await getLayer(layerKey);
+    const idx = layer.features.findIndex((f) => f.properties?.id === target_feature_id);
+    if (idx === -1) continue;
+
+    layer.features[idx] = {
+      ...layer.features[idx],
+      properties: {
+        ...layer.features[idx].properties,
+        proposed_delete: true,
+        delete_reason: reason ?? "",
+        proposed_by: del.draft_author ?? "unknown",
+        proposed_at: del.draft_created_at ?? new Date().toISOString()
+      }
+    };
+    modifiedLayers.add(layerKey);
+    console.log(`  🗑 Flagged ${target_feature_id} in ${layerKey} as proposed_delete`);
+    found = true;
+    break;
+  }
+
+  if (!found) {
+    console.warn(`  ⚠ Target feature not found for deletion proposal: ${target_feature_id}`);
+  }
+}
+
+// ---- Process add-line drafts -----------------------------------------------
+
+const addLines = proposal.add_line ?? [];
+console.log(`\nProcessing ${addLines.length} add-line draft(s)…`);
+
+for (const lineDraft of addLines) {
+  const targetLayer = lineDraft.target_layer ?? lineDraft.properties?.target_layer;
+  if (!targetLayer) {
+    console.warn(`  ⚠ Skipping add-line draft with no target_layer: ${lineDraft._draft_id}`);
+    continue;
+  }
+
+  const layer = await getLayer(targetLayer);
+  const featureId = lineDraft.properties?.id;
+
+  if (featureId) {
+    const existing = layer.features.findIndex((f) => f.properties?.id === featureId);
+    if (existing !== -1) {
+      console.log(`  → Already present: ${featureId} (skipping)`);
+      continue;
+    }
+  }
+
+  const cleanedProperties = stripDraftFields(lineDraft.properties ?? {});
+  const committed = {
+    type: "Feature",
+    geometry: lineDraft.geometry,
+    properties: cleanedProperties
+  };
+
+  layer.features.push(committed);
+  modifiedLayers.add(targetLayer);
+  console.log(`  + Appended line ${featureId ?? lineDraft._draft_id} to ${targetLayer}`);
+}
+
+// ---- Process add-polygon drafts --------------------------------------------
+
+const addPolygons = proposal.add_polygon ?? [];
+console.log(`\nProcessing ${addPolygons.length} add-polygon draft(s)…`);
+
+for (const polyDraft of addPolygons) {
+  const targetLayer = polyDraft.target_layer ?? polyDraft.properties?.target_layer;
+  if (!targetLayer) {
+    console.warn(`  ⚠ Skipping add-polygon draft with no target_layer: ${polyDraft._draft_id}`);
+    continue;
+  }
+
+  const layer = await getLayer(targetLayer);
+  const featureId = polyDraft.properties?.id;
+
+  if (featureId) {
+    const existing = layer.features.findIndex((f) => f.properties?.id === featureId);
+    if (existing !== -1) {
+      console.log(`  → Already present: ${featureId} (skipping)`);
+      continue;
+    }
+  }
+
+  const cleanedProperties = stripDraftFields(polyDraft.properties ?? {});
+  const committed = {
+    type: "Feature",
+    geometry: polyDraft.geometry,
+    properties: cleanedProperties
+  };
+
+  layer.features.push(committed);
+  modifiedLayers.add(targetLayer);
+  console.log(`  + Appended polygon ${featureId ?? polyDraft._draft_id} to ${targetLayer}`);
+}
+
+// ---- Process add-relation drafts -------------------------------------------
+
+const addRelations = proposal.add_relation ?? [];
+console.log(`\nProcessing ${addRelations.length} add-relation draft(s)…`);
+
+if (addRelations.length > 0) {
+  const RELATIONS_DIR = path.join(ROOT, "data", "relations");
+  const CULTIC_DIR = path.join(ROOT, "data", "cultic");
+  const RELATIONS_PATH = path.join(RELATIONS_DIR, "relations.json");
+  const CULTIC_PATH = path.join(CULTIC_DIR, "cultic_relations.json");
+
+  // Cultic predicates route to cultic_relations.json
+  const culticPredicates = new Set(["sacred_to", "dedicated_to", "cult_of", "named_from"]);
+
+  // Load existing relations files
+  let existingRelations = [];
+  let existingCultic = [];
+  try {
+    existingRelations = JSON.parse(await fs.readFile(RELATIONS_PATH, "utf8"));
+  } catch { existingRelations = []; }
+  try {
+    existingCultic = JSON.parse(await fs.readFile(CULTIC_PATH, "utf8"));
+  } catch { existingCultic = []; }
+
+  const existingRelationIds = new Set(existingRelations.map((r) => r.id));
+  const existingCulticIds = new Set(existingCultic.map((r) => r.id));
+
+  let relationsModified = false;
+  let culticModified = false;
+
+  for (const relDraft of addRelations) {
+    const relation = relDraft.relation;
+    if (!relation || !relation.id || !relation.subject_id || !relation.predicate || !relation.object_id) {
+      console.warn(`  ⚠ Skipping malformed relation draft: ${relDraft._draft_id}`);
+      continue;
+    }
+
+    // Strip draft-only fields from relation
+    const committed = { ...relation };
+    delete committed.draft_author;
+
+    if (culticPredicates.has(relation.predicate)) {
+      if (existingCulticIds.has(relation.id)) {
+        console.log(`  → Cultic relation already present: ${relation.id} (skipping)`);
+        continue;
+      }
+      existingCultic.push(committed);
+      existingCulticIds.add(relation.id);
+      culticModified = true;
+      console.log(`  + Appended cultic relation ${relation.id}`);
+    } else {
+      if (existingRelationIds.has(relation.id)) {
+        console.log(`  → Relation already present: ${relation.id} (skipping)`);
+        continue;
+      }
+      existingRelations.push(committed);
+      existingRelationIds.add(relation.id);
+      relationsModified = true;
+      console.log(`  + Appended relation ${relation.id}`);
+    }
+  }
+
+  if (relationsModified) {
+    await fs.writeFile(RELATIONS_PATH, JSON.stringify(existingRelations, null, 2) + "\n", "utf8");
+    console.log(`  ✓ Wrote data/relations/relations.json`);
+  }
+  if (culticModified) {
+    await fs.writeFile(CULTIC_PATH, JSON.stringify(existingCultic, null, 2) + "\n", "utf8");
+    console.log(`  ✓ Wrote data/cultic/cultic_relations.json`);
+  }
 }
 
 // ---- Write modified layers ------------------------------------------------
