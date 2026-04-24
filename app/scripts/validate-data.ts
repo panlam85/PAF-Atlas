@@ -89,6 +89,22 @@ function parseSourceRowsFromCsv(csvText: string): SourceRow[] {
   return rows;
 }
 
+/**
+ * The 9 Attic region values that default to Classical period.
+ * Outside this set, `period` is required (Decision 5d, R6).
+ */
+const ATTIC_9_REGIONS = new Set([
+  "urban_Athens",
+  "Piraeus",
+  "Mesogeia",
+  "Paralia",
+  "Diakria",
+  "Trikomia",
+  "Thriasian_plain",
+  "Oropia",
+  "Laureotike"
+]);
+
 async function main() {
   const appRoot = process.cwd();
   const repoRoot = path.resolve(appRoot, "..");
@@ -192,6 +208,21 @@ async function main() {
           `WARN ${layerFile}#${index} (${featureId}): part_of "${partOf}" does not resolve to a known feature_id\n`
         );
       }
+
+      // Period required for features outside Attic-9 regions (Decision 5d, R6)
+      const featureRegion = feature.properties?.region;
+      const featurePeriod = feature.properties?.period;
+      if (
+        typeof featureRegion === "string" &&
+        featureRegion &&
+        !ATTIC_9_REGIONS.has(featureRegion) &&
+        (!featurePeriod || String(featurePeriod).trim() === "")
+      ) {
+        const featureId = String(feature.properties?.id ?? `index-${index}`);
+        process.stderr.write(
+          `WARN ${layerFile}#${index} (${featureId}): region "${featureRegion}" is outside Attic-9 — period field required\n`
+        );
+      }
     });
   }
 
@@ -236,6 +267,22 @@ async function main() {
               `WARN ${stubFile}#${index} (${stubId}): unknown source_id "${srcId}" not in source_register.csv [pre-sources-expansion]\n`
             );
           }
+        }
+
+        // Period required for stubs outside Attic-9 regions (Decision 5d, R6)
+        const stubRecord = stub as Record<string, unknown>;
+        const stubRegion = stubRecord.region;
+        const stubPeriod = stubRecord.period;
+        if (
+          typeof stubRegion === "string" &&
+          stubRegion &&
+          !ATTIC_9_REGIONS.has(stubRegion) &&
+          (!stubPeriod || String(stubPeriod).trim() === "")
+        ) {
+          const stubId = String(stubRecord.id ?? `index-${index}`);
+          process.stderr.write(
+            `WARN ${stubFile}#${index} (${stubId}): region "${String(stubRegion)}" is outside Attic-9 — period field required\n`
+          );
         }
       });
     }
