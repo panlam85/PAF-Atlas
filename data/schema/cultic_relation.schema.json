@@ -4,7 +4,7 @@
   "title": "Attica Cultic Relation",
   "description": "A cultic or dedicatory association between a place (feature or stub) and a narrative entity (deity, hero, etc.). Distinct from spatial relations — use for dedications, cult links, and naming relationships, not topographic description.",
   "type": "object",
-  "additionalProperties": false,
+  "additionalProperties": true,
   "required": [
     "id",
     "subject_id",

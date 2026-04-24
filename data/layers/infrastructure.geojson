@@ -46,7 +46,7 @@
         "type": "Point",
         "coordinates": [
           23.6503,
-          37.9340
+          37.934
         ]
       }
     },
@@ -69,8 +69,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.6570,
-          37.9360
+          23.657,
+          37.936
         ]
       }
     },
@@ -87,13 +87,13 @@
           "goette-2012"
         ],
         "region": "Laureotike",
-        "notes": "Whole Laureotike mining zone; polygon-level feature. Wikidata Q985449 candidate (round-3 verification). Precision ±1500 m (district centroid)."
+        "notes": "Whole Laureotike mining zone; polygon-level feature. Wikidata Q985449 candidate (round-3 verification). Precision ±1500 m (district centroid) Known for silver mines (Paus. 1.1.1). Source: paus-periegesis-1-1."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.0300,
-          37.7150
+          24.03,
+          37.715
         ]
       }
     },
@@ -115,8 +115,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          24.0170,
-          37.7000
+          24.017,
+          37.7
         ]
       }
     },
@@ -138,8 +138,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.8900,
-          38.0600
+          23.89,
+          38.06
         ]
       }
     },
@@ -161,8 +161,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.6300,
-          38.0100
+          23.63,
+          38.01
         ]
       }
     },
@@ -183,8 +183,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.7300,
-          37.9700
+          23.73,
+          37.97
         ]
       }
     }

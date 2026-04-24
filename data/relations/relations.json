@@ -679,46 +679,6 @@
     ]
   },
   {
-    "id": "cynosarges-sacred-to-heracles",
-    "subject_id": "cynosarges",
-    "predicate": "sacred_to",
-    "object_id": "heracles",
-    "pausanias_ref": "1.19.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-topostext-book1",
-      "iep-cynosarges"
-    ],
-    "note": "IEP locates Cynosarges on southern bank of Ilissos near wall.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "cynosarges",
-      "heracles"
-    ]
-  },
-  {
-    "id": "lyceum-sacred-to-apollo",
-    "subject_id": "lyceum",
-    "predicate": "sacred_to",
-    "object_id": "apollo-lyceius",
-    "pausanias_ref": "1.19.3",
-    "confidence": "high",
-    "source_ids": [
-      "iep-lyceum",
-      "paus-periegesis-1-19",
-      "paus-topostext-book1"
-    ],
-    "note": "IEP cross-check: outside/east of city wall.",
-    "provenance_phase": [
-      "2b",
-      "2g"
-    ],
-    "_unresolved": [
-      "lyceum",
-      "apollo-lyceius"
-    ]
-  },
-  {
     "id": "ilisian-muses-on-bank-of-ilissos",
     "subject_id": "altar-ilisian-muses",
     "predicate": "adjacent_to",
@@ -999,23 +959,6 @@
     "_unresolved": [
       "myrrhinus",
       "xoanon-colaenis"
-    ]
-  },
-  {
-    "id": "athmonia-worships-artemis-amarysia",
-    "subject_id": "athmonia",
-    "predicate": "cult_of",
-    "object_id": "artemis-amarysia",
-    "pausanias_ref": "1.31.4",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Deme-level relation.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "athmonia",
-      "artemis-amarysia"
     ]
   },
   {
@@ -1305,43 +1248,6 @@
     "predicate_detail": "{subject} on boundary between {object}"
   },
   {
-    "id": "rheiti-sacred-to-demeter-kore-s1",
-    "subject_id": "rheiti-streams",
-    "predicate": "sacred_to",
-    "object_id": "demeter",
-    "pausanias_ref": "1.38.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Ritual hydrology relation.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "rheiti-streams",
-      "demeter",
-      "kore"
-    ],
-    "implementation_note": "replaces rheiti-sacred-to-demeter-kore"
-  },
-  {
-    "id": "rheiti-sacred-to-demeter-kore-s2",
-    "subject_id": "rheiti-streams",
-    "predicate": "sacred_to",
-    "object_id": "kore",
-    "pausanias_ref": "1.38.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Ritual hydrology relation.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "rheiti-streams",
-      "demeter",
-      "kore"
-    ]
-  },
-  {
     "id": "pentelikon-parnes-hymettus-attic-mountains-s1",
     "subject_id": "attica-mountains",
     "predicate": "contains",
@@ -1417,24 +1323,6 @@
     "provenance_phase": "2c",
     "_unresolved": [
       "pentelikon"
-    ]
-  },
-  {
-    "id": "hymettus-known-for-bees",
-    "subject_id": "hymettus",
-    "predicate": "known_for",
-    "object_id": "bee-pasture-honey",
-    "pausanias_ref": "1.32.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-32"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Environmental/cultural annotation.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "hymettus",
-      "bee-pasture-honey"
     ]
   },
   {
@@ -2232,122 +2120,6 @@
       "altar-of-amphiaraion"
     ],
     "predicate_detail": "{subject} east of or near {object}"
-  },
-  {
-    "id": "amphiaraion-altar-dedicated-to-five-groups-s1",
-    "subject_id": "altar-of-amphiaraion",
-    "predicate": "dedicated_to",
-    "object_id": "heracles-zeus-apollo-healer",
-    "pausanias_ref": "1.34.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "point_anchor",
-    "note": "This is an internal cult-relation; useful for feature panel, not map geometry.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "altar-of-amphiaraion",
-      "heracles-zeus-apollo-healer",
-      "heroes-and-wives",
-      "hestia-hermes-amphiaraus-amphilochus",
-      "aphrodite-panacea-iaso-hygeia-athena-healer",
-      "nymphs-pan-achelous-cephisus"
-    ],
-    "implementation_note": "replaces amphiaraion-altar-dedicated-to-five-groups"
-  },
-  {
-    "id": "amphiaraion-altar-dedicated-to-five-groups-s2",
-    "subject_id": "altar-of-amphiaraion",
-    "predicate": "dedicated_to",
-    "object_id": "heroes-and-wives",
-    "pausanias_ref": "1.34.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "point_anchor",
-    "note": "This is an internal cult-relation; useful for feature panel, not map geometry.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "altar-of-amphiaraion",
-      "heracles-zeus-apollo-healer",
-      "heroes-and-wives",
-      "hestia-hermes-amphiaraus-amphilochus",
-      "aphrodite-panacea-iaso-hygeia-athena-healer",
-      "nymphs-pan-achelous-cephisus"
-    ]
-  },
-  {
-    "id": "amphiaraion-altar-dedicated-to-five-groups-s3",
-    "subject_id": "altar-of-amphiaraion",
-    "predicate": "dedicated_to",
-    "object_id": "hestia-hermes-amphiaraus-amphilochus",
-    "pausanias_ref": "1.34.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "point_anchor",
-    "note": "This is an internal cult-relation; useful for feature panel, not map geometry.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "altar-of-amphiaraion",
-      "heracles-zeus-apollo-healer",
-      "heroes-and-wives",
-      "hestia-hermes-amphiaraus-amphilochus",
-      "aphrodite-panacea-iaso-hygeia-athena-healer",
-      "nymphs-pan-achelous-cephisus"
-    ]
-  },
-  {
-    "id": "amphiaraion-altar-dedicated-to-five-groups-s4",
-    "subject_id": "altar-of-amphiaraion",
-    "predicate": "dedicated_to",
-    "object_id": "aphrodite-panacea-iaso-hygeia-athena-healer",
-    "pausanias_ref": "1.34.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "point_anchor",
-    "note": "This is an internal cult-relation; useful for feature panel, not map geometry.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "altar-of-amphiaraion",
-      "heracles-zeus-apollo-healer",
-      "heroes-and-wives",
-      "hestia-hermes-amphiaraus-amphilochus",
-      "aphrodite-panacea-iaso-hygeia-athena-healer",
-      "nymphs-pan-achelous-cephisus"
-    ]
-  },
-  {
-    "id": "amphiaraion-altar-dedicated-to-five-groups-s5",
-    "subject_id": "altar-of-amphiaraion",
-    "predicate": "dedicated_to",
-    "object_id": "nymphs-pan-achelous-cephisus",
-    "pausanias_ref": "1.34.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "point_anchor",
-    "note": "This is an internal cult-relation; useful for feature panel, not map geometry.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "altar-of-amphiaraion",
-      "heracles-zeus-apollo-healer",
-      "heroes-and-wives",
-      "hestia-hermes-amphiaraus-amphilochus",
-      "aphrodite-panacea-iaso-hygeia-athena-healer",
-      "nymphs-pan-achelous-cephisus"
-    ]
   },
   {
     "id": "spring-of-amphiaraus-near-temple",
@@ -3414,45 +3186,6 @@
     ]
   },
   {
-    "id": "molurian-rock-sacred-to-leucothea-palaemon-s1",
-    "subject_id": "molurian-rock",
-    "predicate": "sacred_to",
-    "object_id": "leucothea",
-    "pausanias_ref": "1.44.8",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-44"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Route/landscape sacred marker.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "molurian-rock",
-      "leucothea",
-      "palaemon"
-    ],
-    "implementation_note": "replaces molurian-rock-sacred-to-leucothea-palaemon"
-  },
-  {
-    "id": "molurian-rock-sacred-to-leucothea-palaemon-s2",
-    "subject_id": "molurian-rock",
-    "predicate": "sacred_to",
-    "object_id": "palaemon",
-    "pausanias_ref": "1.44.8",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-44"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Route/landscape sacred marker.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "molurian-rock",
-      "leucothea",
-      "palaemon"
-    ]
-  },
-  {
     "id": "zeus-aphesius-temple-on-mountain-top",
     "subject_id": "temple-zeus-aphesius",
     "predicate": "above",
@@ -3529,25 +3262,6 @@
       "sounion"
     ],
     "predicate_detail": "{subject} after {object} on coastal route"
-  },
-  {
-    "id": "laurium-known-for-silver-mines",
-    "subject_id": "laurion-district",
-    "predicate": "known_for",
-    "object_id": "laurion-district",
-    "pausanias_ref": "1.1.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-1"
-    ],
-    "geometry_status": "polygon_needed",
-    "map_scope": "attica_core",
-    "note": "Economic landscape relation.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "laurium",
-      "silver-mines"
-    ]
   },
   {
     "id": "patroclus-island-off-laurium-route",
@@ -4042,25 +3756,6 @@
       "prytaneum-athens"
     ],
     "predicate_detail": "{subject} leads from {object}"
-  },
-  {
-    "id": "tripods-road-named-from-tripod-temples",
-    "subject_id": "tripods-road",
-    "predicate": "named_from",
-    "object_id": "tripod-temples",
-    "pausanias_ref": "1.20.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-20"
-    ],
-    "geometry_status": "route_corridor",
-    "map_scope": "attica_core",
-    "note": "Feature class: choregic monuments/temples.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "tripods-road",
-      "tripod-temples"
-    ]
   },
   {
     "id": "sanctuary-dionysus-near-theater-dionysus",
