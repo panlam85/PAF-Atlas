@@ -16,7 +16,18 @@
         ],
         "region": "Piraeus",
         "part_of": "piraeus-asty",
-        "notes": "Main commercial harbour; modern basin inherits ancient footprint. Pleiades 579966. Precision ±150 m."
+        "notes": "Main commercial harbour; modern basin inherits ancient footprint. Pleiades 579966. Precision ±150 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -40,7 +51,18 @@
         ],
         "region": "Piraeus",
         "part_of": "piraeus-asty",
-        "notes": "Naval ship-sheds (neōsoikoi); Philon arsenal area. Precision ±150 m."
+        "notes": "Naval ship-sheds (neōsoikoi); Philon arsenal area. Precision ±150 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -64,7 +86,18 @@
         ],
         "region": "Piraeus",
         "part_of": "piraeus-asty",
-        "notes": "Easternmost Piraeus basin; hill-fortress above. Precision ±150 m."
+        "notes": "Easternmost Piraeus basin; hill-fortress above. Precision ±150 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -87,7 +120,18 @@
           "goette-2012"
         ],
         "region": "Laureotike",
-        "notes": "Whole Laureotike mining zone; polygon-level feature. Wikidata Q985449 candidate (round-3 verification). Precision ±1500 m (district centroid) Known for silver mines (Paus. 1.1.1). Source: paus-periegesis-1-1."
+        "notes": "Whole Laureotike mining zone; polygon-level feature. Wikidata Q985449 candidate (round-3 verification). Precision ±1500 m (district centroid) Known for silver mines (Paus. 1.1.1). Source: paus-periegesis-1-1.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -110,7 +154,18 @@
         ],
         "region": "Laureotike",
         "part_of": "laurion-district",
-        "notes": "Classic cemented washery plan. Precision ±200 m."
+        "notes": "Classic cemented washery plan. Precision ±200 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -133,7 +188,18 @@
           "goette-2012"
         ],
         "region": "Trikomia",
-        "notes": "Mt. Pentelikon N slope; source of Pentelic marble for the Acropolis buildings. Precision ±800 m (quarry zone centroid)."
+        "notes": "Mt. Pentelikon N slope; source of Pentelic marble for the Acropolis buildings. Precision ±800 m (quarry zone centroid).",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -156,7 +222,18 @@
           "goette-2012"
         ],
         "region": "Thriasian_plain",
-        "notes": "Polyline: Kerameikos → Eleusis, ~22 km. Precision ±300 m (schematic centroid; full polyline deferred to digitization pass)."
+        "notes": "Polyline: Kerameikos → Eleusis, ~22 km. Precision ±300 m (schematic centroid; full polyline deferred to digitization pass).",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -178,7 +255,18 @@
           "goette-2012"
         ],
         "region": "urban_Athens",
-        "notes": "Line traced Lykabettos → Agora (Enneakrounos area). Precision ±400 m (schematic centroid; full polyline deferred)."
+        "notes": "Line traced Lykabettos → Agora (Enneakrounos area). Precision ±400 m (schematic centroid; full polyline deferred).",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -304,7 +392,18 @@
         "region": "Corinthia",
         "period": "Classical",
         "name_grc": "Λέχαιον",
-        "notes": "N harbour of Corinth on Corinthian Gulf; inner basin still visible. Paus. 2.2.3."
+        "notes": "N harbour of Corinth on Corinthian Gulf; inner basin still visible. Paus. 2.2.3.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     },
     {
@@ -332,7 +431,18 @@
         "region": "Corinthia",
         "period": "Classical",
         "name_grc": "Κεγχρεαί",
-        "notes": "E harbour of Corinth on Saronic Gulf. Paus. 2.2.3."
+        "notes": "E harbour of Corinth on Saronic Gulf. Paus. 2.2.3.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     }
   ]

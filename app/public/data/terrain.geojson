@@ -22,7 +22,18 @@
           "working-package-notes"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "located"
+        "evidence_level": "located",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Polygon",
@@ -78,7 +89,18 @@
           "working-package-notes"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "located"
+        "evidence_level": "located",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Polygon",
@@ -130,7 +152,18 @@
           "working-package-notes"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "located"
+        "evidence_level": "located",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Polygon",
@@ -182,7 +215,18 @@
           "working-package-notes"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "attested"
+        "evidence_level": "attested",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Polygon",
@@ -230,7 +274,18 @@
           "working-package-notes"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "located"
+        "evidence_level": "located",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Polygon",
@@ -278,7 +333,18 @@
           "working-package-notes"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "located"
+        "evidence_level": "located",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Polygon",
@@ -331,7 +397,18 @@
         "region": "Megaris",
         "period": "Classical",
         "name_grc": "Μινῴα",
-        "notes": "Islet off Nisaia, fortified and taken by Nikias 427 BCE (Thuc. 3.51). Modern Hagios Georgios islet."
+        "notes": "Islet off Nisaia, fortified and taken by Nikias 427 BCE (Thuc. 3.51). Modern Hagios Georgios islet.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     },
     {
@@ -359,7 +436,18 @@
         "region": "Corinthia",
         "period": "Classical",
         "name_grc": "Ἀκροκόρινθος",
-        "notes": "The citadel peak (575 m) above Corinth. Sanctuary of Aphrodite on summit (Paus. 2.5.1)."
+        "notes": "The citadel peak (575 m) above Corinth. Sanctuary of Aphrodite on summit (Paus. 2.5.1).",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     }
   ]

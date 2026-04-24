@@ -14,7 +14,18 @@
           "topos-propylaia"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "identified"
+        "evidence_level": "identified",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -69,7 +80,18 @@
           "INTERPOLATED",
           "ANCHOR"
         ],
-        "notes": "v17 corrected to ±30m via Theocharaki 2011 Fig.1 georeferencing (Pafsa R8 2026-04-24). Old coord was ~137m E of attested wall line; revised anchored on trench cluster Th28-Th34."
+        "notes": "v17 corrected to ±30m via Theocharaki 2011 Fig.1 georeferencing (Pafsa R8 2026-04-24). Old coord was ~137m E of attested wall line; revised anchored on trench cluster Th28-Th34.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "LineString",
@@ -189,7 +211,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Double gate (Dipylon = two gates). Excavated in Kerameikos. ±25 m. Anchor vertex V01/V25 of wall circuit."
+        "notes": "Double gate (Dipylon = two gates). Excavated in Kerameikos. ±25 m. Anchor vertex V01/V25 of wall circuit.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -215,7 +248,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Hiera Pyle. Excavated in Kerameikos. ±25 m. Anchor vertex V03 of wall circuit."
+        "notes": "Hiera Pyle. Excavated in Kerameikos. ±25 m. Anchor vertex V03 of wall circuit.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -243,7 +287,18 @@
         "notes": "Peiraic Gate on Piraeus road, NW slope of Pnyx. ±200 m. INTERPOLATED — literature consensus only.",
         "vertex_status": [
           "INTERPOLATED"
-        ]
+        ],
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -268,7 +323,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Melitides Gate south of Pnyx. Location disputed in literature. ±300 m. VERIFICATION_PENDING."
+        "notes": "Melitides Gate south of Pnyx. Location disputed in literature. ±300 m. VERIFICATION_PENDING.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -293,7 +359,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Hippades Gate, south sector. Location conjectural. ±400 m. VERIFICATION_PENDING."
+        "notes": "Hippades Gate, south sector. Location conjectural. ±400 m. VERIFICATION_PENDING.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -318,7 +395,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Itonian Gate, SE corner toward Phaleron road. ±250 m. VERIFICATION_PENDING."
+        "notes": "Itonian Gate, SE corner toward Phaleron road. ±250 m. VERIFICATION_PENDING.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -346,7 +434,18 @@
         "notes": "Diomeian Gate, east sector toward Kynosarges/Diomeia deme. ±500 m. INTERPOLATED.",
         "vertex_status": [
           "INTERPOLATED"
-        ]
+        ],
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -371,7 +470,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Diocharous Gate, NE toward Lyceum. ±500 m. VERIFICATION_PENDING."
+        "notes": "Diocharous Gate, NE toward Lyceum. ±500 m. VERIFICATION_PENDING.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -396,7 +506,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "Acharnian Gate, north, main N artery toward Acharnai. ±250 m. VERIFICATION_PENDING."
+        "notes": "Acharnian Gate, north, main N artery toward Acharnai. ±250 m. VERIFICATION_PENDING.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -421,7 +542,18 @@
         "region": "urban_Athens",
         "part_of": "themistoklean-wall-circuit",
         "period": "Classical",
-        "notes": "North Gate (Plataean Gate, conjectural). Canonical-set status debated. ±400 m. VERIFICATION_PENDING."
+        "notes": "North Gate (Plataean Gate, conjectural). Canonical-set status debated. ±400 m. VERIFICATION_PENDING.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -447,7 +579,18 @@
         ],
         "region": "Paralia",
         "part_of": "sounion-sanctuary",
-        "notes": "413/12 BCE fortification enclosing Poseidon sanctuary (Thuc. 8.4). Preserved isodomic masonry. Pleiades 580086. Precision ±30 m."
+        "notes": "413/12 BCE fortification enclosing Poseidon sanctuary (Thuc. 8.4). Preserved isodomic masonry. Pleiades 580086. Precision ±30 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -471,7 +614,18 @@
           "ober-1985-fortress-attica"
         ],
         "region": "Diakria",
-        "notes": "Garrison deme; preserved circuit ~800 m perimeter. Pleiades 580097. ToposText 382240DRha. Wikidata Q1768553. Precision ±40 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0258, 38.2181] (was [24.0252, 38.218])."
+        "notes": "Garrison deme; preserved circuit ~800 m perimeter. Pleiades 580097. ToposText 382240DRha. Wikidata Q1768553. Precision ±40 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0258, 38.2181] (was [24.0252, 38.218]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -495,7 +649,18 @@
           "munn-1993-defense-attica"
         ],
         "region": "Trikomia",
-        "notes": "Superbly preserved 4th-c. circuit on Kithairon (Gyphtokastro). Coord CORRECTED Round 2: 23.4970/38.1900 → 23.3749/38.1797 (~10 km west; ToposText 382234FEle). Pleiades 540756. Wikidata Q1328318. Precision ±40 m."
+        "notes": "Superbly preserved 4th-c. circuit on Kithairon (Gyphtokastro). Coord CORRECTED Round 2: 23.4970/38.1900 → 23.3749/38.1797 (~10 km west; ToposText 382234FEle). Pleiades 540756. Wikidata Q1328318. Precision ±40 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -519,7 +684,18 @@
           "munn-1993-defense-attica"
         ],
         "region": "Trikomia",
-        "notes": "Thrasyboulos 404/3 base on Mt. Parnes. Coord CORRECTED Round 2: 23.6680/38.1350 → 23.6370/38.1400 (~2.8 km west; ToposText 381236DPhy). Pleiades 606355. Wikidata Q2089186. Precision ±50 m."
+        "notes": "Thrasyboulos 404/3 base on Mt. Parnes. Coord CORRECTED Round 2: 23.6680/38.1350 → 23.6370/38.1400 (~2.8 km west; ToposText 381236DPhy). Pleiades 606355. Wikidata Q2089186. Precision ±50 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",

@@ -9,7 +9,18 @@
       "paus-periegesis-1-19",
       "hdt-5-63"
     ],
-    "notes": "Demigod; cult at Kynosarges."
+    "notes": "Demigod; cult at Kynosarges.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "demeter",
@@ -20,7 +31,18 @@
     "source_ids": [
       "paus-periegesis-1-38"
     ],
-    "notes": "Goddess; Eleusinian cult."
+    "notes": "Goddess; Eleusinian cult.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "kore",
@@ -31,7 +53,18 @@
     "source_ids": [
       "paus-periegesis-1-38"
     ],
-    "notes": "Eleusinian cult."
+    "notes": "Eleusinian cult.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "leucothea",
@@ -42,7 +75,18 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ],
-    "notes": "Sea-goddess; Megarid cult."
+    "notes": "Sea-goddess; Megarid cult.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "palaemon",
@@ -53,7 +97,18 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ],
-    "notes": "Child-god; Megarid cult."
+    "notes": "Child-god; Megarid cult.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "theseus",
@@ -64,7 +119,18 @@
     "source_ids": [
       "plut-theseus-18"
     ],
-    "notes": "Attic founder-hero."
+    "notes": "Attic founder-hero.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "alcathous",
@@ -76,7 +142,18 @@
       "paus-periegesis-1-41",
       "paus-periegesis-1-42"
     ],
-    "notes": "Founder-hero of Megara."
+    "notes": "Founder-hero of Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "nisus",
@@ -87,7 +164,18 @@
     "source_ids": [
       "paus-periegesis-1-39"
     ],
-    "notes": "Founder-hero of Nisaia."
+    "notes": "Founder-hero of Nisaia.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "procrustes",
@@ -99,7 +187,18 @@
       "paus-periegesis-1-38",
       "plut-theseus-11"
     ],
-    "notes": "Bandit slain by Theseus."
+    "notes": "Bandit slain by Theseus.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "skiron",
@@ -111,7 +210,18 @@
       "paus-periegesis-1-44",
       "plut-theseus-10"
     ],
-    "notes": "Bandit; Skironian road namesake."
+    "notes": "Bandit; Skironian road namesake.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "theagenes",
@@ -124,7 +234,18 @@
       "paus-periegesis-1-41",
       "thuc-1-126"
     ],
-    "notes": "Tyrant of Megara c.600 BCE; fountain-builder."
+    "notes": "Tyrant of Megara c.600 BCE; fountain-builder.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "miltiades",
@@ -137,7 +258,18 @@
       "hdt-6-103",
       "hdt-6-136"
     ],
-    "notes": "Athenian general, Marathon 490 BCE."
+    "notes": "Athenian general, Marathon 490 BCE.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "orsippus",
@@ -148,7 +280,18 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ],
-    "notes": "Megarian Olympic victor."
+    "notes": "Megarian Olympic victor.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "persian-landing-490-bce",
@@ -159,7 +302,18 @@
       "hdt-6-102",
       "hdt-6-107"
     ],
-    "notes": "Darius I expedition — disembarkation at Marathon bay."
+    "notes": "Darius I expedition — disembarkation at Marathon bay.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "persian-ascent-480-bce",
@@ -170,7 +324,18 @@
       "hdt-8-52",
       "hdt-8-53"
     ],
-    "notes": "Xerxes sack of Athens."
+    "notes": "Xerxes sack of Athens.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "battle-of-marathon",
@@ -181,7 +346,18 @@
       "hdt-6-103",
       "hdt-6-117"
     ],
-    "notes": "Battle itself (abstract); the battlefield geometry is `marathon-battlefield`."
+    "notes": "Battle itself (abstract); the battlefield geometry is `marathon-battlefield`.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "euippus",
@@ -192,7 +368,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Megarian mythic prince."
+    "notes": "Megarian mythic prince.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "ischepolis",
@@ -203,7 +390,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Megarian mythic prince."
+    "notes": "Megarian mythic prince.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "tereus",
@@ -214,7 +412,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Tomb at Megara."
+    "notes": "Tomb at Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "hyllus",
@@ -225,7 +434,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Son of Herakles; tomb at Megara."
+    "notes": "Son of Herakles; tomb at Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "ion",
@@ -236,7 +456,18 @@
     "source_ids": [
       "paus-periegesis-1-31"
     ],
-    "notes": "Eponymous Ionian ancestor; grave at Potamoi."
+    "notes": "Eponymous Ionian ancestor; grave at Potamoi.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "kar",
@@ -247,7 +478,18 @@
     "source_ids": [
       "paus-periegesis-1-39"
     ],
-    "notes": "Mythic Megarian king; tomb on Scironian road."
+    "notes": "Mythic Megarian king; tomb on Scironian road.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "lelex",
@@ -258,7 +500,18 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ],
-    "notes": "Mythic Megarian king."
+    "notes": "Mythic Megarian king.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "megareus",
@@ -269,7 +522,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Eponymous hero of Megara."
+    "notes": "Eponymous hero of Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "alcmena",
@@ -280,7 +544,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Mother of Herakles; tomb at Megara."
+    "notes": "Mother of Herakles; tomb at Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "autonoe",
@@ -291,7 +566,18 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ],
-    "notes": "Tomb at Megara."
+    "notes": "Tomb at Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "hippolyte",
@@ -302,7 +588,18 @@
     "source_ids": [
       "paus-periegesis-1-41"
     ],
-    "notes": "Amazon queen; tomb at Megara."
+    "notes": "Amazon queen; tomb at Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "coroebus",
@@ -313,7 +610,18 @@
     "source_ids": [
       "paus-periegesis-1-43"
     ],
-    "notes": "Megarian hero."
+    "notes": "Megarian hero.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "manto",
@@ -324,7 +632,18 @@
     "source_ids": [
       "paus-periegesis-1-43"
     ],
-    "notes": "Seeress; tomb at Megara."
+    "notes": "Seeress; tomb at Megara.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "astycratea",
@@ -335,7 +654,18 @@
     "source_ids": [
       "paus-periegesis-1-43"
     ],
-    "notes": "Megarian mythic woman."
+    "notes": "Megarian mythic woman.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "iphinoe",
@@ -346,7 +676,18 @@
     "source_ids": [
       "paus-periegesis-1-43"
     ],
-    "notes": "Mythic Megarian woman."
+    "notes": "Mythic Megarian woman.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "pyrgo",
@@ -357,7 +698,18 @@
     "source_ids": [
       "paus-periegesis-1-43"
     ],
-    "notes": "Mythic Megarian woman."
+    "notes": "Mythic Megarian woman.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "athena",
@@ -369,7 +721,18 @@
       "paus-periegesis-1-24",
       "hdt-8-40"
     ],
-    "notes": "Patroness of Athens."
+    "notes": "Patroness of Athens.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "poseidon",
@@ -381,7 +744,18 @@
       "paus-periegesis-1-1",
       "hdt-8-55"
     ],
-    "notes": "Sea-god; major Attic cults at Sounion + Erechtheion contest with Athena."
+    "notes": "Sea-god; major Attic cults at Sounion + Erechtheion contest with Athena.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "zeus-eleutherios",
@@ -392,7 +766,18 @@
     "source_ids": [
       "paus-periegesis-1-3"
     ],
-    "notes": "Cult at Royal Stoa area after Plataia."
+    "notes": "Cult at Royal Stoa area after Plataia.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "earth-great-goddess",
@@ -403,7 +788,18 @@
     "source_ids": [
       "paus-periegesis-1-22"
     ],
-    "notes": "Paus. 1.22.3 cult near Olympieion."
+    "notes": "Paus. 1.22.3 cult near Olympieion.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "apollo-dionysodotus",
@@ -414,7 +810,18 @@
     "source_ids": [
       "paus-periegesis-1-31"
     ],
-    "notes": "Paus. 1.31.4, deme Phlya."
+    "notes": "Paus. 1.31.4, deme Phlya.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "artemis-selasphoros",
@@ -425,7 +832,18 @@
     "source_ids": [
       "paus-periegesis-1-31"
     ],
-    "notes": "Paus. 1.31.4, deme Phlya."
+    "notes": "Paus. 1.31.4, deme Phlya.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "dionysus-anthios",
@@ -436,7 +854,18 @@
     "source_ids": [
       "paus-periegesis-1-31"
     ],
-    "notes": "Paus. 1.31.4, deme Phlya."
+    "notes": "Paus. 1.31.4, deme Phlya.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "ismenid-nymphs",
@@ -447,7 +876,18 @@
     "source_ids": [
       "paus-periegesis-1-31"
     ],
-    "notes": "Paus. 1.31.4, deme Phlya."
+    "notes": "Paus. 1.31.4, deme Phlya.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "apollo-lyceius",
@@ -458,7 +898,18 @@
     "source_ids": [
       "paus-periegesis-1-19"
     ],
-    "notes": "Cult at Lyceum gymnasium."
+    "notes": "Cult at Lyceum gymnasium.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "artemis-amarysia",
@@ -469,7 +920,18 @@
     "source_ids": [
       "paus-periegesis-1-31"
     ],
-    "notes": "Paus. 1.31.5."
+    "notes": "Paus. 1.31.5.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "procrustes-killing-place",
@@ -480,7 +942,18 @@
     "source_ids": [
       "paus-periegesis-1-38"
     ],
-    "notes": "Paus. 1.38.5 on Sacred Way. Landmark in Theseus cycle; no fixable geometry."
+    "notes": "Paus. 1.38.5 on Sacred Way. Landmark in Theseus cycle; no fixable geometry.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "phytalus-place",
@@ -491,7 +964,18 @@
     "source_ids": [
       "paus-periegesis-1-37"
     ],
-    "notes": "Paus. 1.37.2. Sacred Way Theseus-purification landmark; no fixable geometry."
+    "notes": "Paus. 1.37.2. Sacred Way Theseus-purification landmark; no fixable geometry.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "skiron-place",
@@ -502,7 +986,18 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ],
-    "notes": "Megara-Corinth coast landmark in Theseus cycle; absorbed into scironian-road stub."
+    "notes": "Megara-Corinth coast landmark in Theseus cycle; absorbed into scironian-road stub.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "heracles-zeus-apollo-healer",
@@ -513,7 +1008,18 @@
     "source_ids": [
       "paus-periegesis-1-34"
     ],
-    "notes": "Amphiareion altar-division (Paus. 1.34.3). See cultic_splits.json — Pafsa call is KEEP AS GROUP: the altar itself bundles these three as a cultic unit, not as separate altars."
+    "notes": "Amphiareion altar-division (Paus. 1.34.3). See cultic_splits.json — Pafsa call is KEEP AS GROUP: the altar itself bundles these three as a cultic unit, not as separate altars.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "heroes-and-wives",
@@ -524,7 +1030,18 @@
     "source_ids": [
       "paus-periegesis-1-34"
     ],
-    "notes": "Amphiareion altar (Paus. 1.34.3). GROUP — generic phrasing, not a specific deity list."
+    "notes": "Amphiareion altar (Paus. 1.34.3). GROUP — generic phrasing, not a specific deity list.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "hestia-hermes-amphiaraus-amphilochus",
@@ -535,7 +1052,18 @@
     "source_ids": [
       "paus-periegesis-1-34"
     ],
-    "notes": "Amphiareion altar 2nd part (Paus. 1.34.3). GROUP — unit altar-assignment."
+    "notes": "Amphiareion altar 2nd part (Paus. 1.34.3). GROUP — unit altar-assignment.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "aphrodite-panacea-iaso-hygeia-athena-healer",
@@ -546,7 +1074,18 @@
     "source_ids": [
       "paus-periegesis-1-34"
     ],
-    "notes": "Amphiareion altar 3rd part (Paus. 1.34.3). GROUP — unit altar-assignment of healing deities."
+    "notes": "Amphiareion altar 3rd part (Paus. 1.34.3). GROUP — unit altar-assignment of healing deities.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   },
   {
     "id": "nymphs-pan-achelous-cephisus",
@@ -557,6 +1096,17 @@
     "source_ids": [
       "paus-periegesis-1-34"
     ],
-    "notes": "Amphiareion altar 4th part (Paus. 1.34.3). GROUP — water+landscape deities."
+    "notes": "Amphiareion altar 4th part (Paus. 1.34.3). GROUP — water+landscape deities.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "version": 1,
+      "source_of_record": "bulk_import",
+      "changeset_id": "pre-audit-backfill-2026-04-24"
+    }
   }
 ]

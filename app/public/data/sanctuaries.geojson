@@ -14,7 +14,18 @@
           "topos-southeast-temple"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "identified"
+        "evidence_level": "identified",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -41,7 +52,18 @@
           "goette-2012"
         ],
         "region": "Paralia",
-        "notes": "Temple c. 444–440 BCE on Archaic foundations. Pleiades 580086. ToposText 377240SSou. Wikidata Q21705206. Precision ±30 m."
+        "notes": "Temple c. 444–440 BCE on Archaic foundations. Pleiades 580086. ToposText 377240SSou. Wikidata Q21705206. Precision ±30 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -66,7 +88,18 @@
         ],
         "region": "Paralia",
         "part_of": "sounion-sanctuary",
-        "notes": "Ionic temple on lower terrace, c. 400 m NE of Poseidon sanctuary. Precision ±40 m."
+        "notes": "Ionic temple on lower terrace, c. 400 m NE of Poseidon sanctuary. Precision ±40 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -91,7 +124,18 @@
           "clinton-2005-eleusis-inscriptions"
         ],
         "region": "Thriasian_plain",
-        "notes": "Pleiades 579910 (sanctuary-scoped; 579920 is town). ToposText 380235SEle. Wikidata Q94299853. Centre of excavated telesterion court. Precision ±50 m."
+        "notes": "Pleiades 579910 (sanctuary-scoped; 579920 is town). ToposText 380235SEle. Wikidata Q94299853. Centre of excavated telesterion court. Precision ±50 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -118,7 +162,18 @@
           "goette-2012"
         ],
         "region": "Paralia",
-        "notes": "Lon CORRECTED Round 2: 24.0317 → 23.9937 (typo; ToposText 379240SBra + Wikidata Q475497 agree). Pleiades 579879. Classical Π-stoa + temple c. 425–415 BCE. Precision ±50 m."
+        "notes": "Lon CORRECTED Round 2: 24.0317 → 23.9937 (typo; ToposText 379240SBra + Wikidata Q475497 agree). Pleiades 579879. Classical Π-stoa + temple c. 425–415 BCE. Precision ±50 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -144,7 +199,18 @@
         ],
         "region": "Diakria",
         "part_of": "rhamnous-fort",
-        "notes": "Agorakritos cult statue. Pleiades 580034 (sanctuary). ToposText 382240SNem. Wikidata Q94946184. Precision ±50 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0253, 38.22] (was [24.0249, 38.2206])."
+        "notes": "Agorakritos cult statue. Pleiades 580034 (sanctuary). ToposText 382240SNem. Wikidata Q94946184. Precision ±50 m. Coord revised 2026-04-24 to OSM/Google-verified [24.0253, 38.22] (was [24.0249, 38.2206]).",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -168,7 +234,18 @@
           "goette-2012"
         ],
         "region": "Oropia",
-        "notes": "Oracular and healing sanctuary. Stoa 110 m. Pleiades 71107898 (alt: 540628 per ToposText — flagged for round-3). Wikidata Q474656. Precision ±50 m."
+        "notes": "Oracular and healing sanctuary. Stoa 110 m. Pleiades 71107898 (alt: 540628 per ToposText — flagged for round-3). Wikidata Q474656. Precision ±50 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -201,7 +278,18 @@
         "region": "Megaris",
         "period": "Classical",
         "name_grc": "Ἱερὸν τῆς Ἥρας",
-        "notes": "Paus. 1.44.7–10 mentions sanctuaries on Geraneia; not securely located. Place-holder point for the upland sacred landscape; precision deliberately loose."
+        "notes": "Paus. 1.44.7–10 mentions sanctuaries on Geraneia; not securely located. Place-holder point for the upland sacred landscape; precision deliberately loose.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     },
     {
@@ -229,7 +317,18 @@
         "region": "Boeotia",
         "period": "Classical",
         "name_grc": "Λεβάδεια / Τροφωνίου μαντεῖον",
-        "notes": "Oracle of Trophonios — Paus. 9.39 describes the descent ritual in detail. Coord on the sanctuary terrace at modern Livadeia."
+        "notes": "Oracle of Trophonios — Paus. 9.39 describes the descent ritual in detail. Coord on the sanctuary terrace at modern Livadeia.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     },
     {
@@ -303,7 +402,18 @@
         "region": "Corinthia",
         "period": "Archaic",
         "name_grc": "ἱερὸν Ποσειδῶνος",
-        "notes": "Archaic temple c. 650 BCE; Isthmian Games. Excavated by ASCSA/UChicago. Paus. 2.1–2.2."
+        "notes": "Archaic temple c. 650 BCE; Isthmian Games. Excavated by ASCSA/UChicago. Paus. 2.1–2.2.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     },
     {
@@ -374,7 +484,18 @@
         "region": "Boeotia",
         "period": "Classical",
         "name_grc": "Αὐλίς",
-        "notes": "Excavated sanctuary of Artemis; Iphigenia myth; departure of Agamemnon's fleet (Il. 2). Coord at the Euripos-facing temple site. Note: region=Boeotia (Boeotian shore opposite Chalkis) — listed here because paired with Euboea in narrative."
+        "notes": "Excavated sanctuary of Artemis; Iphigenia myth; departure of Agamemnon's fleet (Il. 2). Coord at the Euripos-facing temple site. Note: region=Boeotia (Boeotian shore opposite Chalkis) — listed here because paired with Euboea in narrative.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       }
     },
     {
@@ -437,7 +558,18 @@
         "region": "urban_Athens",
         "period": "Classical",
         "part_of": "acropolis-centre",
-        "notes": "Temple of Athena Parthenos, 447–432 BCE. Paus. 1.24. paus-periegesis-1-24 queued. Promoted from stub to geometry 2026-04-24 at OSM-verified centroid [23.7268, 37.9715]."
+        "notes": "Temple of Athena Parthenos, 447–432 BCE. Paus. 1.24. paus-periegesis-1-24 queued. Promoted from stub to geometry 2026-04-24 at OSM-verified centroid [23.7268, 37.9715].",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",

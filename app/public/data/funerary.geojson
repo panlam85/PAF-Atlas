@@ -14,7 +14,18 @@
           "topos-kerameis"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "located"
+        "evidence_level": "located",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -36,7 +47,18 @@
           "topos-rundbau-tumulus"
         ],
         "period": "Periklean_5C_BCE",
-        "evidence_level": "identified"
+        "evidence_level": "identified",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -62,7 +84,18 @@
           "krentz-2010-marathon"
         ],
         "region": "Diakria",
-        "notes": "192 Athenian war dead, 490 BCE. Preserved tumulus 9 m high, 50 m dia. Wikidata Q17276497. No Pleiades ID for Classical soros (32732054 is Mycenaean tholos — removed). Precision ±20 m. Coord revised 2026-04-24 to Wikidata Q17276497 (23.9757, 38.1216); was [23.9725, 38.1222]. Coord further revised 2026-04-24 to OSM-verified position [23.9785, 38.1178] (was [23.9757, 38.1216]); Wikidata Q17276497 publishes 38.1216 which disagrees with OSM's node by ~500m."
+        "notes": "192 Athenian war dead, 490 BCE. Preserved tumulus 9 m high, 50 m dia. Wikidata Q17276497. No Pleiades ID for Classical soros (32732054 is Mycenaean tholos — removed). Precision ±20 m. Coord revised 2026-04-24 to Wikidata Q17276497 (23.9757, 38.1216); was [23.9725, 38.1222]. Coord further revised 2026-04-24 to OSM-verified position [23.9785, 38.1178] (was [23.9757, 38.1216]); Wikidata Q17276497 publishes 38.1216 which disagrees with OSM's node by ~500m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -86,7 +119,18 @@
           "mincult-kerameikos"
         ],
         "region": "urban_Athens",
-        "notes": "Dēmosion sēma; state burial ground. ToposText 380237DKer. Wikidata Q630974. Precision ±30 m. Note: existing feature kerameikos-centre (from ToposText) is the same site at slightly different coords; this row is the master-catalog anchor."
+        "notes": "Dēmosion sēma; state burial ground. ToposText 380237DKer. Wikidata Q630974. Precision ±30 m. Note: existing feature kerameikos-centre (from ToposText) is the same site at slightly different coords; this row is the master-catalog anchor.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -110,7 +154,18 @@
         ],
         "region": "urban_Athens",
         "part_of": "kerameikos",
-        "notes": "Two in-situ boundary stones; anchor for the cemetery polygon. Precision ±5 m."
+        "notes": "Two in-situ boundary stones; anchor for the cemetery polygon. Precision ±5 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
@@ -132,7 +187,18 @@
           "goette-2012"
         ],
         "region": "Trikomia",
-        "notes": "Mycenaean tholos with Iron-Age hero cult reuse. Precision ±50 m."
+        "notes": "Mycenaean tholos with Iron-Age hero cult reuse. Precision ±50 m.",
+        "authorship": {
+          "created_by": {
+            "slug": "pre-audit",
+            "role": "content_agent",
+            "display_name": "Pre-audit bulk import"
+          },
+          "created_at": "2026-04-24T00:00:00Z",
+          "version": 1,
+          "source_of_record": "bulk_import",
+          "changeset_id": "pre-audit-backfill-2026-04-24"
+        }
       },
       "geometry": {
         "type": "Point",
