@@ -29,7 +29,12 @@
         "hero",
         "event",
         "abstract",
-        "historical_person"
+        "historical_person",
+        "deity_epithet",
+        "deity_group",
+        "mythic_site",
+        "polis",
+        "region"
       ]
     },
     "period": {

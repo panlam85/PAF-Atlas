@@ -47,7 +47,24 @@
             "stream",
             "terrain",
             "zone",
-            "civic_space"
+            "civic_space",
+            "altar",
+            "civic_building",
+            "fountain",
+            "hill",
+            "island",
+            "landmark",
+            "landscape",
+            "monument",
+            "mountain",
+            "quarter",
+            "region",
+            "ritual_object",
+            "sanctuary_district",
+            "settlement",
+            "shrine",
+            "street",
+            "tomb"
           ]
         },
         "confidence": { "enum": ["high", "medium", "low", "working"] },
@@ -66,7 +83,11 @@
             "Trikomia",
             "Thriasian_plain",
             "Oropia",
-            "Laureotike"
+            "Laureotike",
+            "Megaris",
+            "Boeotia",
+            "Corinthia",
+            "Euboea"
           ]
         },
         "part_of": { "type": "string" },
