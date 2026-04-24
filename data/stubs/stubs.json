@@ -615,23 +615,6 @@
     "notes": "Border town; classical harbour town 6 km from Amphiareion."
   },
   {
-    "id": "megara-asty",
-    "name": "Megara (asty)",
-    "name_grc": "Μέγαρα",
-    "kind": "settlement",
-    "confidence": "high",
-    "evidence_level": "identified",
-    "source_ids": [
-      "paus-periegesis-1-39",
-      "paus-periegesis-1-40",
-      "paus-periegesis-1-41",
-      "paus-periegesis-1-42",
-      "paus-periegesis-1-43",
-      "thuc-1-103"
-    ],
-    "notes": "Main city of Megaris. Paus. 1.39–1.43."
-  },
-  {
     "id": "nisaia",
     "name": "Nisaia (port of Megara)",
     "name_grc": "Νίσαια",
@@ -2278,43 +2261,6 @@
     "region": "urban_Athens",
     "period": "Classical",
     "notes": "Spelling variant of 'altar-of-mercy' already stubbed. Jacobs may alias."
-  },
-  {
-    "id": "corinth",
-    "name": "Corinth",
-    "kind": "polis",
-    "region": "Corinthia",
-    "confidence": "working",
-    "evidence_level": "attested",
-    "period": "Classical",
-    "source_ids": [
-      "paus-periegesis-1-44"
-    ]
-  },
-  {
-    "id": "carystus",
-    "name": "Karystos",
-    "kind": "polis",
-    "region": "Euboea",
-    "confidence": "working",
-    "evidence_level": "attested",
-    "period": "Classical",
-    "source_ids": [
-      "paus-periegesis-1-1",
-      "hdt-8-112"
-    ]
-  },
-  {
-    "id": "tanagra",
-    "name": "Tanagra",
-    "kind": "polis",
-    "region": "Boeotia",
-    "confidence": "working",
-    "evidence_level": "attested",
-    "period": "Classical",
-    "source_ids": [
-      "thuc-1-107"
-    ]
   },
   {
     "id": "boeotia",

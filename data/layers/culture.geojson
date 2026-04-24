@@ -5,7 +5,10 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [24.0240, 38.2185]
+        "coordinates": [
+          24.024,
+          38.2185
+        ]
       },
       "properties": {
         "id": "rhamnous-theatre",
@@ -14,7 +17,9 @@
         "kind": "theatre",
         "confidence": "high",
         "evidence_level": "identified",
-        "source_ids": ["petrakos-1999-rhamnous"],
+        "source_ids": [
+          "petrakos-1999-rhamnous"
+        ],
         "region": "Diakria",
         "part_of": "rhamnous-fort",
         "notes": "Small deme theatre on the south slope of the Rhamnous fortress-deme; Hellenistic phase preserved. Coordinate precision ±40 m."
@@ -24,7 +29,10 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [24.0507, 37.7384]
+        "coordinates": [
+          24.0507,
+          37.7384
+        ]
       },
       "properties": {
         "id": "thorikos-theatre",
@@ -42,7 +50,10 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [23.7277, 37.9703]
+        "coordinates": [
+          23.7277,
+          37.9703
+        ]
       },
       "properties": {
         "id": "dionysus-theatre",
@@ -61,7 +72,10 @@
       "type": "Feature",
       "geometry": {
         "type": "Point",
-        "coordinates": [23.7278, 37.9700]
+        "coordinates": [
+          23.7278,
+          37.97
+        ]
       },
       "properties": {
         "id": "odeon-perikles",
