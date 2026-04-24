@@ -4,8 +4,10 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { loadLayers } from "./data/loadLayers";
 import { loadSourceRegister } from "./data/sourceRegister";
 import { loadStubs } from "./data/loadRelations";
+import { loadNarrativeEntities } from "./data/loadNarrativeEntities";
 import type { AtlasFeature, LayerVisibility, LayersByKey, SourceRegisterRow } from "./data/types";
 import type { Stub } from "./data/loadRelations";
+import type { NarrativeEntity } from "./data/loadNarrativeEntities";
 import { bearingDegrees, nearestAnchorId } from "./map/camera";
 import FeaturePanel from "./ui/FeaturePanel";
 import LayerToggle from "./ui/LayerToggle";
@@ -81,6 +83,9 @@ export default function App() {
   // Stubs loaded for relations editor autocomplete
   const [stubs, setStubs] = useState<Stub[]>([]);
 
+  // Narrative entities (mythic figures, deities) for relations autocomplete
+  const [narrativeEntities, setNarrativeEntities] = useState<NarrativeEntity[]>([]);
+
   // Ref holding the one-shot callback for the 2-point affine map-click picker.
   // When the 2-point georef UI wants to capture a map click, it installs a
   // callback here; MapView delivers the click; the callback fires once and
@@ -119,6 +124,12 @@ export default function App() {
     loadStubs()
       .then(setStubs)
       .catch((err) => console.error("Failed loading stubs for relations editor:", err));
+  }, []);
+
+  useEffect(() => {
+    loadNarrativeEntities()
+      .then(setNarrativeEntities)
+      .catch((err) => console.error("Failed loading narrative entities for relations editor:", err));
   }, []);
 
   useEffect(() => {
@@ -497,6 +508,7 @@ export default function App() {
             sourcesById={sourcesById}
             layers={layers}
             stubs={stubs}
+            narrativeEntities={narrativeEntities}
             selectedFeature={selectedFeature}
           />
         )}

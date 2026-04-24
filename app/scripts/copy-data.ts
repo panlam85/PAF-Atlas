@@ -21,6 +21,16 @@ async function main() {
     path.join(destDir, "source_register.csv")
   );
 
+  // Copy narrative_entities.json (root-level single file, not in a subdirectory)
+  try {
+    await fs.copyFile(
+      path.join(repoRoot, "data", "narrative_entities.json"),
+      path.join(destDir, "narrative_entities.json")
+    );
+  } catch {
+    // file not yet created — skip
+  }
+
   // Copy relations/*.json → flatten to single relations.json in public/data
   const relationsDir = path.join(repoRoot, "data", "relations");
   let relationsCount = 0;

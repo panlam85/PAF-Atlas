@@ -22,6 +22,7 @@ import { useEditStore } from "./useEditStore";
 import type { RelationDraft } from "./useEditStore";
 import type { AtlasFeature, LayersByKey, SourceRegisterRow } from "../data/types";
 import type { Stub } from "../data/loadRelations";
+import type { NarrativeEntity } from "../data/loadNarrativeEntities";
 
 // ---- Constants ------------------------------------------------------------
 
@@ -45,10 +46,14 @@ const GEOMETRY_STATUS_OPTIONS = [
 
 // ---- Feature autocomplete -------------------------------------------------
 
+/** Source of the entry — used to show a disambiguating badge in the dropdown. */
+type EntrySource = "feature" | "stub" | "narrative";
+
 interface FeatureEntry {
   id: string;
   name: string;
   kind: string;
+  source: EntrySource;
 }
 
 function FeaturePicker({
@@ -99,6 +104,9 @@ function FeaturePicker({
               onMouseDown={(e) => { e.preventDefault(); handleSelect(s.id); }}>
               <span className="suggestion-id">{s.id}</span>
               <span className="suggestion-citation">{s.name} · {s.kind}</span>
+              <span className={`entity-kind-badge entity-kind-badge--${s.source}`}>
+                {s.source}
+              </span>
             </li>
           ))}
         </ul>
@@ -168,40 +176,56 @@ type Props = {
   sourcesById: globalThis.Map<string, SourceRegisterRow>;
   layers: LayersByKey | null;
   stubs: Stub[];
+  /** Narrative entities (mythic figures, deities) from narrative_entities.json */
+  narrativeEntities: NarrativeEntity[];
   selectedFeature: AtlasFeature | null;
 };
 
-export default function RelationsEditor({ sourcesById, layers, stubs, selectedFeature }: Props) {
+export default function RelationsEditor({ sourcesById, layers, stubs, narrativeEntities, selectedFeature }: Props) {
   const addRelationDraft = useEditStore((s) => s.addRelationDraft);
   const author = useEditStore((s) => s.author);
 
-  // Build autocomplete pool from layers + stubs
+  // Build autocomplete pool from layers + stubs + narrative_entities
   const featureEntries = useMemo((): FeatureEntry[] => {
     const entries: FeatureEntry[] = [];
+    const seen = new Set<string>();
 
     if (layers) {
       const layerKeys = Object.keys(layers) as Array<keyof LayersByKey>;
       for (const key of layerKeys) {
         for (const f of layers[key].features) {
           if (f.properties?.id) {
-            entries.push({
-              id: String(f.properties.id),
-              name: String(f.properties.name ?? ""),
-              kind: String(f.properties.kind ?? "")
-            });
+            const id = String(f.properties.id);
+            if (!seen.has(id)) {
+              seen.add(id);
+              entries.push({
+                id,
+                name: String(f.properties.name ?? ""),
+                kind: String(f.properties.kind ?? ""),
+                source: "feature"
+              });
+            }
           }
         }
       }
     }
 
     for (const stub of stubs) {
-      if (!entries.find((e) => e.id === stub.id)) {
-        entries.push({ id: stub.id, name: stub.name, kind: stub.kind });
+      if (!seen.has(stub.id)) {
+        seen.add(stub.id);
+        entries.push({ id: stub.id, name: stub.name, kind: stub.kind, source: "stub" });
+      }
+    }
+
+    for (const entity of narrativeEntities) {
+      if (!seen.has(entity.id)) {
+        seen.add(entity.id);
+        entries.push({ id: entity.id, name: entity.name, kind: entity.kind, source: "narrative" });
       }
     }
 
     return entries;
-  }, [layers, stubs]);
+  }, [layers, stubs, narrativeEntities]);
 
   // Form state — default subject to selected feature if any
   const [subjectId, setSubjectId] = useState(selectedFeature?.properties.id ?? "");
