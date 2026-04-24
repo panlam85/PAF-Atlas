@@ -93,6 +93,24 @@ async function collectStubIds(stubsDir: string): Promise<Set<string>> {
   return ids;
 }
 
+async function collectNarrativeEntityIds(narrativeEntitiesPath: string): Promise<Set<string>> {
+  const ids = new Set<string>();
+  try {
+    const entities = JSON.parse(
+      await fs.readFile(narrativeEntitiesPath, "utf8")
+    ) as Array<Record<string, unknown>>;
+    if (Array.isArray(entities)) {
+      for (const entity of entities) {
+        const id = entity["id"];
+        if (typeof id === "string" && id) ids.add(id);
+      }
+    }
+  } catch {
+    // file not yet present — skip
+  }
+  return ids;
+}
+
 async function main() {
   const appRoot = process.cwd();
   const repoRoot = path.resolve(appRoot, "..");
@@ -101,6 +119,7 @@ async function main() {
   const relationsDir = path.join(repoRoot, "data", "relations");
   const layersDir = path.join(repoRoot, "data", "layers");
   const stubsDir = path.join(repoRoot, "data", "stubs");
+  const narrativeEntitiesPath = path.join(repoRoot, "data", "narrative_entities.json");
 
   // Load schema
   let rawSchema: string;
@@ -116,11 +135,12 @@ async function main() {
   const sourceRegisterCsv = await fs.readFile(sourceRegisterPath, "utf8");
   const knownSourceIds = parseSourceIdsFromCsv(sourceRegisterCsv);
 
-  // Collect known entity IDs: layers take precedence over stubs
+  // Collect known entity IDs: features ∪ stubs ∪ narrative_entities
+  // (narrative entities are valid relation anchors — e.g., "X commemorates persian-landing-490-bce")
   const featureIds = await collectFeatureIds(layersDir);
   const stubIds = await collectStubIds(stubsDir);
-  // Combined set for resolution (layers preferred; stubs fill the rest)
-  const allKnownIds = new Set([...featureIds, ...stubIds]);
+  const narrativeEntityIds = await collectNarrativeEntityIds(narrativeEntitiesPath);
+  const allKnownIds = new Set([...featureIds, ...stubIds, ...narrativeEntityIds]);
 
   // Check if relations directory exists
   let relationFiles: string[] = [];
