@@ -170,6 +170,14 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled 
           >
             🔗 Relations
           </button>
+          <button
+            className={`edit-btn${mode === "edit_geometry" ? " edit-btn--active" : ""}`}
+            onClick={() => setMode("edit_geometry")}
+            title="Edit geometry — click a line or polygon to drag, remove, or insert vertices"
+            aria-pressed={mode === "edit_geometry"}
+          >
+            ✎ Edit geom
+          </button>
         </div>
 
         <div className="edit-toolbar-actions">

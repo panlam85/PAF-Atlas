@@ -12,7 +12,8 @@ import type {
   DeleteProposalDraft,
   LineDraft,
   PolygonDraft,
-  RelationDraft
+  RelationDraft,
+  EditGeometryDraft
 } from "./useEditStore";
 
 type Props = { onClose: () => void };
@@ -227,6 +228,32 @@ export default function DraftsPanel({ onClose }: Props) {
     );
   }
 
+  function renderEditGeometry(d: EditGeometryDraft) {
+    return (
+      <li key={d._draft_id} className="draft-item draft-item--edit-geom">
+        <div className="draft-item-header">
+          <span className="draft-item-kind">✎ edit geom</span>
+          <span className="draft-item-label">{d.target_feature_id}</span>
+          <span className="draft-item-layer">{d.target_layer}</span>
+        </div>
+        <div className="draft-item-meta">
+          <span>{d.edits.length} vertex edit{d.edits.length !== 1 ? "s" : ""}</span>
+          <span style={{ marginLeft: 8, fontSize: "0.8em", opacity: 0.7 }}>
+            {d.edits.map((e) => e.kind).join(", ")}
+          </span>
+        </div>
+        <div className="draft-item-actions">
+          <button
+            className="draft-btn draft-btn--danger"
+            onClick={() => removeDraft(d._draft_id)}
+          >
+            Revert all
+          </button>
+        </div>
+      </li>
+    );
+  }
+
   return (
     <aside className="drafts-panel" aria-label="Pending drafts">
       <div className="drafts-panel-header">
@@ -248,6 +275,7 @@ export default function DraftsPanel({ onClose }: Props) {
               case "add_line": return renderLine(d);
               case "add_polygon": return renderPolygon(d);
               case "add_relation": return renderRelation(d);
+              case "edit_geometry": return renderEditGeometry(d);
             }
           })}
         </ul>

@@ -181,6 +181,11 @@ export default function MapView({
         return;
       }
 
+      // edit_geometry: clicks handled by EditGeometryLayer
+      if (currentMode === "edit_geometry") {
+        return;
+      }
+
       const layerIds = getExistingInteractiveLayerIds(map);
       if (layerIds.length === 0) {
         onFeatureSelect(null);
@@ -224,7 +229,7 @@ export default function MapView({
         map.getCanvas().style.cursor = "crosshair";
         return;
       }
-      if (currentMode === "move_point" || currentMode === "propose_delete") {
+      if (currentMode === "move_point" || currentMode === "propose_delete" || currentMode === "edit_geometry") {
         map.getCanvas().style.cursor = "pointer";
         return;
       }
@@ -300,7 +305,7 @@ export default function MapView({
       editMode === "draw_polygon"
     ) {
       map.getCanvas().style.cursor = "crosshair";
-    } else if (editMode === "move_point" || editMode === "propose_delete") {
+    } else if (editMode === "move_point" || editMode === "propose_delete" || editMode === "edit_geometry") {
       map.getCanvas().style.cursor = "pointer";
     } else {
       map.getCanvas().style.cursor = "";

@@ -433,6 +433,119 @@ if (addRelations.length > 0) {
   }
 }
 
+// ---- Process edit-geometry drafts -----------------------------------------
+
+const editGeometryDrafts = proposal.edit_geometry ?? [];
+console.log(`\nProcessing ${editGeometryDrafts.length} edit-geometry draft(s)…`);
+
+for (const geomDraft of editGeometryDrafts) {
+  const { target_feature_id, target_layer, edits } = geomDraft;
+  if (!target_feature_id || !Array.isArray(edits)) {
+    console.warn(`  ⚠ Skipping malformed edit-geometry draft: ${geomDraft._draft_id}`);
+    continue;
+  }
+
+  // Determine which layer to search
+  const searchLayers = target_layer ? [target_layer] : (await fs.readdir(LAYERS_DIR))
+    .filter((f) => f.endsWith(".geojson"))
+    .map((f) => f.replace(".geojson", ""));
+
+  let found = false;
+  for (const layerKey of searchLayers) {
+    const layer = await getLayer(layerKey);
+    const idx = layer.features.findIndex((f) => f.properties?.id === target_feature_id);
+    if (idx === -1) continue;
+
+    const feature = layer.features[idx];
+    const geomType = feature.geometry?.type;
+    if (geomType !== "LineString" && geomType !== "Polygon") {
+      console.warn(`  ⚠ ${target_feature_id} has unsupported geometry ${geomType} — skipping`);
+      found = true;
+      break;
+    }
+
+    // Apply all vertex edits in order to rebuild geometry atomically
+    let rings;
+    if (geomType === "LineString") {
+      rings = [feature.geometry.coordinates.map((c) => [...c])];
+    } else {
+      rings = feature.geometry.coordinates.map((ring) => ring.map((c) => [...c]));
+    }
+
+    let editCount = 0;
+    for (const edit of edits) {
+      const { ring_index = 0, vertex_index } = edit.address ?? {};
+      const ring = rings[ring_index];
+      if (!ring) {
+        console.warn(`  ⚠ ring_index ${ring_index} out of bounds for ${target_feature_id}`);
+        continue;
+      }
+
+      if (edit.kind === "move" && edit.new_lnglat) {
+        ring[vertex_index] = edit.new_lnglat;
+        editCount++;
+      } else if (edit.kind === "remove") {
+        if (ring.length <= 2 && geomType === "LineString") {
+          console.warn(`  ⚠ Cannot remove vertex — LineString would have < 2 points`);
+          continue;
+        }
+        if (ring.length <= 4 && geomType === "Polygon") {
+          console.warn(`  ⚠ Cannot remove vertex — Polygon ring would have < 3 unique points`);
+          continue;
+        }
+        ring.splice(vertex_index, 1);
+        editCount++;
+      } else if (edit.kind === "insert" && edit.new_lnglat) {
+        ring.splice(vertex_index + 1, 0, edit.new_lnglat);
+        editCount++;
+      }
+    }
+
+    // Reconstruct geometry
+    let newGeom;
+    if (geomType === "LineString") {
+      newGeom = { type: "LineString", coordinates: rings[0] };
+    } else {
+      // Ensure polygon rings are closed
+      const closedRings = rings.map((ring) => {
+        const first = ring[0];
+        const last = ring[ring.length - 1];
+        if (first && last && (first[0] !== last[0] || first[1] !== last[1])) {
+          return [...ring, [...first]];
+        }
+        return ring;
+      });
+      newGeom = { type: "Polygon", coordinates: closedRings };
+    }
+
+    // Preserve geometry history
+    const geomHistory = feature.properties?.geometry_history ?? [];
+    geomHistory.push({
+      geometry: feature.geometry,
+      changed_at: geomDraft.draft_created_at ?? new Date().toISOString(),
+      changed_by: geomDraft.draft_author ?? "unknown",
+      edit_count: editCount
+    });
+
+    layer.features[idx] = {
+      ...feature,
+      geometry: newGeom,
+      properties: {
+        ...feature.properties,
+        geometry_history: geomHistory
+      }
+    };
+    modifiedLayers.add(layerKey);
+    console.log(`  ✎ Applied ${editCount} vertex edit(s) to ${target_feature_id} in ${layerKey}`);
+    found = true;
+    break;
+  }
+
+  if (!found) {
+    console.warn(`  ⚠ Target feature not found for edit-geometry draft: ${target_feature_id}`);
+  }
+}
+
 // ---- Write modified layers ------------------------------------------------
 
 for (const key of modifiedLayers) {

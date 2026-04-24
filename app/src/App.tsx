@@ -23,6 +23,7 @@ import MoveConfirmModal from "./edit/MoveConfirmModal";
 import DeleteConfirmModal from "./edit/DeleteConfirmModal";
 import MovePointLayer from "./edit/MovePointLayer";
 import DrawingLayer from "./edit/DrawingLayer";
+import EditGeometryLayer from "./edit/EditGeometryLayer";
 import ReferencePanel from "./edit/ReferencePanel";
 import { useEditStore } from "./edit/useEditStore";
 import type { AddPointDraft, LineDraft, PolygonDraft, DeleteProposalDraft, TargetLayer, LineTargetLayer, PolygonTargetLayer } from "./edit/useEditStore";
@@ -494,6 +495,9 @@ export default function App() {
             onPolygonFinished={handlePolygonFinished}
             snapEnabled={snapEnabled}
           />
+
+          {/* Phase 5: Vertex editing for committed lines/polygons */}
+          <EditGeometryLayer map={map} editMode={editMode} layers={layers} />
 
           <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
         </div>

@@ -33,7 +33,8 @@ import type {
   DeleteProposalDraft,
   LineDraft,
   PolygonDraft,
-  RelationDraft
+  RelationDraft,
+  EditGeometryDraft
 } from "./useEditStore";
 
 export interface ExportPayload {
@@ -47,6 +48,7 @@ export interface ExportPayload {
   add_line: LineDraft[];
   add_polygon: PolygonDraft[];
   add_relation: RelationDraft[];
+  edit_geometry: EditGeometryDraft[];
 }
 
 export type ExportResult =
@@ -61,6 +63,7 @@ export function exportDrafts(drafts: DraftFeature[], author: string): ExportResu
   const lines = drafts.filter((d): d is LineDraft => d.kind === "add_line");
   const polygons = drafts.filter((d): d is PolygonDraft => d.kind === "add_polygon");
   const relations = drafts.filter((d): d is RelationDraft => d.kind === "add_relation");
+  const editGeometry = drafts.filter((d): d is EditGeometryDraft => d.kind === "edit_geometry");
 
   const allErrors: string[] = [];
 
@@ -148,7 +151,8 @@ export function exportDrafts(drafts: DraftFeature[], author: string): ExportResu
     propose_delete: deletes,
     add_line: lines,
     add_polygon: polygons,
-    add_relation: relations
+    add_relation: relations,
+    edit_geometry: editGeometry
   };
 
   return { ok: true, payload, filename };

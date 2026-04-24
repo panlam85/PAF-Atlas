@@ -27,7 +27,8 @@ export type EditMode =
   | "propose_delete"
   | "draw_line"
   | "draw_polygon"
-  | "edit_relations";
+  | "edit_relations"
+  | "edit_geometry";
 
 // ---- Raster overlay (Phase 2) --------------------------------------------
 
@@ -165,6 +166,49 @@ export interface PolygonDraft {
   target_layer: PolygonTargetLayer;
 }
 
+/**
+ * Vertex address for LineString/Polygon/Multi* geometries.
+ * For LineString: ring_index is always 0.
+ * For Polygon: ring_index 0 = exterior ring, 1+ = holes.
+ * For Multi* types (Phase 6): part_index selects the sub-geometry.
+ */
+export interface VertexAddress {
+  /** Index of the sub-geometry (for Multi* types). 0 for single-part. */
+  part_index: number;
+  /** Index of the ring within the polygon. 0 for exterior / LineString. */
+  ring_index: number;
+  /** Index of the vertex within the ring. -1 = insert after the segment. */
+  vertex_index: number;
+}
+
+/** Operation kinds for a single vertex edit. */
+export type VertexEditKind = "move" | "remove" | "insert";
+
+/** A single vertex edit within an edit_geometry draft. */
+export interface VertexEdit {
+  kind: VertexEditKind;
+  address: VertexAddress;
+  /** New coordinates [lng, lat]. Required for 'move' and 'insert'. */
+  new_lnglat?: [number, number];
+  /** Original coordinates [lng, lat] at the time of edit. For 'move' and 'remove'. */
+  original_lnglat?: [number, number];
+}
+
+/**
+ * An edit-geometry draft — records vertex-level changes to an existing
+ * LineString or Polygon feature. Multiple vertex edits accumulate per draft.
+ * Ingest applies them in order to reconstruct the final geometry.
+ */
+export interface EditGeometryDraft {
+  kind: "edit_geometry";
+  _draft_id: string;
+  target_feature_id: string;
+  target_layer: TargetLayer;
+  edits: VertexEdit[];
+  draft_created_at: string;
+  draft_author: string;
+}
+
 /** A relation draft — a proposed new relation entry. */
 export interface RelationDraft {
   kind: "add_relation";
@@ -195,7 +239,8 @@ export type DraftFeature =
   | DeleteProposalDraft
   | LineDraft
   | PolygonDraft
-  | RelationDraft;
+  | RelationDraft
+  | EditGeometryDraft;
 
 // ---- Persistence helpers --------------------------------------------------
 
@@ -347,6 +392,18 @@ interface EditState {
    * Returns the new _draft_id.
    */
   addRelationDraft(relation: RelationDraft["relation"]): string;
+
+  /**
+   * Create a new edit-geometry draft for a target feature.
+   * Returns the new _draft_id.
+   */
+  addEditGeometryDraft(targetFeatureId: string, targetLayer: TargetLayer): string;
+
+  /**
+   * Append a vertex edit to an existing edit_geometry draft.
+   * If no draft exists for this feature, creates one first.
+   */
+  appendVertexEdit(targetFeatureId: string, targetLayer: TargetLayer, edit: VertexEdit): void;
 
   removeDraft(id: string): void;
   clearDrafts(): void;
@@ -600,6 +657,62 @@ export const useEditStore = create<EditState>((set, get) => ({
     saveDrafts(updated);
     set({ pendingDrafts: updated, selectedDraftId: id });
     return id;
+  },
+
+  addEditGeometryDraft(targetFeatureId, targetLayer) {
+    const id = nanoid();
+    const now = new Date().toISOString();
+    const author = get().author;
+
+    const draft: EditGeometryDraft = {
+      kind: "edit_geometry",
+      _draft_id: id,
+      target_feature_id: targetFeatureId,
+      target_layer: targetLayer,
+      edits: [],
+      draft_created_at: now,
+      draft_author: author
+    };
+
+    const updated = [...get().pendingDrafts, draft];
+    saveDrafts(updated);
+    set({ pendingDrafts: updated, selectedDraftId: id });
+    return id;
+  },
+
+  appendVertexEdit(targetFeatureId, targetLayer, edit) {
+    const drafts = get().pendingDrafts;
+    // Find an existing edit_geometry draft for this feature
+    const idx = drafts.findIndex(
+      (d): d is EditGeometryDraft =>
+        d.kind === "edit_geometry" && d.target_feature_id === targetFeatureId
+    );
+
+    if (idx !== -1) {
+      const existing = drafts[idx] as EditGeometryDraft;
+      const updated = drafts.map((d, i) =>
+        i === idx ? { ...existing, edits: [...existing.edits, edit] } : d
+      );
+      saveDrafts(updated);
+      set({ pendingDrafts: updated });
+    } else {
+      // Create a new draft with this first edit
+      const id = nanoid();
+      const now = new Date().toISOString();
+      const author = get().author;
+      const draft: EditGeometryDraft = {
+        kind: "edit_geometry",
+        _draft_id: id,
+        target_feature_id: targetFeatureId,
+        target_layer: targetLayer,
+        edits: [edit],
+        draft_created_at: now,
+        draft_author: author
+      };
+      const updated = [...drafts, draft];
+      saveDrafts(updated);
+      set({ pendingDrafts: updated, selectedDraftId: id });
+    }
   },
 
   removeDraft(id) {
