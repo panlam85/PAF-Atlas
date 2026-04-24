@@ -22,6 +22,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "973421832"
     }
   },
   {
@@ -98,6 +101,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "479670108"
     }
   },
   {
@@ -122,6 +128,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "122572945"
     }
   },
   {
@@ -147,6 +156,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "158698879"
     }
   },
   {
@@ -171,6 +183,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "502723225"
     }
   },
   {
@@ -195,6 +210,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "91288718"
     }
   },
   {
@@ -219,6 +237,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "415689443"
     }
   },
   {
@@ -243,6 +264,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "675812635"
     }
   },
   {
@@ -267,6 +291,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "660025690"
     }
   },
   {
@@ -291,6 +318,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "143098101"
     }
   },
   {
@@ -315,6 +345,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "676120270"
     }
   },
   {
@@ -387,6 +420,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "44151680"
     }
   },
   {
@@ -410,6 +446,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "433457819"
     }
   },
   {
@@ -433,6 +472,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "813654446"
     }
   },
   {
@@ -481,6 +523,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "144293713"
     }
   },
   {
@@ -505,6 +550,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "277534797"
     }
   },
   {
@@ -599,6 +647,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "418714190"
     }
   },
   {
@@ -622,6 +673,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "595976578"
     }
   },
   {
@@ -645,6 +699,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "118337619"
     }
   },
   {
@@ -668,7 +725,8 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
-    }
+    },
+    "wikidata_qid": "Q3407649"
   },
   {
     "id": "phlya",
@@ -692,6 +750,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580076"
     }
   },
   {
@@ -739,6 +800,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580006"
     }
   },
   {
@@ -762,6 +826,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580009"
     }
   },
   {
@@ -855,6 +922,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "579955"
     }
   },
   {
@@ -950,6 +1020,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "579985"
     }
   },
   {
@@ -1022,6 +1095,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580072"
     }
   },
   {
@@ -1046,6 +1122,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580100"
     }
   },
   {
@@ -1070,6 +1149,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580094"
     }
   },
   {
@@ -1093,6 +1175,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580060"
     }
   },
   {
@@ -1168,6 +1253,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "570543"
     }
   },
   {
@@ -1192,6 +1280,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "570051"
     }
   },
   {
@@ -1215,6 +1306,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "540756"
     }
   },
   {
@@ -1240,6 +1334,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580035"
     }
   },
   {
@@ -1288,6 +1385,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580059"
     }
   },
   {
@@ -1532,6 +1632,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "435244729"
     }
   },
   {
@@ -1897,6 +2000,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "160459928"
     }
   },
   {
@@ -2045,6 +2151,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "397011004"
     }
   },
   {
@@ -2711,6 +2820,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "588883629"
     }
   },
   {
@@ -2735,6 +2847,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "588883629"
     }
   },
   {
@@ -3847,6 +3962,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "756525877"
     }
   },
   {
@@ -4172,6 +4290,9 @@
       "version": 1,
       "source_of_record": "bulk_import",
       "changeset_id": "pre-audit-backfill-2026-04-24"
+    },
+    "candidate_ids": {
+      "pleiades_id": "580065"
     }
   }
 ]

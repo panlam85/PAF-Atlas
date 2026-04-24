@@ -93,6 +93,17 @@
         "part_of": { "type": "string" },
         "notes": { "type": "string" },
         "period": { "type": "string" },
+        "pleiades_id":  { "type": "string", "pattern": "^[0-9]+$" },
+        "wikidata_qid": { "type": "string", "pattern": "^Q[0-9]+$" },
+        "candidate_ids": {
+          "$comment": "Unverified authority candidates from Pafsa R10. Promote to top-level pleiades_id/wikidata_qid once scholar-approved.",
+          "type": "object",
+          "properties": {
+            "pleiades_id":            { "type": "string" },
+            "wikidata_qid":           { "type": "string" },
+            "authority_distance_m":   { "type": "number" }
+          }
+        },
         "vertex_status": {
           "type": "array",
           "items": { "type": "string" }

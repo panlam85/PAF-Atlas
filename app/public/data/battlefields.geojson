@@ -35,7 +35,8 @@
           "approved_at": "2026-04-24T11:23:18Z",
           "source_of_record": "manual",
           "changeset_id": "coord-audit-round9-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q31900"
       },
       "geometry": {
         "type": "Point",

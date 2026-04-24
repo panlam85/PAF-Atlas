@@ -58,7 +58,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "136008628",
+        "wikidata_qid": "Q1125096"
       },
       "geometry": {
         "type": "Point",
@@ -158,7 +160,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q1524"
       },
       "geometry": {
         "type": "Point",
@@ -192,7 +195,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q13426467"
       },
       "geometry": {
         "type": "Point",
@@ -227,7 +231,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "579920",
+        "wikidata_qid": "Q11918833"
       },
       "geometry": {
         "type": "Point",
@@ -261,7 +267,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "842459208",
+        "wikidata_qid": "Q353184"
       },
       "geometry": {
         "type": "Point",
@@ -310,7 +318,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q184864"
       }
     },
     {
@@ -397,7 +406,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "116141527",
+        "wikidata_qid": "Q5760"
       }
     },
     {
@@ -446,7 +457,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q742538"
       }
     },
     {
@@ -493,7 +505,8 @@
           "approved_at": "2026-04-24T11:23:18Z",
           "source_of_record": "manual",
           "changeset_id": "coord-audit-round9-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q779310"
       }
     },
     {
@@ -535,7 +548,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q12877906"
       }
     },
     {
@@ -575,7 +589,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q549874"
       }
     },
     {
@@ -617,7 +632,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "540987",
+        "wikidata_qid": "Q543895"
       }
     },
     {
@@ -656,7 +673,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "540801",
+        "wikidata_qid": "Q359627"
       }
     },
     {
@@ -701,7 +720,9 @@
           "approved_at": "2026-04-24T11:23:18Z",
           "source_of_record": "manual",
           "changeset_id": "coord-audit-round9-2026-04-24"
-        }
+        },
+        "pleiades_id": "540878",
+        "wikidata_qid": "Q5168569"
       }
     },
     {
@@ -757,6 +778,10 @@
           "approved_at": "2026-04-24T11:23:18Z",
           "source_of_record": "manual",
           "changeset_id": "coord-audit-round9-2026-04-24"
+        },
+        "candidate_ids": {
+          "wikidata_qid": "Q103011",
+          "authority_distance_m": 5374
         }
       }
     },
@@ -803,7 +828,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "807215246",
+        "wikidata_qid": "Q368628"
       }
     },
     {
@@ -846,7 +873,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "189946519",
+        "wikidata_qid": "Q320367"
       }
     },
     {
@@ -887,7 +916,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q200133"
       }
     },
     {
@@ -927,7 +957,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "163292061",
+        "wikidata_qid": "Q995656"
       }
     },
     {
@@ -967,6 +999,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
+        },
+        "candidate_ids": {
+          "pleiades_id": "541117"
         }
       }
     }

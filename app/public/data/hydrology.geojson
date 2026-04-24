@@ -135,6 +135,9 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
+        },
+        "candidate_ids": {
+          "pleiades_id": "190624512"
         }
       },
       "geometry": {

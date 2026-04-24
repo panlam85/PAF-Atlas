@@ -25,7 +25,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q630974"
       },
       "geometry": {
         "type": "Point",
@@ -58,7 +59,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q630974"
       },
       "geometry": {
         "type": "Point",
@@ -95,7 +97,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q17276497"
       },
       "geometry": {
         "type": "Point",
@@ -130,7 +133,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q630974"
       },
       "geometry": {
         "type": "Point",
@@ -165,7 +169,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q630974"
       },
       "geometry": {
         "type": "Point",
