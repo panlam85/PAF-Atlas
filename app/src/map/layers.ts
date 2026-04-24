@@ -39,6 +39,7 @@ type LayerConfig = {
 
 const layerConfigs: LayerConfig[] = [
   {
+    // Terrain polygons (plateaus, hills as areas)
     key: "terrain",
     sourceId: "terrain",
     layerId: "terrain-fill",
@@ -46,6 +47,21 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "fill-color": "#e8e2d3",
       "fill-opacity": confidenceOpacity
+    }
+  },
+  {
+    // Terrain points (hills, mountains, islands, landmarks as point stubs)
+    // Added R6: terrain layer now accepts Point geometry for new kind values.
+    key: "terrain",
+    sourceId: "terrain",
+    layerId: "terrain-circle",
+    type: "circle",
+    paint: {
+      "circle-color": "#c8b87a",
+      "circle-radius": 5,
+      "circle-opacity": confidenceOpacity,
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 1
     }
   },
   {
@@ -433,11 +449,13 @@ export function syncSourcesAndLayers(map: Map, layers: LayersByKey, visibility: 
       return;
     }
 
-    const config = layerConfigs.find((item) => item.key === key);
-    if (!config || !map.getLayer(config.layerId)) {
-      return;
+    // A single ThematicLayerKey may have multiple configs (e.g. terrain has fill + circle)
+    const configs = layerConfigs.filter((item) => item.key === key);
+    for (const config of configs) {
+      if (map.getLayer(config.layerId)) {
+        map.setLayoutProperty(config.layerId, "visibility", vis);
+      }
     }
-    map.setLayoutProperty(config.layerId, "visibility", vis);
   });
 }
 
