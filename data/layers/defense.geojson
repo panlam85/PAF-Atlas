@@ -60,7 +60,7 @@
           "VERIFICATION_PENDING",
           "VERIFICATION_PENDING",
           "VERIFICATION_PENDING",
-          "VERIFICATION_PENDING",
+          "ANCHOR",
           "VERIFICATION_PENDING",
           "VERIFICATION_PENDING",
           "VERIFICATION_PENDING",
@@ -68,7 +68,8 @@
           "VERIFICATION_PENDING",
           "INTERPOLATED",
           "ANCHOR"
-        ]
+        ],
+        "notes": "v17 corrected to ±30m via Theocharaki 2011 Fig.1 georeferencing (Pafsa R8 2026-04-24). Old coord was ~137m E of attested wall line; revised anchored on trench cluster Th28-Th34."
       },
       "geometry": {
         "type": "LineString",
@@ -142,8 +143,8 @@
             37.979
           ],
           [
-            23.732,
-            37.981
+            23.7305,
+            37.9805
           ],
           [
             23.728,
