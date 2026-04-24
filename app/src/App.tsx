@@ -25,7 +25,7 @@ import MovePointLayer from "./edit/MovePointLayer";
 import DrawingLayer from "./edit/DrawingLayer";
 import ReferencePanel from "./edit/ReferencePanel";
 import { useEditStore } from "./edit/useEditStore";
-import type { AddPointDraft, LineDraft, PolygonDraft, TargetLayer, LineTargetLayer, PolygonTargetLayer } from "./edit/useEditStore";
+import type { AddPointDraft, LineDraft, PolygonDraft, DeleteProposalDraft, TargetLayer, LineTargetLayer, PolygonTargetLayer } from "./edit/useEditStore";
 
 const MapView = lazy(() => import("./map/MapView"));
 
@@ -191,6 +191,45 @@ export default function App() {
       ]
     };
   }, [pendingDrafts]);
+
+  // Propose-delete overlay: collect geometries for pending propose_delete drafts
+  // and for committed features already flagged proposed_delete: true
+  const deleteOverlayCollection = useMemo((): FeatureCollection => {
+    const features: FeatureCollection["features"] = [];
+
+    // Build a quick lookup from feature id → feature geometry across all layers
+    const featureById = new Map<string, import("geojson").Feature>();
+    if (layers) {
+      const layerKeys = Object.keys(layers) as Array<keyof LayersByKey>;
+      for (const key of layerKeys) {
+        for (const f of layers[key].features) {
+          if (f.properties?.id) {
+            featureById.set(String(f.properties.id), f as import("geojson").Feature);
+          }
+          // Committed features already flagged proposed_delete
+          if (f.properties?.proposed_delete === true) {
+            features.push(f as import("geojson").Feature);
+          }
+        }
+      }
+    }
+
+    // Pending propose_delete drafts — look up their geometry from layers
+    const deleteDrafts = pendingDrafts.filter(
+      (d): d is DeleteProposalDraft => d.kind === "propose_delete"
+    );
+    for (const draft of deleteDrafts) {
+      const original = featureById.get(draft.target_feature_id);
+      if (original) {
+        features.push({
+          ...original,
+          properties: { ...original.properties, _pending_delete: true }
+        });
+      }
+    }
+
+    return { type: "FeatureCollection", features };
+  }, [pendingDrafts, layers]);
 
   // Handle add-point click: create draft and open form
   const handleAddPointClick = useCallback(
@@ -431,6 +470,7 @@ export default function App() {
                 draftFeatureCollection={draftFeatureCollection}
                 rasterOverlay={rasterOverlay}
                 onControlPointClick={handleControlPointClick}
+                deleteOverlayCollection={deleteOverlayCollection}
               />
             </Suspense>
           ) : (

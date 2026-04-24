@@ -111,8 +111,10 @@ export default function DraftsPanel({ onClose }: Props) {
     return (
       <li key={d._draft_id} className="draft-item draft-item--delete">
         <div className="draft-item-header">
-          <span className="draft-item-kind">🗑? delete?</span>
-          <span className="draft-item-label">{d.target_feature_id}</span>
+          <span className="draft-item-kind">propose-delete</span>
+          <span className="draft-item-label" style={{ textDecoration: "line-through", opacity: 0.7 }}>
+            {d.target_feature_id}
+          </span>
           <span className="draft-item-layer">{d.target_layer}</span>
         </div>
         {d.reason && (

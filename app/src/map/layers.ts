@@ -601,3 +601,103 @@ export function removeOverlayLayer(map: Map) {
     map.removeSource(OVERLAY_SOURCE_ID);
   }
 }
+
+// ---- Propose-delete hatch overlay ----------------------------------------
+
+const DELETE_HATCH_IMAGE = "delete-hatch";
+const DELETE_OVERLAY_SOURCE = "delete-overlay";
+const DELETE_FILL_LAYER = "delete-overlay-fill";
+const DELETE_STROKE_LAYER = "delete-overlay-stroke";
+
+/**
+ * Build a 20×20 RGBA canvas with 2px-wide red diagonal stripes on transparent
+ * background and return it as an ImageData object for use with map.addImage().
+ */
+function buildHatchImage(): ImageData {
+  const SIZE = 20;
+  const canvas = document.createElement("canvas");
+  canvas.width = SIZE;
+  canvas.height = SIZE;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.clearRect(0, 0, SIZE, SIZE);
+
+  // Draw diagonal red stripes (45° — every pixel where (x+y) % 8 < 2 gets filled)
+  ctx.strokeStyle = "rgba(220, 38, 38, 0.85)";
+  ctx.lineWidth = 2;
+  for (let offset = -SIZE; offset < SIZE * 2; offset += 8) {
+    ctx.beginPath();
+    ctx.moveTo(offset, 0);
+    ctx.lineTo(offset + SIZE, SIZE);
+    ctx.stroke();
+  }
+
+  return ctx.getImageData(0, 0, SIZE, SIZE);
+}
+
+function ensureHatchImage(map: Map) {
+  if (map.hasImage(DELETE_HATCH_IMAGE)) return;
+  const imageData = buildHatchImage();
+  map.addImage(DELETE_HATCH_IMAGE, imageData, { pixelRatio: 1 });
+}
+
+/**
+ * Sync the propose-delete overlay layers on the map.
+ *
+ * `deleteFeatureCollection` is a FeatureCollection of features that are
+ * proposed for deletion — either pending drafts (propose_delete kind) whose
+ * target geometries have been reconstructed, or committed features with
+ * `proposed_delete: true` property. The caller builds this collection.
+ *
+ * Renders:
+ *  - 30% red hatched fill (fill-pattern)
+ *  - 2px red dashed stroke
+ */
+export function syncDeleteOverlay(map: Map, deleteFeatureCollection: import("geojson").FeatureCollection) {
+  ensureHatchImage(map);
+
+  const existing = map.getSource(DELETE_OVERLAY_SOURCE);
+  if (existing && "setData" in (existing as object)) {
+    (existing as unknown as { setData: (d: import("geojson").FeatureCollection) => void }).setData(deleteFeatureCollection);
+    return;
+  }
+
+  map.addSource(DELETE_OVERLAY_SOURCE, { type: "geojson", data: deleteFeatureCollection });
+
+  // Hatched fill — rendered above everything but below selection highlights
+  if (!map.getLayer(DELETE_FILL_LAYER)) {
+    map.addLayer({
+      id: DELETE_FILL_LAYER,
+      type: "fill",
+      source: DELETE_OVERLAY_SOURCE,
+      paint: {
+        "fill-pattern": DELETE_HATCH_IMAGE,
+        "fill-opacity": 0.3
+      }
+    } as never);
+  }
+
+  // Red dashed stroke
+  if (!map.getLayer(DELETE_STROKE_LAYER)) {
+    map.addLayer({
+      id: DELETE_STROKE_LAYER,
+      type: "line",
+      source: DELETE_OVERLAY_SOURCE,
+      paint: {
+        "line-color": "#dc2626",
+        "line-width": 2,
+        "line-dasharray": [3, 2],
+        "line-opacity": 0.9
+      }
+    } as never);
+  }
+}
+
+/**
+ * Remove the delete overlay source + layers from the map.
+ */
+export function removeDeleteOverlay(map: Map) {
+  if (map.getLayer(DELETE_STROKE_LAYER)) map.removeLayer(DELETE_STROKE_LAYER);
+  if (map.getLayer(DELETE_FILL_LAYER)) map.removeLayer(DELETE_FILL_LAYER);
+  if (map.getSource(DELETE_OVERLAY_SOURCE)) map.removeSource(DELETE_OVERLAY_SOURCE);
+}

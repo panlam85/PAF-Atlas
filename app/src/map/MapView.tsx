@@ -7,9 +7,11 @@ import type { EditMode } from "../edit/useEditStore";
 import {
   ensureDraftsLayer,
   interactiveLayerIds,
+  removeDeleteOverlay,
   removeOverlayLayer,
   setHighlightedAnchorFilter,
   setSelectedFeatureFilter,
+  syncDeleteOverlay,
   syncOverlayLayer,
   syncSourcesAndLayers
 } from "./layers";
@@ -78,6 +80,12 @@ type MapViewProps = {
    * Registered by RasterOverlay2Point via App.tsx.
    */
   onControlPointClick?: (lnglat: [number, number]) => void;
+  /**
+   * Features flagged for proposed deletion — rendered with hatched fill overlay.
+   * Caller constructs this from pending propose_delete drafts + committed
+   * features with `proposed_delete: true`.
+   */
+  deleteOverlayCollection?: import("geojson").FeatureCollection | null;
 };
 
 function getExistingInteractiveLayerIds(map: Map): string[] {
@@ -121,7 +129,8 @@ export default function MapView({
   onAddPointClick,
   draftFeatureCollection,
   rasterOverlay,
-  onControlPointClick
+  onControlPointClick,
+  deleteOverlayCollection
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
@@ -317,6 +326,29 @@ export default function MapView({
       map.once("load", sync);
     }
   }, [rasterOverlay]);
+
+  // Sync propose-delete hatched overlay
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const emptyCollection: import("geojson").FeatureCollection = { type: "FeatureCollection", features: [] };
+    const data = deleteOverlayCollection ?? emptyCollection;
+
+    const sync = () => {
+      if (data.features.length > 0) {
+        syncDeleteOverlay(map, data);
+      } else {
+        removeDeleteOverlay(map);
+      }
+    };
+
+    if (map.isStyleLoaded()) {
+      sync();
+    } else {
+      map.once("load", sync);
+    }
+  }, [deleteOverlayCollection]);
 
   return (
     <div
