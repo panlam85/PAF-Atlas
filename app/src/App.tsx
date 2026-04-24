@@ -71,6 +71,8 @@ export default function App() {
   const addDeleteProposalDraft = useEditStore((s) => s.addDeleteProposalDraft);
   const addLineDraft = useEditStore((s) => s.addLineDraft);
   const addPolygonDraft = useEditStore((s) => s.addPolygonDraft);
+  const addPointToDraft = useEditStore((s) => s.addPointToDraft);
+  const addPartToDraft = useEditStore((s) => s.addPartToDraft);
   const rasterOverlay = useEditStore((s) => s.rasterOverlay);
 
   // Modal state for move_point and propose_delete
@@ -237,12 +239,18 @@ export default function App() {
   }, [pendingDrafts, layers]);
 
   // Handle add-point click: create draft and open form
+  // Shift+click adds to existing MultiPoint draft instead of creating a new one
   const handleAddPointClick = useCallback(
-    (lngLat: { lng: number; lat: number }) => {
-      const draftId = addDraftPoint(lngLat);
-      setFormDraftId(draftId);
+    (lngLat: { lng: number; lat: number }, shiftKey = false) => {
+      if (shiftKey && formDraftId) {
+        // Add to existing draft (converts Point → MultiPoint)
+        addPointToDraft(formDraftId, lngLat);
+      } else {
+        const draftId = addDraftPoint(lngLat);
+        setFormDraftId(draftId);
+      }
     },
-    [addDraftPoint]
+    [addDraftPoint, addPointToDraft, formDraftId]
   );
 
   // Handle edit-properties click on a canonical feature
@@ -419,6 +427,17 @@ export default function App() {
     [addPolygonDraft]
   );
 
+  // Called by DrawingLayer when "Add part" is clicked — extends an existing draft
+  const handleAddPart = useCallback(
+    (coords: [number, number][], _mode: "draw_line" | "draw_polygon") => {
+      const activeDraftId = lineDraftId ?? polygonDraftId;
+      if (activeDraftId) {
+        addPartToDraft(activeDraftId, coords);
+      }
+    },
+    [addPartToDraft, lineDraftId, polygonDraftId]
+  );
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#map-region">
@@ -494,6 +513,8 @@ export default function App() {
             onLineFinished={handleLineFinished}
             onPolygonFinished={handlePolygonFinished}
             snapEnabled={snapEnabled}
+            onAddPart={handleAddPart}
+            activeDraftIdForPart={lineDraftId ?? polygonDraftId}
           />
 
           {/* Phase 5: Vertex editing for committed lines/polygons */}

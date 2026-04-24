@@ -17,7 +17,7 @@
 
 import { useEffect, useRef, useCallback } from "react";
 import maplibregl, { type Map, type MapMouseEvent } from "maplibre-gl";
-import type { FeatureCollection, LineString, Polygon, Feature } from "geojson";
+import type { FeatureCollection, LineString, Polygon, MultiLineString, MultiPolygon, Feature } from "geojson";
 import type { EditMode, TargetLayer, VertexAddress, EditGeometryDraft } from "./useEditStore";
 import { useEditStore } from "./useEditStore";
 import type { LayersByKey } from "../data/types";
@@ -31,22 +31,54 @@ const SEGMENT_HIT_PX = 10;
 
 // ---- Geometry helpers -------------------------------------------------------
 
-function extractRings(geom: LineString | Polygon): [number, number][][] {
-  if (geom.type === "LineString") {
-    return [geom.coordinates as [number, number][]];
+type SupportedGeom = LineString | Polygon | MultiLineString | MultiPolygon;
+
+/**
+ * Extract all rings from a geometry as a 3D array: [part][ring][coord].
+ * LineString → [[ring]]; Polygon → [[rings...]];
+ * MultiLineString → [[ring], [ring], ...]; MultiPolygon → [[rings...], ...]
+ */
+function extractParts(geom: SupportedGeom): [number, number][][][] {
+  switch (geom.type) {
+    case "LineString":
+      return [[geom.coordinates as [number, number][]]];
+    case "Polygon":
+      return [geom.coordinates as [number, number][][]];
+    case "MultiLineString":
+      return (geom.coordinates as [number, number][][]).map((line) => [line]);
+    case "MultiPolygon":
+      return geom.coordinates as [number, number][][][];
   }
-  return geom.coordinates as [number, number][][];
+}
+
+/** Flatten all rings across all parts for vertex rendering (returns ring + addresses). */
+function extractRingsWithAddresses(geom: SupportedGeom): Array<{
+  coords: [number, number][];
+  part_index: number;
+  ring_index: number;
+}> {
+  const parts = extractParts(geom);
+  const result: Array<{ coords: [number, number][]; part_index: number; ring_index: number }> = [];
+  for (let pi = 0; pi < parts.length; pi++) {
+    const rings = parts[pi]!;
+    for (let ri = 0; ri < rings.length; ri++) {
+      result.push({ coords: rings[ri]!, part_index: pi, ring_index: ri });
+    }
+  }
+  return result;
 }
 
 function buildModifiedGeometry(
-  original: LineString | Polygon,
+  original: SupportedGeom,
   edits: EditGeometryDraft["edits"]
-): LineString | Polygon {
-  let rings = extractRings(original).map((r) => [...r] as [number, number][]);
+): SupportedGeom {
+  const parts = extractParts(original).map((p) => p.map((r) => [...r] as [number, number][]));
 
   for (const edit of edits) {
-    const { ring_index, vertex_index } = edit.address;
-    const ring = rings[ring_index];
+    const { part_index = 0, ring_index = 0, vertex_index } = edit.address;
+    const part = parts[part_index];
+    if (!part) continue;
+    const ring = part[ring_index];
     if (!ring) continue;
 
     if (edit.kind === "move" && edit.new_lnglat) {
@@ -58,10 +90,16 @@ function buildModifiedGeometry(
     }
   }
 
-  if (original.type === "LineString") {
-    return { type: "LineString", coordinates: rings[0] ?? [] };
+  switch (original.type) {
+    case "LineString":
+      return { type: "LineString", coordinates: parts[0]?.[0] ?? [] };
+    case "MultiLineString":
+      return { type: "MultiLineString", coordinates: parts.map((p) => p[0] ?? []) };
+    case "Polygon":
+      return { type: "Polygon", coordinates: parts[0] ?? [] };
+    case "MultiPolygon":
+      return { type: "MultiPolygon", coordinates: parts };
   }
-  return { type: "Polygon", coordinates: rings };
 }
 
 function screenDist(ax: number, ay: number, bx: number, by: number): number {
@@ -109,7 +147,7 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
   const activeFeatureRef = useRef<{
     id: string;
     layer: TargetLayer;
-    original: LineString | Polygon;
+    original: SupportedGeom;
   } | null>(null);
 
   const vertexHandlesRef = useRef<VertexHandle[]>([]);
@@ -171,11 +209,11 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
 
   // ---- Vertex handle rendering ----------------------------------------------
 
-  function renderVertexHandles(m: Map, geom: LineString | Polygon, _layer: TargetLayer) {
+  function renderVertexHandles(m: Map, geom: SupportedGeom, _layer: TargetLayer) {
     clearVertexHandles();
-    const rings = extractRings(geom);
+    const ringsWithAddrs = extractRingsWithAddresses(geom);
 
-    rings.forEach((ring, ringIndex) => {
+    ringsWithAddrs.forEach(({ coords: ring, part_index: partIndex, ring_index: ringIndex }) => {
       ring.forEach((coord, vertexIndex) => {
         const el = document.createElement("div");
         el.style.cssText = [
@@ -193,7 +231,7 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
           .setLngLat(coord)
           .addTo(m);
 
-        const address: VertexAddress = { part_index: 0, ring_index: ringIndex, vertex_index: vertexIndex };
+        const address: VertexAddress = { part_index: partIndex, ring_index: ringIndex, vertex_index: vertexIndex };
         const handle: VertexHandle = { address, lnglat: [...coord] as [number, number], marker };
 
         // Drag end → emit move edit
@@ -289,13 +327,12 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
       if (feat) {
         const geom = feat.original;
         // Check if we're near a segment midpoint (not near a vertex)
-        const rings = extractRings(geom);
+        const ringsWithAddrs = extractRingsWithAddresses(geom);
         let nearVertex = false;
         let bestSegment: { address: VertexAddress; insertPoint: [number, number] } | null = null;
         let bestSegDist = SEGMENT_HIT_PX;
 
-        for (let ri = 0; ri < rings.length; ri++) {
-          const ring = rings[ri]!;
+        for (const { coords: ring, part_index: pi, ring_index: ri } of ringsWithAddrs) {
           for (let vi = 0; vi < ring.length; vi++) {
             const coord = ring[vi];
             if (!coord) continue;
@@ -317,7 +354,7 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
               bestSegDist = segDist;
               const unproj = map.unproject(segPt as [number, number]);
               bestSegment = {
-                address: { part_index: 0, ring_index: ri, vertex_index: vi },
+                address: { part_index: pi, ring_index: ri, vertex_index: vi },
                 insertPoint: [unproj.lng, unproj.lat]
               };
             }
@@ -352,7 +389,9 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
       if (!match) return;
 
       const geomType = match.geometry.type;
-      if (geomType !== "LineString" && geomType !== "Polygon") return;
+      const isLineLike = geomType === "LineString" || geomType === "MultiLineString";
+      const isPolyLike = geomType === "Polygon" || geomType === "MultiPolygon";
+      if (!isLineLike && !isPolyLike) return;
 
       const featureId = String(match.properties?.id ?? "");
       if (!featureId) return;
@@ -367,7 +406,7 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
         "battlefields-fill": "battlefields"
       };
       const targetLayer = layerIdToTargetLayer[match.layer.id] ?? "defense";
-      const geom = match.geometry as LineString | Polygon;
+      const geom = match.geometry as SupportedGeom;
 
       activeFeatureRef.current = { id: featureId, layer: targetLayer, original: geom };
 

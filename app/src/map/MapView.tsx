@@ -69,8 +69,8 @@ type MapViewProps = {
   highlightedAnchorId: string | null;
   /** Current edit mode — gates click behaviour and cursor. */
   editMode?: EditMode;
-  /** Called in add_point mode with the clicked coordinate. */
-  onAddPointClick?: (lngLat: { lng: number; lat: number }) => void;
+  /** Called in add_point mode with the clicked coordinate and modifier key state. */
+  onAddPointClick?: (lngLat: { lng: number; lat: number }, shiftKey: boolean) => void;
   /** Draft features rendered as the pending-drafts source. */
   draftFeatureCollection?: FeatureCollection | null;
   /** Active raster overlay or null — synced to MapLibre image source. */
@@ -166,7 +166,7 @@ export default function MapView({
 
       if (currentMode === "add_point") {
         // In add-point mode, every click places a new draft — do not select features
-        onAddPointClickRef.current?.(event.lngLat);
+        onAddPointClickRef.current?.(event.lngLat, event.originalEvent.shiftKey);
         return;
       }
 

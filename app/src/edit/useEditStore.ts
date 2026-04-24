@@ -94,7 +94,8 @@ export interface DraftProperties {
   draft_author: string;
 }
 
-/** An add-point draft — a full GeoJSON Feature with draft metadata. */
+/** An add-point draft — a full GeoJSON Feature with draft metadata.
+ * Geometry may be Point (single) or MultiPoint (shift-click to add parts). */
 export interface AddPointDraft {
   kind: "add_point";
   _draft_id: string;
@@ -146,22 +147,26 @@ export type LineTargetLayer = "defense" | "infrastructure" | "hydrology";
 /** Target layers that accept Polygon geometry. */
 export type PolygonTargetLayer = "terrain" | "battlefields";
 
-/** An add-line draft — a proposed new LineString feature. */
+/** An add-line draft — a proposed new LineString or MultiLineString feature. */
 export interface LineDraft {
   kind: "add_line";
   _draft_id: string;
   type: "Feature";
-  geometry: { type: "LineString"; coordinates: [number, number][] };
+  geometry:
+    | { type: "LineString"; coordinates: [number, number][] }
+    | { type: "MultiLineString"; coordinates: [number, number][][] };
   properties: DraftProperties & { target_layer: LineTargetLayer; vertex_status?: string[] };
   target_layer: LineTargetLayer;
 }
 
-/** An add-polygon draft — a proposed new Polygon feature. */
+/** An add-polygon draft — a proposed new Polygon or MultiPolygon feature. */
 export interface PolygonDraft {
   kind: "add_polygon";
   _draft_id: string;
   type: "Feature";
-  geometry: { type: "Polygon"; coordinates: [[number, number][]] };
+  geometry:
+    | { type: "Polygon"; coordinates: [number, number][][] }
+    | { type: "MultiPolygon"; coordinates: [number, number][][][] };
   properties: DraftProperties & { target_layer: PolygonTargetLayer };
   target_layer: PolygonTargetLayer;
 }
@@ -392,6 +397,18 @@ interface EditState {
    * Returns the new _draft_id.
    */
   addRelationDraft(relation: RelationDraft["relation"]): string;
+
+  /**
+   * Add a second point to an existing add_point draft, converting it to MultiPoint.
+   * If draftId is null or not found, creates a new draft. Returns the _draft_id.
+   */
+  addPointToDraft(draftId: string | null, lngLat: { lng: number; lat: number }): string;
+
+  /**
+   * Add a new part (ring / sub-geometry) to an existing LineDraft or PolygonDraft.
+   * Converts LineString → MultiLineString or Polygon → MultiPolygon.
+   */
+  addPartToDraft(draftId: string, newCoords: [number, number][]): void;
 
   /**
    * Create a new edit-geometry draft for a target feature.
@@ -657,6 +674,91 @@ export const useEditStore = create<EditState>((set, get) => ({
     saveDrafts(updated);
     set({ pendingDrafts: updated, selectedDraftId: id });
     return id;
+  },
+
+  addPointToDraft(draftId, lngLat) {
+    const drafts = get().pendingDrafts;
+    const existingIdx = draftId
+      ? drafts.findIndex((d) => d._draft_id === draftId && d.kind === "add_point")
+      : -1;
+
+    if (existingIdx !== -1) {
+      const existing = drafts[existingIdx] as AddPointDraft;
+      let newGeom: Geometry;
+      if (existing.geometry.type === "Point") {
+        newGeom = {
+          type: "MultiPoint",
+          coordinates: [existing.geometry.coordinates as [number, number], [lngLat.lng, lngLat.lat]]
+        };
+      } else if (existing.geometry.type === "MultiPoint") {
+        newGeom = {
+          type: "MultiPoint",
+          coordinates: [...(existing.geometry.coordinates as [number, number][]), [lngLat.lng, lngLat.lat]]
+        };
+      } else {
+        // Unexpected geometry type — create new draft
+        return get().addDraftPoint(lngLat);
+      }
+      const updated = drafts.map((d, i) =>
+        i === existingIdx ? { ...existing, geometry: newGeom } : d
+      );
+      saveDrafts(updated);
+      set({ pendingDrafts: updated });
+      return existing._draft_id;
+    }
+
+    return get().addDraftPoint(lngLat);
+  },
+
+  addPartToDraft(draftId, newCoords) {
+    const drafts = get().pendingDrafts;
+    const idx = drafts.findIndex((d) => d._draft_id === draftId);
+    if (idx === -1) return;
+    const draft = drafts[idx];
+
+    let updated: DraftFeature[];
+    if (draft.kind === "add_line") {
+      const lineDraft = draft as LineDraft;
+      let newGeom: LineDraft["geometry"];
+      if (lineDraft.geometry.type === "LineString") {
+        newGeom = {
+          type: "MultiLineString",
+          coordinates: [lineDraft.geometry.coordinates, newCoords]
+        };
+      } else {
+        newGeom = {
+          type: "MultiLineString",
+          coordinates: [...(lineDraft.geometry as { type: "MultiLineString"; coordinates: [number, number][][] }).coordinates, newCoords]
+        };
+      }
+      updated = drafts.map((d, i) => i === idx ? { ...lineDraft, geometry: newGeom } : d);
+    } else if (draft.kind === "add_polygon") {
+      const polyDraft = draft as PolygonDraft;
+      // newCoords is an exterior ring — wrap in Polygon format
+      const first = newCoords[0];
+      const last = newCoords[newCoords.length - 1];
+      const closed = first && last && (first[0] !== last[0] || first[1] !== last[1])
+        ? [...newCoords, first]
+        : newCoords;
+      let newGeom: PolygonDraft["geometry"];
+      if (polyDraft.geometry.type === "Polygon") {
+        newGeom = {
+          type: "MultiPolygon",
+          coordinates: [[polyDraft.geometry.coordinates[0] ?? []], [closed]]
+        };
+      } else {
+        newGeom = {
+          type: "MultiPolygon",
+          coordinates: [...(polyDraft.geometry as { type: "MultiPolygon"; coordinates: [number, number][][][] }).coordinates, [closed]]
+        };
+      }
+      updated = drafts.map((d, i) => i === idx ? { ...polyDraft, geometry: newGeom } : d);
+    } else {
+      return;
+    }
+
+    saveDrafts(updated);
+    set({ pendingDrafts: updated });
   },
 
   addEditGeometryDraft(targetFeatureId, targetLayer) {

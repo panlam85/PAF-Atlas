@@ -18,7 +18,7 @@
  *  - draw_polygon → "terrain"  (user can change in PolygonFeatureForm)
  */
 
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import maplibregl, { type Map, type MapMouseEvent } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
 import type { EditMode, LineTargetLayer, PolygonTargetLayer } from "./useEditStore";
@@ -79,12 +79,31 @@ type Props = {
   onPolygonFinished: (ring: [number, number][], targetLayer: PolygonTargetLayer) => void;
   /** When true, mousemove snaps cursor to nearest vertex or segment within SNAP_DISTANCE_PX. */
   snapEnabled?: boolean;
+  /**
+   * Called when the user clicks "Add part" during drawing.
+   * Receives the finished coords of the current part; the parent should call
+   * addPartToDraft(draftId, coords) to extend an existing draft.
+   * After this call, drawing resets for the next part.
+   */
+  onAddPart?: (coords: [number, number][], mode: "draw_line" | "draw_polygon") => void;
+  /** The currently active draft ID that "Add part" should extend. */
+  activeDraftIdForPart?: string | null;
 };
 
-export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonFinished, snapEnabled = false }: Props) {
+export default function DrawingLayer({
+  map,
+  editMode,
+  onLineFinished,
+  onPolygonFinished,
+  snapEnabled = false,
+  onAddPart,
+  activeDraftIdForPart
+}: Props) {
   const verticesRef = useRef<[number, number][]>([]);
   const isDrawing = editMode === "draw_line" || editMode === "draw_polygon";
   const editModeRef = useRef<EditMode>(editMode);
+  // Track vertex count in state so we can conditionally render "Add part" button
+  const [vertexCount, setVertexCount] = useState(0);
   const snapEnabledRef = useRef(snapEnabled);
   // snappedLngLat holds the current snapped position (null = no snap active)
   const snappedLngLatRef = useRef<[number, number] | null>(null);
@@ -99,11 +118,14 @@ export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonF
   const finishOnPolygonFinishedRef = useRef(onPolygonFinished);
   useEffect(() => { finishOnLineFinishedRef.current = onLineFinished; }, [onLineFinished]);
   useEffect(() => { finishOnPolygonFinishedRef.current = onPolygonFinished; }, [onPolygonFinished]);
+  const onAddPartRef = useRef(onAddPart);
+  useEffect(() => { onAddPartRef.current = onAddPart; }, [onAddPart]);
 
   // Reset vertices + snap indicator when mode exits drawing
   useEffect(() => {
     if (!isDrawing) {
       verticesRef.current = [];
+      setVertexCount(0);
       snappedLngLatRef.current = null;
       if (snapMarkerRef.current) {
         snapMarkerRef.current.remove();
@@ -117,6 +139,7 @@ export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonF
   function updateDraw(m: Map | null) {
     if (!m) return;
     const verts = verticesRef.current;
+    setVertexCount(verts.length);
     const mode = editModeRef.current;
 
     const features: FeatureCollection["features"] = [];
@@ -430,5 +453,39 @@ export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonF
     };
   }, [map, handleClick, handleDblClick, handleKeydown, handleMouseMove]);
 
-  return null;
+  // "Add part" handler — finalizes current vertices as a part, resets for the next
+  function handleAddPart() {
+    const verts = verticesRef.current;
+    const mode = editModeRef.current;
+    if (!onAddPartRef.current) return;
+    if (mode === "draw_line" && verts.length >= 2) {
+      onAddPartRef.current([...verts], "draw_line");
+      verticesRef.current = [];
+      setVertexCount(0);
+      updateDraw(map);
+    } else if (mode === "draw_polygon" && verts.length >= 3) {
+      const ring = ensureCCW([...verts]);
+      onAddPartRef.current(ring, "draw_polygon");
+      verticesRef.current = [];
+      setVertexCount(0);
+      updateDraw(map);
+    }
+  }
+
+  const showAddPart = isDrawing && onAddPart && activeDraftIdForPart && (
+    (editMode === "draw_line" && vertexCount >= 2) ||
+    (editMode === "draw_polygon" && vertexCount >= 3)
+  );
+
+  if (!showAddPart) return null;
+
+  return (
+    <button
+      className="drawing-add-part-btn"
+      onClick={handleAddPart}
+      title="Save current part and draw another part for the same feature"
+    >
+      + Add part
+    </button>
+  );
 }
