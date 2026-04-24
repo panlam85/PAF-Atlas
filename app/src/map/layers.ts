@@ -1,6 +1,7 @@
 import type { FeatureCollection } from "geojson";
 import type { Map } from "maplibre-gl";
 import type { LayerVisibility, LayersByKey, ThematicLayerKey } from "../data/types";
+import type { RasterOverlay } from "../edit/useEditStore";
 
 export const confidenceOpacity: unknown[] = [
   "match",
@@ -479,4 +480,106 @@ export function setRegionFilter(map: Map, region: string | null) {
 // Re-export for use by non-clustered source checking
 export function isClusteredSource(sourceId: string): boolean {
   return clusteredSources.has(sourceId);
+}
+
+// ---- Raster overlay (Phase 2) --------------------------------------------
+
+const OVERLAY_SOURCE_ID = "raster-overlay";
+const OVERLAY_LAYER_ID = "raster-overlay-layer";
+
+/**
+ * Add or update the raster overlay image source and layer.
+ *
+ * The layer is inserted BEFORE 'terrain-fill' so it sits above the basemap
+ * tiles but beneath all thematic layers and drafts. If 'terrain-fill' has
+ * not yet been added (race during init), we fall back to inserting before
+ * the first available thematic layer, or at the end as a last resort.
+ */
+export function syncOverlayLayer(map: Map, overlay: RasterOverlay) {
+  const { corners_lnglat, image_data_url, visible, opacity } = overlay;
+  if (!corners_lnglat) return; // no georef yet — nothing to render
+
+  // MapLibre image source coord order: [NW, NE, SE, SW]
+  // (top-left → top-right → bottom-right → bottom-left)
+  const coordinates: [[number, number], [number, number], [number, number], [number, number]] = [
+    corners_lnglat.nw,
+    corners_lnglat.ne,
+    corners_lnglat.se,
+    corners_lnglat.sw
+  ];
+
+  const existingSource = map.getSource(OVERLAY_SOURCE_ID);
+  if (existingSource) {
+    // Update existing source coordinates + image URL via remove+re-add
+    // (MapLibre's image source does not expose setCoordinates on the type yet,
+    //  but the underlying implementation does support it for v4+)
+    const src = existingSource as unknown as {
+      setCoordinates?: (coords: typeof coordinates) => void;
+    };
+    if (typeof src.setCoordinates === "function") {
+      src.setCoordinates(coordinates);
+    } else {
+      // Fallback: remove and re-add
+      if (map.getLayer(OVERLAY_LAYER_ID)) map.removeLayer(OVERLAY_LAYER_ID);
+      map.removeSource(OVERLAY_SOURCE_ID);
+      addOverlaySourceAndLayer(map, image_data_url, coordinates, opacity, visible);
+      return;
+    }
+    if (map.getLayer(OVERLAY_LAYER_ID)) {
+      map.setPaintProperty(OVERLAY_LAYER_ID, "raster-opacity", visible ? opacity : 0);
+      map.setLayoutProperty(OVERLAY_LAYER_ID, "visibility", visible ? "visible" : "none");
+    }
+    return;
+  }
+
+  addOverlaySourceAndLayer(map, image_data_url, coordinates, opacity, visible);
+}
+
+function addOverlaySourceAndLayer(
+  map: Map,
+  url: string,
+  coordinates: [[number, number], [number, number], [number, number], [number, number]],
+  opacity: number,
+  visible: boolean
+) {
+  map.addSource(OVERLAY_SOURCE_ID, {
+    type: "image",
+    url,
+    coordinates
+  });
+
+  // Determine the correct beforeId for layer ordering.
+  // We want: basemap tiles → overlay → thematic layers → drafts.
+  // 'terrain-fill' is the first thematic layer added by layerConfigs.
+  const anchor = "terrain-fill";
+  const beforeId = map.getLayer(anchor) ? anchor : undefined;
+
+  map.addLayer(
+    {
+      id: OVERLAY_LAYER_ID,
+      type: "raster",
+      source: OVERLAY_SOURCE_ID,
+      paint: {
+        "raster-opacity": visible ? opacity : 0,
+        "raster-opacity-transition": { duration: 200, delay: 0 }
+      },
+      layout: {
+        visibility: visible ? "visible" : "none"
+      }
+    } as never,
+    beforeId
+  );
+}
+
+/**
+ * Remove the raster overlay source and layer from the map.
+ * Also removes the source to free the base64 string from MapLibre memory.
+ */
+export function removeOverlayLayer(map: Map) {
+  if (map.getLayer(OVERLAY_LAYER_ID)) {
+    map.removeLayer(OVERLAY_LAYER_ID);
+  }
+  if (map.getSource(OVERLAY_SOURCE_ID)) {
+    map.removeSource(OVERLAY_SOURCE_ID);
+  }
 }

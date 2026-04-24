@@ -7,10 +7,13 @@ import type { EditMode } from "../edit/useEditStore";
 import {
   ensureDraftsLayer,
   interactiveLayerIds,
+  removeOverlayLayer,
   setHighlightedAnchorFilter,
   setSelectedFeatureFilter,
+  syncOverlayLayer,
   syncSourcesAndLayers
 } from "./layers";
+import type { RasterOverlay } from "../edit/useEditStore";
 import { baseStyle } from "./style";
 
 export type FocusPresetKey = "attica" | "athens_core" | "piraeus" | "laurion" | "marathon";
@@ -46,6 +49,13 @@ type MapViewProps = {
   onAddPointClick?: (lngLat: { lng: number; lat: number }) => void;
   /** Draft features rendered as the pending-drafts source. */
   draftFeatureCollection?: FeatureCollection | null;
+  /** Active raster overlay or null — synced to MapLibre image source. */
+  rasterOverlay?: RasterOverlay | null;
+  /**
+   * Called in pick_control_point mode with the clicked [lng, lat].
+   * Registered by RasterOverlay2Point via App.tsx.
+   */
+  onControlPointClick?: (lnglat: [number, number]) => void;
 };
 
 function getExistingInteractiveLayerIds(map: Map): string[] {
@@ -87,7 +97,9 @@ export default function MapView({
   highlightedAnchorId,
   editMode = "view",
   onAddPointClick,
-  draftFeatureCollection
+  draftFeatureCollection,
+  rasterOverlay,
+  onControlPointClick
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
@@ -95,10 +107,12 @@ export default function MapView({
   // Keep a ref for editMode so the stable click listener can read current value
   const editModeRef = useRef<EditMode>(editMode);
   const onAddPointClickRef = useRef(onAddPointClick);
+  const onControlPointClickRef = useRef(onControlPointClick);
 
   // Keep refs current without re-creating the map click listener
   useEffect(() => { editModeRef.current = editMode; }, [editMode]);
   useEffect(() => { onAddPointClickRef.current = onAddPointClick; }, [onAddPointClick]);
+  useEffect(() => { onControlPointClickRef.current = onControlPointClick; }, [onControlPointClick]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) {
@@ -122,6 +136,12 @@ export default function MapView({
       if (currentMode === "add_point") {
         // In add-point mode, every click places a new draft — do not select features
         onAddPointClickRef.current?.(event.lngLat);
+        return;
+      }
+
+      if (currentMode === "pick_control_point") {
+        // 2-point affine picker — deliver coordinate to the georef UI, no draft
+        onControlPointClickRef.current?.([event.lngLat.lng, event.lngLat.lat]);
         return;
       }
 
@@ -159,7 +179,7 @@ export default function MapView({
 
     map.on("mousemove", (event) => {
       const currentMode = editModeRef.current;
-      if (currentMode === "add_point") {
+      if (currentMode === "add_point" || currentMode === "pick_control_point") {
         map.getCanvas().style.cursor = "crosshair";
         return;
       }
@@ -228,12 +248,32 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    if (editMode === "add_point") {
+    if (editMode === "add_point" || editMode === "pick_control_point") {
       map.getCanvas().style.cursor = "crosshair";
     } else {
       map.getCanvas().style.cursor = "";
     }
   }, [editMode]);
+
+  // Sync raster overlay image source
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const sync = () => {
+      if (rasterOverlay && rasterOverlay.corners_lnglat) {
+        syncOverlayLayer(map, rasterOverlay);
+      } else {
+        removeOverlayLayer(map);
+      }
+    };
+
+    if (map.isStyleLoaded()) {
+      sync();
+    } else {
+      map.once("load", sync);
+    }
+  }, [rasterOverlay]);
 
   return (
     <div
