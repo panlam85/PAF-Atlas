@@ -21,7 +21,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -76,7 +77,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -127,7 +129,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -178,7 +181,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "attested"
       },
       "geometry": {
         "type": "Polygon",
@@ -225,7 +229,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -272,7 +277,8 @@
         "source_ids": [
           "working-package-notes"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "Polygon",
@@ -300,6 +306,60 @@
             ]
           ]
         ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.393,
+          37.961
+        ]
+      },
+      "properties": {
+        "id": "minoa-islet",
+        "name": "Minoa",
+        "kind": "island",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "thuc-3-51",
+          "thuc-4-67",
+          "strabo-9-1-4"
+        ],
+        "region": "Megaris",
+        "period": "Classical",
+        "name_grc": "Μινῴα",
+        "notes": "Islet off Nisaia, fortified and taken by Nikias 427 BCE (Thuc. 3.51). Modern Hagios Georgios islet."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.872,
+          37.891
+        ]
+      },
+      "properties": {
+        "id": "akrocorinth-acropolis",
+        "name": "Akrocorinth",
+        "kind": "hill",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "thuc-4-42",
+          "xen-hellenika-4-4-4",
+          "paus-periegesis-2-4",
+          "paus-periegesis-2-5",
+          "strabo-8-6-21"
+        ],
+        "region": "Corinthia",
+        "period": "Classical",
+        "name_grc": "Ἀκροκόρινθος",
+        "notes": "The citadel peak (575 m) above Corinth. Sanctuary of Aphrodite on summit (Paus. 2.5.1)."
       }
     }
   ]

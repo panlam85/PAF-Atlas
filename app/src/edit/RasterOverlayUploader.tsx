@@ -16,7 +16,7 @@
  *   onCancel — user dismissed without uploading.
  */
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import * as pdfjs from "pdfjs-dist";
 import { OVERLAY_MAX_BYTES } from "./useEditStore";
 
@@ -58,6 +58,18 @@ export default function RasterOverlayUploader({ onResult, onCancel }: Props) {
     setErrorMsg(msg);
     setPhase("error");
   }, []);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onCancel]);
 
   // ---- Rasterize a PDF page to base64 PNG -----------------------------------
   const rasterizePdfPage = useCallback(
@@ -189,7 +201,13 @@ export default function RasterOverlayUploader({ onResult, onCancel }: Props) {
   if (phase === "done") return null; // parent takes over once result is received
 
   return (
-    <div className="overlay-modal-backdrop" role="dialog" aria-modal="true" aria-label="Upload overlay image">
+    <div
+      className="overlay-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Upload overlay image"
+      onClick={(e) => { if (e.target === e.currentTarget) onCancel(); }}
+    >
       <div className="overlay-modal">
         <div className="overlay-modal-header">
           <h2>Upload raster overlay</h2>

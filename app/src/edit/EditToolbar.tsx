@@ -37,6 +37,28 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled 
 
   const [draftsOpen, setDraftsOpen] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [collapsed, setCollapsed] = useState<boolean>(
+    () => typeof window !== "undefined" && localStorage.getItem("atlas_toolbar_collapsed_v1") === "1"
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("atlas_toolbar_collapsed_v1", collapsed ? "1" : "0");
+    } catch { /* ignore storage errors */ }
+  }, [collapsed]);
+
+  const currentLabel =
+    mode === "view" ? "View" :
+    mode === "add_point" ? "+ Point" :
+    mode === "edit_properties" ? "Edit props" :
+    mode === "move_point" ? "✥ Move" :
+    mode === "propose_delete" ? "🗑? Delete?" :
+    mode === "draw_line" ? "⟋ Line" :
+    mode === "draw_polygon" ? "⬟ Polygon" :
+    mode === "edit_relations" ? "🔗 Relations" :
+    mode === "edit_geometry" ? "✎ Edit geom" :
+    mode === "pick_control_point" ? "Pick point" :
+    "Edit";
 
   const draftCount = pendingDrafts.length;
 
@@ -100,6 +122,22 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled 
     if (shouldClear) {
       useEditStore.getState().clearDrafts();
     }
+  }
+
+  if (collapsed) {
+    return (
+      <div className="edit-toolbar edit-toolbar--collapsed" role="toolbar" aria-label="Editing tools (collapsed)">
+        <button
+          className="edit-btn edit-btn--collapse"
+          onClick={() => setCollapsed(false)}
+          title="Expand editing toolbar"
+          aria-label="Expand editing toolbar"
+          aria-expanded={false}
+        >
+          ✎ {currentLabel} {draftCount > 0 ? `· ${draftCount}` : ""} ▸
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -210,6 +248,15 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled 
             onMapPickStart={onMapPickStart}
             onMapPickEnd={onMapPickEnd}
           />
+          <button
+            className="edit-btn edit-btn--collapse"
+            onClick={() => setCollapsed(true)}
+            title="Collapse editing toolbar"
+            aria-label="Collapse editing toolbar"
+            aria-expanded={true}
+          >
+            ◂
+          </button>
         </div>
       </div>
 

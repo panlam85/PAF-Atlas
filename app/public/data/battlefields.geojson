@@ -1,0 +1,31 @@
+{
+  "type": "FeatureCollection",
+  "name": "battlefields",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "marathon-battlefield",
+        "name": "Battle of Marathon (490 BCE)",
+        "name_grc": "Μαραθών (μάχη)",
+        "kind": "battlefield",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "vanderveer-1982-marathon-topo",
+          "krentz-2010-marathon",
+          "petrakos-1996-marathon"
+        ],
+        "region": "Diakria",
+        "notes": "Polygon feature; point is centroid of the coastal plain between Mt. Agrieliki and the Charadra stream. Precise battle-line reconstruction debated (van der Veer 1982; Krentz 2010). Wikidata Q31900. Precision ±1500 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.9600,
+          38.1350
+        ]
+      }
+    }
+  ]
+}

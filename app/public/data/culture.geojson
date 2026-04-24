@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.024,
+          38.2185
+        ]
+      },
+      "properties": {
+        "id": "rhamnous-theatre",
+        "name": "Theatre of Rhamnous",
+        "name_grc": "θέατρον Ῥαμνοῦντος",
+        "kind": "theatre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "petrakos-1999-rhamnous"
+        ],
+        "region": "Diakria",
+        "part_of": "rhamnous-fort",
+        "notes": "Small deme theatre on the south slope of the Rhamnous fortress-deme; Hellenistic phase preserved. Coordinate precision ±40 m."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0507,
+          37.7384
+        ]
+      },
+      "properties": {
+        "id": "thorikos-theatre",
+        "name": "Theatre of Thorikos",
+        "name_grc": "θέατρον Θορικοῦ",
+        "kind": "theatre",
+        "confidence": "working",
+        "evidence_level": "identified",
+        "source_ids": [],
+        "region": "Laureotike",
+        "notes": "Earliest surviving stone theatre; irregular trapezoidal plan, archaic-classical. Well-excavated at Velatouri hill, Thorikos. Coordinate precision ±25 m. Sources (Mussche 1998; Paga 2010 Hesperia 79) not yet registered in source_register.csv; confidence set working pending source registration."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7277,
+          37.9703
+        ]
+      },
+      "properties": {
+        "id": "dionysus-theatre",
+        "name": "Theatre of Dionysus",
+        "name_grc": "θέατρον Διονύσου",
+        "kind": "theatre",
+        "confidence": "working",
+        "evidence_level": "attested",
+        "source_ids": [],
+        "region": "urban_Athens",
+        "part_of": "acropolis-centre",
+        "notes": "Theatre of Dionysus Eleuthereus on the south slope of the Acropolis; birthplace of Attic drama. Coordinates from Pleiades/ToposText canonical position (lon 23.7277, lat 37.9703), precision ±20 m. No verified registered source_id available this pass; confidence working."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7278,
+          37.97
+        ]
+      },
+      "properties": {
+        "id": "odeon-perikles",
+        "name": "Odeon of Pericles",
+        "name_grc": "ᾠδεῖον Περικλέους",
+        "kind": "odeon",
+        "confidence": "working",
+        "evidence_level": "attested",
+        "source_ids": [],
+        "region": "urban_Athens",
+        "part_of": "acropolis-centre",
+        "notes": "Odeon of Pericles, immediately east of the Theatre of Dionysus on the Acropolis south slope. Used for musical contests and jury selection. Coordinate precision ±20 m (no excavated remains reliably fixed); confidence working."
+      }
+    }
+  ]
+}

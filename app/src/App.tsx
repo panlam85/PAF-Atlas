@@ -10,6 +10,7 @@ import type { Stub } from "./data/loadRelations";
 import type { NarrativeEntity } from "./data/loadNarrativeEntities";
 import { bearingDegrees, nearestAnchorId } from "./map/camera";
 import FeaturePanel from "./ui/FeaturePanel";
+import FeatureDrawer from "./ui/FeatureDrawer";
 import LayerToggle from "./ui/LayerToggle";
 import Legend from "./ui/Legend";
 import StubsPanel from "./ui/StubsPanel";
@@ -320,7 +321,10 @@ export default function App() {
   }, [map, tourPlaying, tourPoints, tourSpeed]);
 
   useEffect(() => {
-    if (!map || tourPoints.length === 0) {
+    // Only move the camera / hijack selection while the tour is actually playing.
+    // Previously fired on every re-render — caused feature clicks to reset the
+    // view and rotate to the camera-path heading.
+    if (!map || !tourPlaying || tourPoints.length === 0) {
       return;
     }
     const point = tourPoints[Math.min(tourStep, tourPoints.length - 1)];
@@ -350,7 +354,16 @@ export default function App() {
       const nearest = anchors.find((feature) => feature.properties.id === nearbyAnchorId) ?? null;
       setSelectedFeature(nearest as AtlasFeature | null);
     }
-  }, [map, tourPoints, tourStep, tourSpeed, anchors]);
+  }, [map, tourPlaying, tourPoints, tourStep, tourSpeed, anchors]);
+
+  // Reset map bearing to north whenever the tour stops playing.
+  useEffect(() => {
+    if (!map || tourPlaying) return;
+    if (map.getBearing() !== 0) {
+      map.easeTo({ bearing: 0, duration: 200, essential: true });
+    }
+    setHighlightedAnchorId(null);
+  }, [map, tourPlaying]);
 
   useEffect(() => {
     if (tourStep <= Math.max(0, tourPoints.length - 1)) {
@@ -458,11 +471,13 @@ export default function App() {
           onScrub={setTourStep}
         />
         <StubsPanel sourcesById={sourcesById} />
-        <FeaturePanel
-          feature={selectedFeature}
-          sourcesById={sourcesById}
-          highlightedAnchorId={highlightedAnchorId}
-        />
+        {!selectedFeature && (
+          <FeaturePanel
+            feature={null}
+            sourcesById={sourcesById}
+            highlightedAnchorId={highlightedAnchorId}
+          />
+        )}
         {error && <p className="error">{error}</p>}
       </aside>
       <main className="map-shell" id="map-region" tabIndex={-1}>
@@ -521,6 +536,13 @@ export default function App() {
           <EditGeometryLayer map={map} editMode={editMode} layers={layers} />
 
           <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
+
+          <FeatureDrawer
+            feature={selectedFeature}
+            sourcesById={sourcesById}
+            highlightedAnchorId={highlightedAnchorId}
+            onClose={() => setSelectedFeature(null)}
+          />
         </div>
 
         {/* Phase 4: Move confirmation modal */}

@@ -62,13 +62,13 @@
           "krentz-2010-marathon"
         ],
         "region": "Diakria",
-        "notes": "192 Athenian war dead, 490 BCE. Preserved tumulus 9 m high, 50 m dia. Wikidata Q17276497. No Pleiades ID for Classical soros (32732054 is Mycenaean tholos — removed). Precision ±20 m."
+        "notes": "192 Athenian war dead, 490 BCE. Preserved tumulus 9 m high, 50 m dia. Wikidata Q17276497. No Pleiades ID for Classical soros (32732054 is Mycenaean tholos — removed). Precision ±20 m. Coord revised 2026-04-24 to Wikidata Q17276497 (23.9757, 38.1216); was [23.9725, 38.1222]."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.9725,
-          38.1222
+          23.9757,
+          38.1216
         ]
       }
     },

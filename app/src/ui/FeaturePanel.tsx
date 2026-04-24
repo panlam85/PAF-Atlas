@@ -4,18 +4,21 @@ import { loadRelations, getRelationsForFeature } from "../data/loadRelations";
 import type { Relation } from "../data/loadRelations";
 import CitationLink from "./CitationLink";
 
-type Tab = "overview" | "sources" | "evidence";
+type Tab = "overview" | "sources" | "evidence" | "media";
 
 type FeaturePanelProps = {
   feature: AtlasFeature | null;
   sourcesById: Map<string, SourceRegisterRow>;
   highlightedAnchorId: string | null;
+  /** When true, the surrounding drawer/chrome already shows the feature name,
+   *  so omit the duplicate Feature/name header from this component. */
+  compact?: boolean;
 };
 
 const EVIDENCE_PAGE_SIZE = 10;
 const EVIDENCE_PAGINATION_THRESHOLD = 50;
 
-export default function FeaturePanel({ feature, sourcesById, highlightedAnchorId }: FeaturePanelProps) {
+export default function FeaturePanel({ feature, sourcesById, highlightedAnchorId, compact = false }: FeaturePanelProps) {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [relations, setRelations] = useState<Relation[]>([]);
   const [evidenceExpanded, setEvidenceExpanded] = useState(false);
@@ -57,10 +60,14 @@ export default function FeaturePanel({ feature, sourcesById, highlightedAnchorId
 
   return (
     <section className="panel" aria-live="polite">
-      <h2>Feature</h2>
-      <p>
-        <strong>{feature.properties.name}</strong>
-      </p>
+      {!compact && (
+        <>
+          <h2>Feature</h2>
+          <p>
+            <strong>{feature.properties.name}</strong>
+          </p>
+        </>
+      )}
       <p>Kind: {feature.properties.kind}</p>
       <p>Confidence: {feature.properties.confidence}</p>
       {isHighlightedAnchor && <p className="highlighted-anchor">Nearest anchor in guided tour view.</p>}
@@ -90,6 +97,14 @@ export default function FeaturePanel({ feature, sourcesById, highlightedAnchorId
         >
           Evidence {featureRelations.length > 0 && `(${featureRelations.length})`}
         </button>
+        <button
+          role="tab"
+          aria-selected={activeTab === "media"}
+          onClick={() => setActiveTab("media")}
+          className={activeTab === "media" ? "tab-active" : ""}
+        >
+          Media
+        </button>
       </div>
 
       <div className="panel-tab-content">
@@ -117,6 +132,19 @@ export default function FeaturePanel({ feature, sourcesById, highlightedAnchorId
             ) : (
               <p>No resolvable citations for this feature.</p>
             )}
+          </div>
+        )}
+
+        {activeTab === "media" && (
+          <div className="media-tab">
+            <p className="media-empty">
+              No images or media for this location yet.
+            </p>
+            <p className="media-hint">
+              Planned: photographs, scaled reconstructions, 3D models, and
+              short video clips will appear here when added to{" "}
+              <code>data/media/{featureId}/</code>.
+            </p>
           </div>
         )}
 

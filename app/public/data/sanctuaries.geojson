@@ -1,0 +1,372 @@
+{
+  "type": "FeatureCollection",
+  "name": "sanctuaries",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Southeast_Temple_Agora",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "provenance": null,
+        "id": "southeast-temple-agora",
+        "source_ids": [
+          "topos-southeast-temple"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.724221,
+          37.974061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sounion-sanctuary",
+        "name": "Sanctuary of Poseidon, Sounion",
+        "name_grc": "ἱερὸν Ποσειδῶνος Σουνίου",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2000-sounion-deme",
+          "dinsmoor-1971-sounion",
+          "dinsmoor-sr-1974-sima",
+          "young-1956-south-attica",
+          "goette-2012"
+        ],
+        "region": "Paralia",
+        "notes": "Temple c. 444–440 BCE on Archaic foundations. Pleiades 580086. ToposText 377240SSou. Wikidata Q21705206. Precision ±30 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0246,
+          37.6502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sounion-athena",
+        "name": "Temple of Athena Sounias",
+        "name_grc": "Ἀθηνᾶς Σουνιάδος",
+        "kind": "temple",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "dinsmoor-1971-sounion",
+          "goette-2000-sounion-deme"
+        ],
+        "region": "Paralia",
+        "part_of": "sounion-sanctuary",
+        "notes": "Ionic temple on lower terrace, c. 400 m NE of Poseidon sanctuary. Precision ±40 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.024,
+          37.653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eleusis-sanctuary",
+        "name": "Sanctuary of Demeter, Eleusis",
+        "name_grc": "ἱερὸν Δήμητρος Ἐλευσῖνι",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mylonas-1961-eleusis",
+          "clinton-1992-myth-cult",
+          "clinton-2005-eleusis-inscriptions"
+        ],
+        "region": "Thriasian_plain",
+        "notes": "Pleiades 579910 (sanctuary-scoped; 579920 is town). ToposText 380235SEle. Wikidata Q94299853. Centre of excavated telesterion court. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.5388,
+          38.0419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "brauron-sanctuary",
+        "name": "Sanctuary of Artemis Brauronia",
+        "name_grc": "ἱερὸν Ἀρτέμιδος Βραυρωνίας",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "kahil-1977-brauron",
+          "kahil-1981-craterisque",
+          "ekroth-2003-iphigeneia",
+          "papadimitriou-1963-brauron",
+          "goette-2012"
+        ],
+        "region": "Paralia",
+        "notes": "Lon CORRECTED Round 2: 24.0317 → 23.9937 (typo; ToposText 379240SBra + Wikidata Q475497 agree). Pleiades 579879. Classical Π-stoa + temple c. 425–415 BCE. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.9937,
+          37.9262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rhamnous-sanctuary",
+        "name": "Sanctuary of Nemesis, Rhamnous",
+        "name_grc": "ἱερὸν Νεμέσεως Ῥαμνοῦντι",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "petrakos-1999-rhamnous",
+          "miles-1989-rhamnous",
+          "ober-1985-fortress-attica"
+        ],
+        "region": "Diakria",
+        "part_of": "rhamnous-fort",
+        "notes": "Agorakritos cult statue. Pleiades 580034 (sanctuary). ToposText 382240SNem. Wikidata Q94946184. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0249,
+          38.2206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "amphiareion",
+        "name": "Amphiareion of Oropos",
+        "name_grc": "Ἀμφιαράειον",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "petrakos-1997-oropos",
+          "goette-2012"
+        ],
+        "region": "Oropia",
+        "notes": "Oracular and healing sanctuary. Stoa 110 m. Pleiades 71107898 (alt: 540628 per ToposText — flagged for round-3). Wikidata Q474656. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.8456,
+          38.2911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.24,
+          38.08
+        ]
+      },
+      "properties": {
+        "id": "geraneia-heraion",
+        "name": "Heraion / Geraneia heights sanctuary",
+        "kind": "sanctuary",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "paus-periegesis-1-44",
+          "strabo-8-6-22",
+          "strabo-9-1-4"
+        ],
+        "region": "Megaris",
+        "period": "Classical",
+        "name_grc": "Ἱερὸν τῆς Ἥρας",
+        "notes": "Paus. 1.44.7–10 mentions sanctuaries on Geraneia; not securely located. Place-holder point for the upland sacred landscape; precision deliberately loose."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.88,
+          38.436
+        ]
+      },
+      "properties": {
+        "id": "lebadeia-trophonion",
+        "name": "Lebadeia (Oracle of Trophonios)",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-1-46",
+          "hdt-8-134",
+          "paus-periegesis-9-39",
+          "strabo-9-2-38",
+          "plut-mor-gen-socr"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Λεβάδεια / Τροφωνίου μαντεῖον",
+        "notes": "Oracle of Trophonios — Paus. 9.39 describes the descent ritual in detail. Coord on the sanctuary terrace at modern Livadeia."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.24,
+          38.45
+        ]
+      },
+      "properties": {
+        "id": "akraiphia-ptoion",
+        "name": "Akraiphia + Ptoion sanctuary",
+        "kind": "sanctuary_district",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-8-135",
+          "paus-periegesis-9-23",
+          "strabo-9-2-34"
+        ],
+        "region": "Boeotia",
+        "period": "Archaic",
+        "name_grc": "Ἀκραιφία / Πτῶιον",
+        "notes": "Oracle of Apollo Ptoios (Hdt. 8.135 — Mardonios's envoy consults it). Archaic period peak; continued Classical. Coord covers the town + sanctuary terrace on Mt. Ptoon."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23,
+          37.918
+        ]
+      },
+      "properties": {
+        "id": "isthmia-sanctuary",
+        "name": "Sanctuary of Poseidon at Isthmia",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-5-49",
+          "hdt-7-172",
+          "thuc-5-80",
+          "paus-periegesis-2-1",
+          "paus-periegesis-2-2",
+          "strabo-8-6-22",
+          "pind-isthm"
+        ],
+        "region": "Corinthia",
+        "period": "Archaic",
+        "name_grc": "ἱερὸν Ποσειδῶνος",
+        "notes": "Archaic temple c. 650 BCE; Isthmian Games. Excavated by ASCSA/UChicago. Paus. 2.1–2.2."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.896,
+          38.392
+        ]
+      },
+      "properties": {
+        "id": "amarynthos-sanctuary",
+        "name": "Sanctuary of Artemis Amarysia",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "strabo-10-1-10",
+          "paus-periegesis-1-31",
+          "liv-35-38"
+        ],
+        "region": "Euboea",
+        "period": "Classical",
+        "name_grc": "ἱερὸν Ἀρτέμιδος Ἀμαρυσίας",
+        "notes": "Located 2017 by ESAG at Paleoekklisies (modern Amarynthos). Major Eretrian extra-urban sanctuary ~10 km E of Eretria."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.6,
+          38.405
+        ]
+      },
+      "properties": {
+        "id": "aulis-sanctuary",
+        "name": "Aulis (Sanctuary of Artemis)",
+        "kind": "sanctuary",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-6-118",
+          "thuc-3-3",
+          "paus-periegesis-9-19",
+          "strabo-9-2-8"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Αὐλίς",
+        "notes": "Excavated sanctuary of Artemis; Iphigenia myth; departure of Agamemnon's fleet (Il. 2). Coord at the Euripos-facing temple site. Note: region=Boeotia (Boeotian shore opposite Chalkis) — listed here because paired with Euboea in narrative."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.557,
+          38.054
+        ]
+      },
+      "properties": {
+        "id": "geraistos-sanctuary",
+        "name": "Geraistos (Sanctuary of Poseidon)",
+        "kind": "sanctuary",
+        "confidence": "medium",
+        "evidence_level": "attested",
+        "source_ids": [
+          "hom-od-3-177",
+          "hdt-8-7",
+          "paus-periegesis-2-34",
+          "strabo-10-1-7"
+        ],
+        "region": "Euboea",
+        "period": "Classical",
+        "name_grc": "Γεραιστός",
+        "notes": "SE cape of Euboea; Poseidon cult. Hdt. 8.7: Persian fleet intended to round here. Precision loose — exact temple location contested."
+      }
+    }
+  ]
+}

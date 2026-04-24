@@ -7,10 +7,11 @@ export async function loadSourceRegister(): Promise<Map<string, SourceRegisterRo
     throw new Error(`Failed loading source_register.csv: ${response.status}`);
   }
 
-  const csv = await response.text();
+  const csv = (await response.text()).replace(/\r\n?/g, "\n");
   const parsed = Papa.parse<SourceRegisterRow>(csv, {
     header: true,
-    skipEmptyLines: true
+    skipEmptyLines: "greedy",
+    newline: "\n"
   });
 
   if (parsed.errors.length > 0) {

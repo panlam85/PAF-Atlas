@@ -1,12 +1,6 @@
 {
   "type": "FeatureCollection",
-  "name": "hydrology_lines",
-  "crs": {
-    "type": "name",
-    "properties": {
-      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
-    }
-  },
+  "name": "hydrology",
   "features": [
     {
       "type": "Feature",
@@ -20,9 +14,12 @@
         "id": "eridanos-stream-reconstructed-classical-course-in-target-area",
         "source_ids": [
           "kerameikos-guide-pdf",
-          "topos-eridanos"
+          "topos-eridanos",
+          "hydria-eridanos",
+          "kerameikos-general"
         ],
-        "period": "Periklean_5C_BCE"
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "located"
       },
       "geometry": {
         "type": "LineString",
@@ -67,6 +64,74 @@
             23.7176,
             37.979
           ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Eridanos_visible",
+        "kind": "river",
+        "confidence": "high",
+        "provenance": null,
+        "id": "eridanos-visible",
+        "source_ids": [
+          "topos-eridanos"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7182,
+          37.9784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ilissos-river",
+        "name": "Ilissos",
+        "name_grc": "Ἰλισός",
+        "kind": "river",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "notes": "Now mostly culverted. Precision ±100 m (point reference; full polyline deferred to digitization pass)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7320,
+          37.9690
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kephissos-river",
+        "name": "Kephissos",
+        "name_grc": "Κηφισός",
+        "kind": "river",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "notes": "Flows S past the Academy. Precision ±200 m (point reference; full polyline deferred)."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7150,
+          37.9900
         ]
       }
     }

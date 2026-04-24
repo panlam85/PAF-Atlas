@@ -2,6 +2,9 @@ import type { StyleSpecification } from "maplibre-gl";
 
 export const baseStyle: StyleSpecification = {
   version: 8,
+  // Glyphs endpoint for text labels (cluster counts etc.).
+  // Uses OpenMapTiles' public font CDN.
+  glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
   sources: {
     carto_positron: {
       type: "raster",

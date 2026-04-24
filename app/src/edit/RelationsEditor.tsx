@@ -16,7 +16,7 @@
  * (narrative_entities are loaded at runtime in App.tsx via loadStubs.)
  */
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { nanoid } from "nanoid";
 import { useEditStore } from "./useEditStore";
 import type { RelationDraft } from "./useEditStore";
@@ -184,6 +184,23 @@ type Props = {
 export default function RelationsEditor({ sourcesById, layers, stubs, narrativeEntities, selectedFeature }: Props) {
   const addRelationDraft = useEditStore((s) => s.addRelationDraft);
   const author = useEditStore((s) => s.author);
+  const setMode = useEditStore((s) => s.setMode);
+
+  // Close on Escape key
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        const active = document.activeElement as HTMLElement | null;
+        if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")) {
+          active.blur();
+          return;
+        }
+        setMode("view");
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [setMode]);
 
   // Build autocomplete pool from layers + stubs + narrative_entities
   const featureEntries = useMemo((): FeatureEntry[] => {
@@ -285,9 +302,20 @@ export default function RelationsEditor({ sourcesById, layers, stubs, narrativeE
     <aside className="feature-form-drawer relations-editor" aria-label="Relations editor">
       <div className="form-drawer-header">
         <h2>🔗 Relations editor</h2>
-        {savedCount > 0 && (
-          <span className="draft-badge">{savedCount} saved to drafts</span>
-        )}
+        <div className="form-drawer-header-actions">
+          {savedCount > 0 && (
+            <span className="draft-badge">{savedCount} saved to drafts</span>
+          )}
+          <button
+            type="button"
+            className="form-drawer-close"
+            aria-label="Close relations editor"
+            title="Close (Esc)"
+            onClick={() => setMode("view")}
+          >
+            ×
+          </button>
+        </div>
       </div>
 
       {isCultic && (

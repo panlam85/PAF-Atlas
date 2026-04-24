@@ -1,0 +1,689 @@
+{
+  "type": "FeatureCollection",
+  "name": "settlements",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acropolis_centre",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "acropolis-centre",
+        "source_ids": [
+          "topos-acropolis"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72684,
+          37.97195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pnyx",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "pnyx",
+        "source_ids": [
+          "topos-pnyx"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7193,
+          37.9715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nymphs_Hill",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "nymphs-hill",
+        "source_ids": [
+          "topos-nymphs-hill"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.71822,
+          37.9734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "South_Stoa_Agora",
+        "kind": "building",
+        "confidence": "high",
+        "provenance": null,
+        "id": "south-stoa-agora",
+        "source_ids": [
+          "topos-south-stoa"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72346,
+          37.9741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "athens-asty",
+        "name": "Athens (asty)",
+        "name_grc": "Ἀθῆναι",
+        "kind": "urban_centre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "notes": "City as a whole; distinct from Acropolis anchor. Precision ±500 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7275,
+          37.9755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "piraeus-asty",
+        "name": "Piraeus",
+        "name_grc": "Πειραιεύς",
+        "kind": "urban_centre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "Piraeus",
+        "notes": "Hippodamian grid; Themistoklean foundation c.493 BCE. Precision ±300 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.645,
+          37.9377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eleusis-asty",
+        "name": "Eleusis (town)",
+        "name_grc": "Ἐλευσίς",
+        "kind": "urban_centre",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mylonas-1961-eleusis",
+          "clinton-1992-myth-cult"
+        ],
+        "region": "Thriasian_plain",
+        "notes": "Deme, sanctuary, and fortified town. Pleiades 579920 (town-scoped). Precision ±200 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.54,
+          38.042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "deme-thorikos",
+        "name": "Thorikos",
+        "name_grc": "Θορικός",
+        "kind": "deme",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2012"
+        ],
+        "region": "Laureotike",
+        "notes": "Well-excavated deme; mining + theatre. Pleiades 580119. Precision ±100 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0525,
+          37.739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.345,
+          37.997
+        ]
+      },
+      "properties": {
+        "id": "megara-polis",
+        "name": "Megara",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "paus-periegesis-1-39",
+          "paus-periegesis-1-40",
+          "paus-periegesis-1-41",
+          "paus-periegesis-1-42",
+          "paus-periegesis-1-43",
+          "paus-periegesis-1-44",
+          "thuc-1-103",
+          "thuc-4-66"
+        ],
+        "region": "Megaris",
+        "period": "Classical",
+        "name_grc": "Μέγαρα",
+        "notes": "Promote R5 stub megara-asty → full feature. Coord anchors the twin acropoleis (Alkathous / Karia); the modern town overlies the ancient centre. Paus. 1.39–1.44 walks the city. Hansen-Nielsen inv. no. 225."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.355,
+          38.028
+        ]
+      },
+      "properties": {
+        "id": "tripodiskos-village",
+        "name": "Tripodiskos",
+        "kind": "settlement",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "thuc-4-70",
+          "paus-periegesis-1-43"
+        ],
+        "region": "Megaris",
+        "period": "Classical",
+        "name_grc": "Τριποδίσκος",
+        "notes": "Village on Geraneia S flank. Thuc. 4.70: Brasidas encamped here en route to Megara. Location approximate."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.318,
+          38.324
+        ]
+      },
+      "properties": {
+        "id": "thebes-polis",
+        "name": "Thebes",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-1-61",
+          "hdt-5-77",
+          "hdt-9-15",
+          "thuc-2-2",
+          "thuc-3-62",
+          "thuc-4-76",
+          "paus-periegesis-9-5",
+          "paus-periegesis-9-6",
+          "paus-periegesis-9-7",
+          "paus-periegesis-9-8",
+          "paus-periegesis-9-9",
+          "paus-periegesis-9-10",
+          "paus-periegesis-9-11",
+          "paus-periegesis-9-12",
+          "paus-periegesis-9-13",
+          "paus-periegesis-9-16",
+          "paus-periegesis-9-17"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Θῆβαι",
+        "notes": "Coord on the Kadmeia (ancient citadel; modern centre). Paus. Book 9 passim. Hansen-Nielsen no. 221."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.268,
+          38.22
+        ]
+      },
+      "properties": {
+        "id": "plataia-polis",
+        "name": "Plataia",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-6-108",
+          "hdt-9-25",
+          "hdt-9-52",
+          "hdt-9-65",
+          "thuc-2-2",
+          "thuc-2-71",
+          "thuc-3-20",
+          "thuc-3-52",
+          "thuc-3-68",
+          "paus-periegesis-9-1",
+          "paus-periegesis-9-2",
+          "paus-periegesis-9-3",
+          "paus-periegesis-9-4",
+          "diod-11-29",
+          "diod-11-81"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Πλάταια",
+        "notes": "Excavated circuit walls. Persian-wars climax 479 BCE (Hdt. 9). Siege 429–427 (Thuc. 2.71–3.68)."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.533,
+          38.315
+        ]
+      },
+      "properties": {
+        "id": "tanagra-polis",
+        "name": "Tanagra",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "thuc-1-107",
+          "thuc-3-91",
+          "paus-periegesis-9-20",
+          "paus-periegesis-9-22",
+          "strabo-9-2-10",
+          "diod-11-80"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Τάναγρα",
+        "notes": "Promote R5 NE / stub tanagra → full feature. Site Grimada/Gephyra area. Battle of Tanagra 457 BCE (Thuc. 1.107–108)."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.157,
+          38.3
+        ]
+      },
+      "properties": {
+        "id": "thespiai-polis",
+        "name": "Thespiai",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "located",
+        "source_ids": [
+          "hdt-7-202",
+          "hdt-8-50",
+          "hdt-8-75",
+          "thuc-4-76",
+          "thuc-4-93",
+          "paus-periegesis-9-26",
+          "paus-periegesis-9-27",
+          "strabo-9-2-25"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Θεσπιαί",
+        "notes": "Near modern Thespies. 700 Thespians at Thermopylai (Hdt. 7.202). Paus. 9.26–27 on Eros cult."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.847,
+          38.495
+        ]
+      },
+      "properties": {
+        "id": "chaironeia-polis",
+        "name": "Chaironeia",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "thuc-1-113",
+          "thuc-4-76",
+          "paus-periegesis-9-40",
+          "paus-periegesis-9-41",
+          "plut-mor-chaironeia",
+          "diod-16-85"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Χαιρώνεια",
+        "notes": "338 BCE battle (Philip II vs Greek coalition); Lion of Chaironeia funerary monument. Paus. 9.40–41."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.977,
+          38.5
+        ]
+      },
+      "properties": {
+        "id": "orchomenos-boeotia",
+        "name": "Orchomenos (Boeotian)",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "thuc-1-113",
+          "thuc-3-87",
+          "thuc-4-76",
+          "paus-periegesis-9-34",
+          "paus-periegesis-9-37",
+          "paus-periegesis-9-38",
+          "strabo-9-2-40",
+          "diod-15-57"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Ὀρχομενός",
+        "notes": "Minyan Orchomenos; Mycenaean tholos tomb preserved. Paus. 9.34–38. Region Boeotia — NOT Arkadian Orchomenos."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.077,
+          38.374
+        ]
+      },
+      "properties": {
+        "id": "haliartos-polis",
+        "name": "Haliartos",
+        "kind": "polis",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "thuc-4-91",
+          "xen-hellenika-3-5-17",
+          "paus-periegesis-9-32",
+          "paus-periegesis-9-33",
+          "strabo-9-2-30"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Ἁλίαρτος",
+        "notes": "Lysander killed here 395 BCE (Xen. Hell. 3.5). Paus. 9.32–33."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.198,
+          38.43
+        ]
+      },
+      "properties": {
+        "id": "kopai-settlement",
+        "name": "Kopai",
+        "kind": "settlement",
+        "confidence": "low",
+        "evidence_level": "located",
+        "source_ids": [
+          "thuc-4-93",
+          "paus-periegesis-9-24",
+          "strabo-9-2-18",
+          "strabo-9-2-27"
+        ],
+        "region": "Boeotia",
+        "period": "Classical",
+        "name_grc": "Κῶπαι",
+        "notes": "On N shore of former Lake Kopais (drained 19th c.). Paus. 9.24.1. Coord approximate — marshy/disturbed context."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.882,
+          37.906
+        ]
+      },
+      "properties": {
+        "id": "corinth-polis",
+        "name": "Corinth",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-5-92",
+          "thuc-1-24",
+          "thuc-1-103",
+          "thuc-2-9",
+          "thuc-2-80",
+          "paus-periegesis-2-1",
+          "paus-periegesis-2-2",
+          "paus-periegesis-2-3",
+          "paus-periegesis-2-4",
+          "paus-periegesis-2-5",
+          "strabo-8-6-20",
+          "strabo-8-6-21",
+          "strabo-8-6-22",
+          "strabo-8-6-23",
+          "diod-11-88"
+        ],
+        "region": "Corinthia",
+        "period": "Classical",
+        "name_grc": "Κόρινθος",
+        "notes": "Promote R5 NE / stub corinth → full feature. Coord on Archaic/Classical agora (temple of Apollo). Note: 146 BCE Roman sack → Julian refoundation 44 BCE; this anchor refers to the Classical polis, not Roman Corinth."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.711,
+          37.984
+        ]
+      },
+      "properties": {
+        "id": "sikyon-polis",
+        "name": "Sikyon",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-5-67",
+          "thuc-1-108",
+          "thuc-5-52",
+          "xen-hellenika-7-1",
+          "paus-periegesis-2-5",
+          "paus-periegesis-2-6",
+          "paus-periegesis-2-7",
+          "paus-periegesis-2-8",
+          "paus-periegesis-2-9",
+          "paus-periegesis-2-10",
+          "paus-periegesis-2-11",
+          "strabo-8-6-25"
+        ],
+        "region": "Corinthia",
+        "period": "Classical",
+        "name_grc": "Σικυών",
+        "notes": "Classical city on the lower plateau (moved up from coast late 4th c. BCE per Diod.). Coord is the upper-plateau Hellenistic refoundation; Classical coastal site ~22.700/37.976 is secondary. Flagged: period transition relevant."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.792,
+          38.399
+        ]
+      },
+      "properties": {
+        "id": "eretria-polis",
+        "name": "Eretria",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "hdt-1-61",
+          "hdt-5-99",
+          "hdt-6-100",
+          "hdt-6-101",
+          "thuc-1-15",
+          "thuc-8-95",
+          "paus-periegesis-7-26",
+          "strabo-10-1-10",
+          "diod-12-22"
+        ],
+        "region": "Euboea",
+        "period": "Classical",
+        "name_grc": "Ἐρέτρια",
+        "notes": "Excavated by Swiss School; agora + temple of Apollo Daphnephoros located. Lelantine War context (Archaic peak) but major Classical role (490 BCE Persian sack, Hdt. 6.101)."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.596,
+          38.462
+        ]
+      },
+      "properties": {
+        "id": "chalkis-polis",
+        "name": "Chalkis",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "located",
+        "source_ids": [
+          "hdt-5-74",
+          "hdt-5-77",
+          "hdt-6-100",
+          "thuc-1-15",
+          "thuc-7-29",
+          "paus-periegesis-9-19",
+          "strabo-10-1-8"
+        ],
+        "region": "Euboea",
+        "period": "Classical",
+        "name_grc": "Χαλκίς",
+        "notes": "On Euripos strait. Modern city overlies ancient; excavation fragmentary. Paired with Eretria in Lelantine tradition."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.42,
+          38.015
+        ]
+      },
+      "properties": {
+        "id": "karystos-polis",
+        "name": "Karystos",
+        "kind": "polis",
+        "confidence": "high",
+        "evidence_level": "located",
+        "source_ids": [
+          "hdt-8-66",
+          "hdt-9-105",
+          "thuc-1-98",
+          "thuc-4-42",
+          "paus-periegesis-1-14",
+          "strabo-10-1-6"
+        ],
+        "region": "Euboea",
+        "period": "Classical",
+        "name_grc": "Κάρυστος",
+        "notes": "Promote R5 NE / stub carystus → full feature (note id normalization). Karystian marble (cipollino) at Roman Athens. Hdt. 8.66 Persian fleet base."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.245,
+          38.168
+        ]
+      },
+      "properties": {
+        "id": "styra-polis",
+        "name": "Styra",
+        "kind": "polis",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "hdt-6-107",
+          "hdt-8-1",
+          "hdt-8-46",
+          "hdt-9-28",
+          "thuc-7-57",
+          "strabo-10-1-6"
+        ],
+        "region": "Euboea",
+        "period": "Classical",
+        "name_grc": "Στῦρα",
+        "notes": "S Euboean polis. Hdt. 6.107: horses fodder before Marathon. Position near modern Styra village."
+      }
+    }
+  ]
+}

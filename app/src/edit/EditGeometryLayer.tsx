@@ -170,16 +170,23 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
   }
 
   function clearEditGeomLayers(m: Map) {
-    if (m.getLayer(EDIT_GEOM_ORIGINAL_LAYER)) m.removeLayer(EDIT_GEOM_ORIGINAL_LAYER);
-    if (m.getLayer(EDIT_GEOM_MODIFIED_LAYER)) m.removeLayer(EDIT_GEOM_MODIFIED_LAYER);
-    if (m.getSource(EDIT_GEOM_ORIGINAL_SOURCE)) m.removeSource(EDIT_GEOM_ORIGINAL_SOURCE);
-    if (m.getSource(EDIT_GEOM_MODIFIED_SOURCE)) m.removeSource(EDIT_GEOM_MODIFIED_SOURCE);
+    // Guard against style-not-ready transitions (React unmount, hot reload).
+    if (!m.isStyleLoaded()) return;
+    try {
+      if (m.getLayer(EDIT_GEOM_ORIGINAL_LAYER)) m.removeLayer(EDIT_GEOM_ORIGINAL_LAYER);
+      if (m.getLayer(EDIT_GEOM_MODIFIED_LAYER)) m.removeLayer(EDIT_GEOM_MODIFIED_LAYER);
+      if (m.getSource(EDIT_GEOM_ORIGINAL_SOURCE)) m.removeSource(EDIT_GEOM_ORIGINAL_SOURCE);
+      if (m.getSource(EDIT_GEOM_MODIFIED_SOURCE)) m.removeSource(EDIT_GEOM_MODIFIED_SOURCE);
+    } catch {
+      /* style transitioning — ignore */
+    }
   }
 
   // ---- Sync modified geometry layer when drafts change ---------------------
 
   useEffect(() => {
     if (!map || !activeFeatureRef.current) return;
+    if (!map.isStyleLoaded()) return;
     const { id, original } = activeFeatureRef.current;
 
     // Find edit_geometry draft for this feature
@@ -197,9 +204,13 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
     };
     const fc: FeatureCollection = { type: "FeatureCollection", features: [modifiedFeature] };
 
-    const src = map.getSource(EDIT_GEOM_MODIFIED_SOURCE);
-    if (src && "setData" in (src as object)) {
-      (src as unknown as { setData: (d: FeatureCollection) => void }).setData(fc);
+    try {
+      const src = map.getSource(EDIT_GEOM_MODIFIED_SOURCE);
+      if (src && "setData" in (src as object)) {
+        (src as unknown as { setData: (d: FeatureCollection) => void }).setData(fc);
+      }
+    } catch {
+      /* style transitioning — ignore */
     }
 
     // Re-render vertex handles at updated positions

@@ -1,0 +1,559 @@
+{
+  "type": "FeatureCollection",
+  "name": "defense",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Propylaia",
+        "kind": "gate",
+        "confidence": "high",
+        "provenance": null,
+        "id": "propylaia",
+        "source_ids": [
+          "topos-propylaia"
+        ],
+        "period": "Periklean_5C_BCE",
+        "evidence_level": "identified"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.72522,
+          37.97176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "themistoklean-wall-circuit",
+        "name": "Themistoklean city wall (asty circuit, preliminary reconstruction)",
+        "kind": "wall",
+        "wall_phase": "Themistoklean_479_BCE",
+        "period": "Periklean_5C_BCE",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "precision_note": "Preliminary polyline. Anchored on excavated points at Dipylon / Sacred Gate / Kerameikos (±25 m). Interstitial vertices are literature-derived interpolations pending direct extraction from Theocharaki 2011 GIS data and QGIS rubber-sheet of Goette Fig 2. East sector vertices carry ±500 m bands per Theocharaki's own uncertainty statement.",
+        "provenance": "Preliminary: vertex scaffold derived from published gate-position consensus; authoritative geometry pending Theocharaki 2011 PDF text extraction and QGIS digitizing session.",
+        "source_ids": [
+          "theocharaki-2011",
+          "theocharaki-costaki-2022",
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "vertex_status": [
+          "ANCHOR",
+          "INTERPOLATED",
+          "ANCHOR",
+          "VERIFICATION_PENDING",
+          "INTERPOLATED",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "INTERPOLATED",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "ANCHOR",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "INTERPOLATED",
+          "ANCHOR"
+        ],
+        "notes": "v17 corrected to ±30m via Theocharaki 2011 Fig.1 georeferencing (Pafsa R8 2026-04-24). Old coord was ~137m E of attested wall line; revised anchored on trench cluster Th28-Th34."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.7188,
+            37.9781
+          ],
+          [
+            23.7184,
+            37.978
+          ],
+          [
+            23.7183,
+            37.9779
+          ],
+          [
+            23.717,
+            37.976
+          ],
+          [
+            23.7155,
+            37.974
+          ],
+          [
+            23.7145,
+            37.972
+          ],
+          [
+            23.716,
+            37.9705
+          ],
+          [
+            23.718,
+            37.9695
+          ],
+          [
+            23.721,
+            37.968
+          ],
+          [
+            23.724,
+            37.968
+          ],
+          [
+            23.727,
+            37.9685
+          ],
+          [
+            23.729,
+            37.9695
+          ],
+          [
+            23.7315,
+            37.97
+          ],
+          [
+            23.734,
+            37.9715
+          ],
+          [
+            23.736,
+            37.974
+          ],
+          [
+            23.7355,
+            37.9765
+          ],
+          [
+            23.7345,
+            37.979
+          ],
+          [
+            23.7305,
+            37.9805
+          ],
+          [
+            23.728,
+            37.982
+          ],
+          [
+            23.725,
+            37.9815
+          ],
+          [
+            23.7225,
+            37.981
+          ],
+          [
+            23.721,
+            37.98
+          ],
+          [
+            23.7198,
+            37.9789
+          ],
+          [
+            23.7188,
+            37.9781
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dipylon-gate",
+        "name": "Dipylon Gate",
+        "kind": "gate",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mincult-kerameikos",
+          "paus-periegesis-1-2",
+          "kerameikos-general"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Double gate (Dipylon = two gates). Excavated in Kerameikos. ±25 m. Anchor vertex V01/V25 of wall circuit."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7188,
+          37.9781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sacred-gate",
+        "name": "Sacred Gate",
+        "kind": "gate",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mincult-kerameikos",
+          "kerameikos-general",
+          "sacred-gate-summary"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Hiera Pyle. Excavated in Kerameikos. ±25 m. Anchor vertex V03 of wall circuit."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7183,
+          37.9779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-peiraic",
+        "name": "Piraeus Gate",
+        "kind": "gate",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Peiraic Gate on Piraeus road, NW slope of Pnyx. ±200 m. INTERPOLATED — literature consensus only.",
+        "vertex_status": [
+          "INTERPOLATED"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7155,
+          37.974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-melitides",
+        "name": "Melitides Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Melitides Gate south of Pnyx. Location disputed in literature. ±300 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.716,
+          37.9705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-hippades",
+        "name": "Knights Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Hippades Gate, south sector. Location conjectural. ±400 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.727,
+          37.9685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-itonian",
+        "name": "Itonian Gate",
+        "kind": "gate",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Itonian Gate, SE corner toward Phaleron road. ±250 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7315,
+          37.97
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-diomeian",
+        "name": "Diomeian Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Diomeian Gate, east sector toward Kynosarges/Diomeia deme. ±500 m. INTERPOLATED.",
+        "vertex_status": [
+          "INTERPOLATED"
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.736,
+          37.974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-diocharous",
+        "name": "Diochares Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Diocharous Gate, NE toward Lyceum. ±500 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7345,
+          37.979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-acharnian",
+        "name": "Acharnian Gate",
+        "kind": "gate",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Acharnian Gate, north, main N artery toward Acharnai. ±250 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.728,
+          37.982
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-north",
+        "name": "North Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "North Gate (Plataean Gate, conjectural). Canonical-set status debated. ±400 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7225,
+          37.981
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sounion-fort",
+        "name": "Fortress of Sounion",
+        "name_grc": "τεῖχος Σουνίου",
+        "kind": "fortress",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "goette-2000-sounion-deme",
+          "young-1956-south-attica",
+          "dinsmoor-1971-sounion"
+        ],
+        "region": "Paralia",
+        "part_of": "sounion-sanctuary",
+        "notes": "413/12 BCE fortification enclosing Poseidon sanctuary (Thuc. 8.4). Preserved isodomic masonry. Pleiades 580086. Precision ±30 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0251,
+          37.651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "rhamnous-fort",
+        "name": "Fortress-deme of Rhamnous",
+        "name_grc": "Ῥαμνοῦς (τεῖχος)",
+        "kind": "fortress",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "petrakos-1999-rhamnous",
+          "ober-1985-fortress-attica"
+        ],
+        "region": "Diakria",
+        "notes": "Garrison deme; preserved circuit ~800 m perimeter. Pleiades 580097. ToposText 382240DRha. Wikidata Q1768553. Precision ±40 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0252,
+          38.218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "eleutherai-fortress",
+        "name": "Fortress of Eleutherai",
+        "name_grc": "Ἐλευθεραί",
+        "kind": "fortress",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "ober-1985-fortress-attica",
+          "munn-1993-defense-attica"
+        ],
+        "region": "Trikomia",
+        "notes": "Superbly preserved 4th-c. circuit on Kithairon (Gyphtokastro). Coord CORRECTED Round 2: 23.4970/38.1900 → 23.3749/38.1797 (~10 km west; ToposText 382234FEle). Pleiades 540756. Wikidata Q1328318. Precision ±40 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.3749,
+          38.1797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "phyle-fortress",
+        "name": "Fortress of Phyle",
+        "name_grc": "Φυλή",
+        "kind": "fortress",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "ober-1985-fortress-attica",
+          "munn-1993-defense-attica"
+        ],
+        "region": "Trikomia",
+        "notes": "Thrasyboulos 404/3 base on Mt. Parnes. Coord CORRECTED Round 2: 23.6680/38.1350 → 23.6370/38.1400 (~2.8 km west; ToposText 381236DPhy). Pleiades 606355. Wikidata Q2089186. Precision ±50 m."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.637,
+          38.14
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.226,
+          38.138
+        ]
+      },
+      "properties": {
+        "id": "aigosthena-fortress",
+        "name": "Aigosthena",
+        "kind": "fortress",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "xen-hellenika-5-4-17",
+          "xen-hellenika-6-4-26",
+          "paus-periegesis-1-44"
+        ],
+        "region": "Megaris",
+        "period": "Hellenistic",
+        "name_grc": "Αἰγόσθενα",
+        "notes": "Preserved 4th-c. BCE circuit with tower keeps — one of best-surviving Greek fortifications. Xen. Hell. 5.4.17–18 records Spartan retreat through it. R5 stub."
+      }
+    }
+  ]
+}

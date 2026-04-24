@@ -6,11 +6,12 @@
  * "Export" calls this strictly (any failure blocks the download).
  */
 
-import Ajv from "ajv";
+import Ajv from "ajv/dist/2020";
 import featureSchema from "../../../data/schema/feature.schema.json";
 import type { AddPointDraft } from "./useEditStore";
 
-// Ajv instance reused across calls
+// Ajv instance reused across calls — use 2020 build because feature.schema.json
+// declares $schema: draft/2020-12
 const ajv = new Ajv({ allErrors: true });
 const validate = ajv.compile(featureSchema);
 

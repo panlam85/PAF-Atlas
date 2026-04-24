@@ -138,6 +138,12 @@ export default function DrawingLayer({
 
   function updateDraw(m: Map | null) {
     if (!m) return;
+    // MapLibre's style can briefly be unavailable during init/hot-reload.
+    // Bail here rather than crash on m.getLayer / getSource.
+    if (!m.isStyleLoaded()) {
+      m.once("load", () => updateDraw(m));
+      return;
+    }
     const verts = verticesRef.current;
     setVertexCount(verts.length);
     const mode = editModeRef.current;

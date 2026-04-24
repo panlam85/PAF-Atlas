@@ -139,11 +139,16 @@ export default function MapView({
   const editModeRef = useRef<EditMode>(editMode);
   const onAddPointClickRef = useRef(onAddPointClick);
   const onControlPointClickRef = useRef(onControlPointClick);
+  const onFeatureSelectRef = useRef(onFeatureSelect);
+  const onMapReadyRef = useRef(onMapReady);
 
-  // Keep refs current without re-creating the map click listener
+  // Keep refs current without re-creating the map (map.remove() during cleanup
+  // would tear down the MapLibre style and blank the entire map).
   useEffect(() => { editModeRef.current = editMode; }, [editMode]);
   useEffect(() => { onAddPointClickRef.current = onAddPointClick; }, [onAddPointClick]);
   useEffect(() => { onControlPointClickRef.current = onControlPointClick; }, [onControlPointClick]);
+  useEffect(() => { onFeatureSelectRef.current = onFeatureSelect; }, [onFeatureSelect]);
+  useEffect(() => { onMapReadyRef.current = onMapReady; }, [onMapReady]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) {
@@ -154,12 +159,26 @@ export default function MapView({
       container: containerRef.current,
       style: baseStyle,
       center: [23.725, 37.975],
-      zoom: 9.5
+      zoom: 9.5,
+      bearing: 0,
+      pitch: 0,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      touchZoomRotate: false
     });
+    // Re-enable pinch-to-zoom without rotation
+    map.touchZoomRotate.enable();
+    map.touchZoomRotate.disableRotation();
+    // Keyboard: no rotate, only pan/zoom
+    map.keyboard.disableRotation?.();
 
-    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    map.addControl(
+      new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }),
+      "top-right"
+    );
     mapRef.current = map;
-    onMapReady(map);
+    onMapReadyRef.current?.(map);
 
     map.on("click", (event) => {
       const currentMode = editModeRef.current;
@@ -188,7 +207,7 @@ export default function MapView({
 
       const layerIds = getExistingInteractiveLayerIds(map);
       if (layerIds.length === 0) {
-        onFeatureSelect(null);
+        onFeatureSelectRef.current?.(null);
         return;
       }
 
@@ -197,14 +216,14 @@ export default function MapView({
       })[0];
 
       if (!match) {
-        onFeatureSelect(null);
+        onFeatureSelectRef.current?.(null);
         return;
       }
 
       const properties = (match.properties || {}) as Record<string, unknown>;
       const parsedSourceIds = parseSourceIds(properties.source_ids);
 
-      onFeatureSelect({
+      onFeatureSelectRef.current?.({
         type: "Feature",
         geometry: match.geometry,
         properties: {
@@ -242,11 +261,12 @@ export default function MapView({
       map.getCanvas().style.cursor = hovered ? "pointer" : "";
     });
 
-    return () => {
-      map.remove();
-      mapRef.current = null;
-    };
-  }, [onFeatureSelect, onMapReady]);
+    // No cleanup: the map's lifetime is the application's.
+    // A cleanup here (map.remove) + any parent re-render that caused the effect
+    // to re-run previously tore down the MapLibre style and blanked every
+    // feature. Map is created exactly once on mount and never torn down.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const map = mapRef.current;

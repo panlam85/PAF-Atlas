@@ -105,7 +105,8 @@ const layerConfigs: LayerConfig[] = [
       "line-color": "#6b4423",
       "line-width": 3,
       "line-opacity": confidenceOpacity,
-      "line-dasharray": ["match", ["get", "confidence"], "high", [1, 0], [2, 2]]
+      // MapLibre does not allow data expressions in line-dasharray; static pattern only.
+      "line-dasharray": [2, 2]
     }
   },
   {
@@ -200,8 +201,32 @@ export const interactiveLayerIds = [
   DRAFTS_LAYER
 ];
 
-export const selectedFeatureLayerId = "selected-feature-outline";
-export const highlightedAnchorLayerId = "highlighted-anchor-circle";
+// Highlight overlay layer IDs — one per geometry class per highlight type.
+// Point sources: settlements, sanctuaries, funerary, infrastructure, culture, terrain (Points)
+// Line sources: defense, hydrology, roads
+// Polygon sources: battlefields, terrain (Polygons), confidence_zones
+const SELECTED_POINTS_LAYER = "selected-feature-points";
+const SELECTED_LINES_LAYER = "selected-feature-lines";
+const SELECTED_POLYGONS_LAYER = "selected-feature-polygons";
+const ANCHOR_POINTS_LAYER = "highlighted-anchor-points";
+const ANCHOR_LINES_LAYER = "highlighted-anchor-lines";
+const ANCHOR_POLYGONS_LAYER = "highlighted-anchor-polygons";
+
+// Geometry-class → source array used by each overlay layer.
+// A single GeoJSON source can contain mixed geometry types; MapLibre silently
+// skips features whose geometry doesn't match the layer type, so circle layers
+// skip LineString/Polygon features and line layers skip Point features.
+const POINT_SOURCES = ["settlements", "sanctuaries", "funerary", "infrastructure", "culture", "terrain"] as const;
+const LINE_SOURCES = ["defense", "hydrology", "roads"] as const;
+const POLYGON_SOURCES = ["battlefields", "terrain", "confidence_zones"] as const;
+
+// Kept for backward-compatibility with any external callers that read these
+// constants to decide layer ordering.  The actual highlight is now spread
+// across six layers; these names are no longer backed by a single layer.
+/** @deprecated Use SELECTED_POINTS_LAYER / SELECTED_LINES_LAYER / SELECTED_POLYGONS_LAYER */
+export const selectedFeatureLayerId = SELECTED_POINTS_LAYER;
+/** @deprecated Use ANCHOR_POINTS_LAYER / ANCHOR_LINES_LAYER / ANCHOR_POLYGONS_LAYER */
+export const highlightedAnchorLayerId = ANCHOR_POINTS_LAYER;
 
 function upsertSource(map: Map, sourceId: string, data: FeatureCollection, clustered = false) {
   const existing = map.getSource(sourceId);
@@ -283,7 +308,7 @@ function ensureSettlementsLayers(map: Map) {
       layout: {
         "text-field": "{point_count_abbreviated}",
         "text-size": 12,
-        "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"]
+        "text-font": ["Open Sans Bold", "Noto Sans Bold", "Open Sans Regular"]
       },
       paint: {
         "text-color": "#ffffff"
@@ -337,7 +362,7 @@ function ensureSanctuariesLayers(map: Map) {
       layout: {
         "text-field": "{point_count_abbreviated}",
         "text-size": 12,
-        "text-font": ["Open Sans Bold", "Arial Unicode MS Bold"]
+        "text-font": ["Open Sans Bold", "Noto Sans Bold", "Open Sans Regular"]
       },
       paint: {
         "text-color": "#ffffff"
