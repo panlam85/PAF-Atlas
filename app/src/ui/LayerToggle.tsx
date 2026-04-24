@@ -1,4 +1,5 @@
 import type { LayerVisibility, ThematicLayerKey } from "../data/types";
+import { FOCUS_PRESETS } from "../map/MapView";
 
 const labels: Record<ThematicLayerKey, string> = {
   settlements: "Settlements",
@@ -34,13 +35,10 @@ const REGIONS = [
   { value: "Laureotike", label: "Laureotike" }
 ] as const;
 
-const FOCUS_PRESET_LABELS: Record<string, string> = {
-  attica: "Attica",
-  athens_core: "Athens Core",
-  piraeus: "Piraeus",
-  laurion: "Laurion",
-  marathon: "Marathon"
-};
+// Derived from FOCUS_PRESETS — single source of truth for labels
+const FOCUS_PRESET_LABELS: Record<string, string> = Object.fromEntries(
+  Object.entries(FOCUS_PRESETS).map(([key, preset]) => [key, preset.label])
+);
 
 export default function LayerToggle({ visibility, onChange, onRegionChange, onFocus }: LayerToggleProps) {
   const keys = Object.keys(visibility) as ThematicLayerKey[];
