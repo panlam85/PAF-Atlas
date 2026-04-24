@@ -1,5 +1,5 @@
 /**
- * EditToolbar — floating toolbar for in-app editing (Phase 1).
+ * EditToolbar — floating toolbar for in-app editing (Phase 1 + 2).
  *
  * Fixed position, top-center. Three mode buttons: View / Add Point / Edit Properties.
  * Keyboard: E toggles between view and the most-recently-used edit mode; Esc returns to view.
@@ -7,14 +7,23 @@
  * Also contains:
  *  - "Drafts (N)" badge → opens/closes the DraftsPanel
  *  - "Download proposal" button (disabled when 0 drafts)
+ *  - "Overlay" button → opens RasterOverlay upload/popover flow (Phase 2)
  */
 
 import { useEffect, useState } from "react";
 import { useEditStore } from "./useEditStore";
 import DraftsPanel from "./DraftsPanel";
 import { exportDrafts } from "./exportDrafts";
+import RasterOverlay from "./RasterOverlay";
 
-export default function EditToolbar() {
+type EditToolbarProps = {
+  /** Installs a one-shot map-click callback for 2-point affine mode. */
+  onMapPickStart: (cb: (lnglat: [number, number]) => void) => void;
+  /** Deregisters the map-click callback. */
+  onMapPickEnd: () => void;
+};
+
+export default function EditToolbar({ onMapPickStart, onMapPickEnd }: EditToolbarProps) {
   const mode = useEditStore((s) => s.mode);
   const setMode = useEditStore((s) => s.setMode);
   const pendingDrafts = useEditStore((s) => s.pendingDrafts);
@@ -125,6 +134,10 @@ export default function EditToolbar() {
           >
             Download proposal
           </button>
+          <RasterOverlay
+            onMapPickStart={onMapPickStart}
+            onMapPickEnd={onMapPickEnd}
+          />
         </div>
       </div>
 

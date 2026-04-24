@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FeatureCollection } from "geojson";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { loadLayers } from "./data/loadLayers";
@@ -55,6 +55,29 @@ export default function App() {
   const selectedDraftId = useEditStore((s) => s.selectedDraftId);
   const addDraftPoint = useEditStore((s) => s.addDraftPoint);
   const addEditDraft = useEditStore((s) => s.addEditDraft);
+  const rasterOverlay = useEditStore((s) => s.rasterOverlay);
+
+  // Ref holding the one-shot callback for the 2-point affine map-click picker.
+  // When the 2-point georef UI wants to capture a map click, it installs a
+  // callback here; MapView delivers the click; the callback fires once and
+  // clears itself.
+  const controlPointCallbackRef = useRef<((lnglat: [number, number]) => void) | null>(null);
+
+  const handleMapPickStart = useCallback((cb: (lnglat: [number, number]) => void) => {
+    controlPointCallbackRef.current = cb;
+  }, []);
+
+  const handleMapPickEnd = useCallback(() => {
+    controlPointCallbackRef.current = null;
+  }, []);
+
+  const handleControlPointClick = useCallback((lnglat: [number, number]) => {
+    if (controlPointCallbackRef.current) {
+      const cb = controlPointCallbackRef.current;
+      controlPointCallbackRef.current = null;
+      cb(lnglat);
+    }
+  }, []);
 
   useEffect(() => {
     Promise.all([loadLayers(), loadSourceRegister()])
@@ -264,7 +287,10 @@ export default function App() {
         {error && <p className="error">{error}</p>}
       </aside>
       <main className="map-shell" id="map-region" tabIndex={-1}>
-        <EditToolbar />
+        <EditToolbar
+          onMapPickStart={handleMapPickStart}
+          onMapPickEnd={handleMapPickEnd}
+        />
         {/* Toggle reference panel */}
         <button
           className="ref-panel-toggle"
@@ -287,6 +313,8 @@ export default function App() {
                 editMode={editMode}
                 onAddPointClick={handleAddPointClick}
                 draftFeatureCollection={draftFeatureCollection}
+                rasterOverlay={rasterOverlay}
+                onControlPointClick={handleControlPointClick}
               />
             </Suspense>
           ) : (
