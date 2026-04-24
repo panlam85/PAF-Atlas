@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import type { FeatureCollection } from "geojson";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { loadLayers } from "./data/loadLayers";
 import { loadSourceRegister } from "./data/sourceRegister";
@@ -9,6 +10,11 @@ import LayerToggle from "./ui/LayerToggle";
 import Legend from "./ui/Legend";
 import StubsPanel from "./ui/StubsPanel";
 import TourControls from "./ui/TourControls";
+import EditToolbar from "./edit/EditToolbar";
+import FeatureForm from "./edit/FeatureForm";
+import ReferencePanel from "./edit/ReferencePanel";
+import { useEditStore } from "./edit/useEditStore";
+import type { AddPointDraft } from "./edit/useEditStore";
 
 const MapView = lazy(() => import("./map/MapView"));
 
@@ -40,6 +46,15 @@ export default function App() {
   const [tourStep, setTourStep] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [showMap, setShowMap] = useState(false);
+  const [refPanelOpen, setRefPanelOpen] = useState(false);
+  const [formDraftId, setFormDraftId] = useState<string | null>(null);
+
+  // Edit store state
+  const editMode = useEditStore((s) => s.mode);
+  const pendingDrafts = useEditStore((s) => s.pendingDrafts);
+  const selectedDraftId = useEditStore((s) => s.selectedDraftId);
+  const addDraftPoint = useEditStore((s) => s.addDraftPoint);
+  const addEditDraft = useEditStore((s) => s.addEditDraft);
 
   useEffect(() => {
     Promise.all([loadLayers(), loadSourceRegister()])
@@ -65,6 +80,64 @@ export default function App() {
     const timer = window.setTimeout(() => setShowMap(true), 900);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Collect all feature IDs for the "part of" autocomplete in FeatureForm
+  const allFeatureIds = useMemo(() => {
+    if (!layers) return [];
+    const ids: string[] = [];
+    const layerKeys = Object.keys(layers) as Array<keyof LayersByKey>;
+    for (const key of layerKeys) {
+      for (const feature of layers[key].features) {
+        if (feature.properties?.id) ids.push(String(feature.properties.id));
+      }
+    }
+    return ids;
+  }, [layers]);
+
+  // Draft features as a GeoJSON FeatureCollection for the map layer
+  const draftFeatureCollection = useMemo((): FeatureCollection => {
+    const addPoints = pendingDrafts.filter(
+      (d): d is AddPointDraft => d.kind === "add_point"
+    );
+    return {
+      type: "FeatureCollection",
+      features: addPoints.map((d) => ({
+        type: "Feature" as const,
+        geometry: d.geometry,
+        properties: d.properties
+      }))
+    };
+  }, [pendingDrafts]);
+
+  // Handle add-point click: create draft and open form
+  const handleAddPointClick = useCallback(
+    (lngLat: { lng: number; lat: number }) => {
+      const draftId = addDraftPoint(lngLat);
+      setFormDraftId(draftId);
+    },
+    [addDraftPoint]
+  );
+
+  // Handle edit-properties click on a canonical feature
+  const handleEditPropertiesSelect = useCallback(
+    (feature: AtlasFeature | null) => {
+      if (!feature) return;
+      // Determine which layer this feature belongs to — use target_layer if present
+      const targetLayer = (feature.properties.target_layer as string | undefined) ?? "settlements";
+      const id = addEditDraft(
+        feature.properties.id,
+        targetLayer as import("./edit/useEditStore").TargetLayer,
+        { ...feature.properties }
+      );
+      setFormDraftId(id);
+    },
+    [addEditDraft]
+  );
+
+  // Open form when selectedDraftId changes externally (e.g. from DraftsPanel)
+  useEffect(() => {
+    if (selectedDraftId) setFormDraftId(selectedDraftId);
+  }, [selectedDraftId]);
 
   const tourPoints = useMemo(() => {
     if (!layers) {
@@ -151,6 +224,18 @@ export default function App() {
     setTourStep(Math.max(0, tourPoints.length - 1));
   }, [tourPoints.length, tourStep]);
 
+  // Route feature selection through edit mode
+  const handleFeatureSelect = useCallback(
+    (feature: AtlasFeature | null) => {
+      if (editMode === "edit_properties" && feature) {
+        handleEditPropertiesSelect(feature);
+      } else if (editMode !== "add_point") {
+        setSelectedFeature(feature);
+      }
+    },
+    [editMode, handleEditPropertiesSelect]
+  );
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#map-region">
@@ -179,19 +264,44 @@ export default function App() {
         {error && <p className="error">{error}</p>}
       </aside>
       <main className="map-shell" id="map-region" tabIndex={-1}>
-        {showMap ? (
-          <Suspense fallback={<div className="map-loading">Loading map...</div>}>
-            <MapView
-              layers={layers}
-              visibility={visibility}
-              onFeatureSelect={setSelectedFeature}
-              onMapReady={setMap}
-              selectedFeatureId={selectedFeature?.properties.id ?? null}
-              highlightedAnchorId={highlightedAnchorId}
-            />
-          </Suspense>
-        ) : (
-          <div className="map-loading">Preparing map...</div>
+        <EditToolbar />
+        {/* Toggle reference panel */}
+        <button
+          className="ref-panel-toggle"
+          onClick={() => setRefPanelOpen((o) => !o)}
+          aria-label={refPanelOpen ? "Close reference panel" : "Open reference panel"}
+          title="Reference PDF/image panel"
+        >
+          📄
+        </button>
+        <div className="map-and-ref">
+          {showMap ? (
+            <Suspense fallback={<div className="map-loading">Loading map...</div>}>
+              <MapView
+                layers={layers}
+                visibility={visibility}
+                onFeatureSelect={handleFeatureSelect}
+                onMapReady={setMap}
+                selectedFeatureId={selectedFeature?.properties.id ?? null}
+                highlightedAnchorId={highlightedAnchorId}
+                editMode={editMode}
+                onAddPointClick={handleAddPointClick}
+                draftFeatureCollection={draftFeatureCollection}
+              />
+            </Suspense>
+          ) : (
+            <div className="map-loading">Preparing map...</div>
+          )}
+          <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
+        </div>
+        {formDraftId && (
+          <FeatureForm
+            mode={editMode === "edit_properties" ? "edit_properties" : "add_point"}
+            draftId={formDraftId}
+            sourcesById={sourcesById}
+            existingFeatureIds={allFeatureIds}
+            onClose={() => setFormDraftId(null)}
+          />
         )}
       </main>
     </div>

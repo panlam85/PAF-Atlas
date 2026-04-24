@@ -165,6 +165,10 @@ const SANCTUARIES_LAYER = "sanctuaries-circle";
 const SANCTUARIES_CLUSTER_LAYER = "sanctuaries-cluster-circle";
 const SANCTUARIES_CLUSTER_COUNT_LAYER = "sanctuaries-cluster-count";
 
+// Draft layer IDs (add-point drafts rendered as magenta dashed circles)
+export const DRAFTS_LAYER = "drafts-circle";
+const DRAFTS_SOURCE = "drafts";
+
 export const interactiveLayerIds = [
   SETTLEMENTS_LAYER,
   SANCTUARIES_LAYER,
@@ -175,7 +179,8 @@ export const interactiveLayerIds = [
   "hydrology-line",
   "roads-line",
   "terrain-fill",
-  "confidence-zones-fill"
+  "confidence-zones-fill",
+  DRAFTS_LAYER
 ];
 
 export const selectedFeatureLayerId = "selected-feature-outline";
@@ -319,6 +324,27 @@ function ensureSanctuariesLayers(map: Map) {
       },
       paint: {
         "text-color": "#ffffff"
+      }
+    } as never);
+  }
+}
+
+export function ensureDraftsLayer(map: Map, data: FeatureCollection) {
+  upsertSource(map, DRAFTS_SOURCE, data);
+  if (!map.getLayer(DRAFTS_LAYER)) {
+    map.addLayer({
+      id: DRAFTS_LAYER,
+      source: DRAFTS_SOURCE,
+      type: "circle",
+      paint: {
+        "circle-color": "rgba(0,0,0,0)",
+        "circle-radius": 10,
+        "circle-stroke-color": "#d9534f",
+        "circle-stroke-width": 2,
+        // Dashed appearance via stroke-dasharray not available in MapLibre circle layers;
+        // we achieve the "dashed ring" look with a semi-transparent fill and thick stroke.
+        "circle-stroke-opacity": 0.9,
+        "circle-opacity": 0.15
       }
     } as never);
   }

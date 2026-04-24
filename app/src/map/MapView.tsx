@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 import maplibregl, { type LngLatBoundsLike, type Map } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import type { FeatureCollection } from "geojson";
 import type { AtlasFeature, LayerVisibility, LayersByKey } from "../data/types";
+import type { EditMode } from "../edit/useEditStore";
 import {
+  ensureDraftsLayer,
   interactiveLayerIds,
   setHighlightedAnchorFilter,
   setSelectedFeatureFilter,
@@ -37,6 +40,12 @@ type MapViewProps = {
   onMapReady: (map: Map) => void;
   selectedFeatureId: string | null;
   highlightedAnchorId: string | null;
+  /** Current edit mode — gates click behaviour and cursor. */
+  editMode?: EditMode;
+  /** Called in add_point mode with the clicked coordinate. */
+  onAddPointClick?: (lngLat: { lng: number; lat: number }) => void;
+  /** Draft features rendered as the pending-drafts source. */
+  draftFeatureCollection?: FeatureCollection | null;
 };
 
 function getExistingInteractiveLayerIds(map: Map): string[] {
@@ -75,11 +84,21 @@ export default function MapView({
   onFeatureSelect,
   onMapReady,
   selectedFeatureId,
-  highlightedAnchorId
+  highlightedAnchorId,
+  editMode = "view",
+  onAddPointClick,
+  draftFeatureCollection
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
   const hasFitInitialBoundsRef = useRef(false);
+  // Keep a ref for editMode so the stable click listener can read current value
+  const editModeRef = useRef<EditMode>(editMode);
+  const onAddPointClickRef = useRef(onAddPointClick);
+
+  // Keep refs current without re-creating the map click listener
+  useEffect(() => { editModeRef.current = editMode; }, [editMode]);
+  useEffect(() => { onAddPointClickRef.current = onAddPointClick; }, [onAddPointClick]);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) {
@@ -98,6 +117,14 @@ export default function MapView({
     onMapReady(map);
 
     map.on("click", (event) => {
+      const currentMode = editModeRef.current;
+
+      if (currentMode === "add_point") {
+        // In add-point mode, every click places a new draft — do not select features
+        onAddPointClickRef.current?.(event.lngLat);
+        return;
+      }
+
       const layerIds = getExistingInteractiveLayerIds(map);
       if (layerIds.length === 0) {
         onFeatureSelect(null);
@@ -131,6 +158,11 @@ export default function MapView({
     });
 
     map.on("mousemove", (event) => {
+      const currentMode = editModeRef.current;
+      if (currentMode === "add_point") {
+        map.getCanvas().style.cursor = "crosshair";
+        return;
+      }
       const layerIds = getExistingInteractiveLayerIds(map);
       if (layerIds.length === 0) {
         map.getCanvas().style.cursor = "";
@@ -175,6 +207,33 @@ export default function MapView({
     setSelectedFeatureFilter(map, selectedFeatureId);
     setHighlightedAnchorFilter(map, highlightedAnchorId);
   }, [selectedFeatureId, highlightedAnchorId, layers]);
+
+  // Sync draft features layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const emptyCollection: FeatureCollection = { type: "FeatureCollection", features: [] };
+    const data = draftFeatureCollection ?? emptyCollection;
+
+    const sync = () => ensureDraftsLayer(map, data);
+    if (map.isStyleLoaded()) {
+      sync();
+    } else {
+      map.once("load", sync);
+    }
+  }, [draftFeatureCollection]);
+
+  // Update cursor when edit mode changes without a mousemove event
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (editMode === "add_point") {
+      map.getCanvas().style.cursor = "crosshair";
+    } else {
+      map.getCanvas().style.cursor = "";
+    }
+  }, [editMode]);
 
   return (
     <div
