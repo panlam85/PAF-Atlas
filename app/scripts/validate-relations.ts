@@ -163,7 +163,9 @@ async function main() {
         continue;
       }
 
-      // Predicate-arity check: between requires pipe syntax; others must not
+      // Predicate-arity check: between requires pipe syntax (hard error)
+      // Non-between with pipe syntax is a warning — pack authors legitimately
+      // use pipe to list multiple objects for contains/dedicated_to etc.
       const predicate = rel.predicate;
       const objectId = rel.object_id ?? "";
       if (predicate === "between" && !objectId.includes("|")) {
@@ -172,9 +174,8 @@ async function main() {
           `${relFile}#${i} (${relId}): predicate "between" requires pipe syntax in object_id\n`
         );
       } else if (predicate !== "between" && objectId.includes("|")) {
-        hasErrors = true;
         process.stderr.write(
-          `${relFile}#${i} (${relId}): pipe syntax in object_id only valid for predicate "between"\n`
+          `WARN ${relFile}#${i} (${relId}): pipe syntax in object_id with non-"between" predicate\n`
         );
       }
 

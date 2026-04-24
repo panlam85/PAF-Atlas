@@ -1,0 +1,57 @@
+[
+  {
+    "id": "dipylon-gate",
+    "name": "Dipylon Gate",
+    "kind": "gate",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": ["mincult-kerameikos", "paus-periegesis-1-2", "kerameikos-general"],
+    "region": "athens-asty",
+    "part_of": "themistoklean-wall-circuit",
+    "period": "Classical"
+  },
+  {
+    "id": "sacred-gate",
+    "name": "Sacred Gate",
+    "kind": "gate",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": ["mincult-kerameikos", "kerameikos-general", "sacred-gate-summary"],
+    "region": "athens-asty",
+    "part_of": "themistoklean-wall-circuit",
+    "period": "Classical"
+  },
+  {
+    "id": "pompeion",
+    "name": "Pompeion",
+    "kind": "building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": ["mincult-kerameikos", "kerameikos-general"],
+    "region": "athens-asty",
+    "part_of": "kerameikos",
+    "period": "Late_5C_BCE_Classical"
+  },
+  {
+    "id": "demosion-sema",
+    "name": "Demosion Sema",
+    "kind": "cemetery",
+    "confidence": "high",
+    "evidence_level": "attested",
+    "source_ids": ["mincult-kerameikos", "paus-periegesis-1-29"],
+    "region": "athens-asty",
+    "part_of": null,
+    "period": "Classical"
+  },
+  {
+    "id": "athenian-agora",
+    "name": "Athenian Agora",
+    "kind": "civic_space",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": ["ascsa-agora", "ascsa-agora-resources", "paus-periegesis-1-3", "agora-ancient-greece-org"],
+    "region": "athens-asty",
+    "part_of": null,
+    "period": "Classical"
+  }
+]

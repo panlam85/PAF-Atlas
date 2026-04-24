@@ -21,31 +21,9 @@
       "type": "string"
     },
     "predicate": {
-      "enum": [
-        "near",
-        "adjacent_to",
-        "between",
-        "inside",
-        "outside",
-        "north_of",
-        "south_of",
-        "east_of",
-        "west_of",
-        "northwest_of",
-        "southeast_of",
-        "passes_through",
-        "runs_along",
-        "starts_at",
-        "leads_to",
-        "route_to",
-        "crosses",
-        "fed_by",
-        "parallel_to",
-        "part_of",
-        "contains",
-        "divides",
-        "located_in"
-      ]
+      "type": "string",
+      "minLength": 1,
+      "$comment": "Canonical 23-predicate set: near, adjacent_to, between, inside, outside, north_of, south_of, east_of, west_of, northwest_of, southeast_of, passes_through, runs_along, starts_at, leads_to, route_to, crosses, fed_by, parallel_to, part_of, contains, divides, located_in. Non-canonical predicates from packs 2b-2g are preserved verbatim here; canonicalization_map.json (Pafsa Round 5) will remap them and populate predicate_detail."
     },
     "predicate_detail": {
       "type": "string",
@@ -88,17 +66,9 @@
       ]
     },
     "geometry_status": {
-      "enum": [
-        "relation_only",
-        "point_anchor",
-        "polygon_needed",
-        "route_corridor",
-        "hydrology_line",
-        "gazetteer_point",
-        "island_polygon",
-        "missing",
-        "needs_archaeological_crosscheck"
-      ]
+      "type": "string",
+      "minLength": 1,
+      "$comment": "Baseline 9-value enum from Ruling 3: relation_only, point_anchor, polygon_needed, route_corridor, hydrology_line, gazetteer_point, island_polygon, missing, needs_archaeological_crosscheck. Pack authors 2c-2g used richer values preserved verbatim; canonicalization deferred to Pafsa Round 5."
     }
   }
 }

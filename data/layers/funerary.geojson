@@ -82,7 +82,8 @@
         "confidence": "high",
         "evidence_level": "identified",
         "source_ids": [
-          "goette-2012"
+          "goette-2012",
+          "mincult-kerameikos"
         ],
         "region": "urban_Athens",
         "notes": "Dēmosion sēma; state burial ground. ToposText 380237DKer. Wikidata Q630974. Precision ±30 m. Note: existing feature kerameikos-centre (from ToposText) is the same site at slightly different coords; this row is the master-catalog anchor."

@@ -19,7 +19,11 @@
         "id": "sacred-way-eleusinian-road-westbound",
         "source_ids": [
           "kerameikos-guide-pdf",
-          "ascsa-agora"
+          "ascsa-agora",
+          "mincult-kerameikos",
+          "paus-periegesis-1-36",
+          "paus-periegesis-1-37",
+          "paus-periegesis-1-38"
         ],
         "period": "Periklean_5C_BCE",
         "evidence_level": "located"
@@ -65,7 +69,10 @@
         "id": "panathenaic-way-target-area",
         "source_ids": [
           "kerameikos-guide-pdf",
-          "ascsa-agora"
+          "ascsa-agora",
+          "mincult-kerameikos",
+          "paus-periegesis-1-2",
+          "paus-periegesis-1-29"
         ],
         "period": "Periklean_5C_BCE",
         "evidence_level": "located"

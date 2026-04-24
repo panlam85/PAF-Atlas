@@ -14,7 +14,9 @@
         "id": "eridanos-stream-reconstructed-classical-course-in-target-area",
         "source_ids": [
           "kerameikos-guide-pdf",
-          "topos-eridanos"
+          "topos-eridanos",
+          "hydria-eridanos",
+          "kerameikos-general"
         ],
         "period": "Periklean_5C_BCE",
         "evidence_level": "located"
