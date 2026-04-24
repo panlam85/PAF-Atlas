@@ -84,6 +84,14 @@ for (const rel of relations) {
     for (let n = 0; n < parts.length; n++) {
       const splitRel = { ...rel, id: `${origId}-s${n + 1}` };
       splitRel[field] = parts[n];
+      // 'between' is a binary predicate requiring pipe syntax — after splitting to
+      // individual rows, demote to 'adjacent_to' (predicate_detail preserves original sense)
+      if (splitRel.predicate === "between") {
+        if (!splitRel.predicate_detail) {
+          splitRel.predicate_detail = `split from between: ${compound}`;
+        }
+        splitRel.predicate = "adjacent_to";
+      }
       if (n === 0) {
         splitRel.implementation_note = `split from ${origId}`;
       } else {

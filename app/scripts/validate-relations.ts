@@ -163,7 +163,22 @@ async function main() {
   let totalRelations = 0;
   let unresolvedEntityWarnings = 0;
 
-  for (const relFile of relationFiles) {
+  // Report quarantined relations count (out-of-scope for FK validation)
+  const quarantinedFile = "quarantined_relations.json";
+  const activeRelationFiles = relationFiles.filter((f) => f !== quarantinedFile);
+  const quarantinedPath = path.join(relationsDir, quarantinedFile);
+  try {
+    const quarantined = JSON.parse(await fs.readFile(quarantinedPath, "utf8")) as unknown[];
+    if (Array.isArray(quarantined)) {
+      process.stdout.write(
+        `[quarantine] ${quarantined.length} rows in quarantined_relations.json (not FK-validated)\n`
+      );
+    }
+  } catch {
+    // file doesn't exist yet — fine
+  }
+
+  for (const relFile of activeRelationFiles) {
     const filePath = path.join(relationsDir, relFile);
     const relations = JSON.parse(await fs.readFile(filePath, "utf8")) as unknown[];
 
@@ -278,7 +293,7 @@ async function main() {
   }
 
   process.stdout.write(
-    `Validated ${totalRelations} relations across ${relationFiles.length} file(s). ` +
+    `Validated ${totalRelations} relations across ${activeRelationFiles.length} file(s). ` +
       `${unresolvedEntityWarnings} unresolved entity warnings (expected; resolve via stub expansion).\n`
   );
 }

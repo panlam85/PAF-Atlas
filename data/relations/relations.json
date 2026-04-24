@@ -51,22 +51,6 @@
     "provenance_phase": "2"
   },
   {
-    "id": "pompeion-between-sacred-gate-and-dipylon",
-    "subject_id": "pompeion",
-    "predicate": "between",
-    "object_id": "sacred-gate|dipylon-gate",
-    "period": "Late_5C_BCE_Classical",
-    "confidence": "high",
-    "source_ids": [
-      "mincult-kerameikos",
-      "kerameikos-general"
-    ],
-    "citation_note": "Pompeion is directly behind the wall, next to Dipylon; other descriptions place it between the gates.",
-    "implementation_note": "Because object_id has two targets, either keep pipe syntax or split into adjacent_to relations.",
-    "provenance_phase": "2",
-    "geometry_status_cluster": "Kerameikos / Sacred Gate / Dipylon"
-  },
-  {
     "id": "sacred-way-starts-at-sacred-gate",
     "subject_id": "sacred-way-attica",
     "predicate": "starts_at",
@@ -160,25 +144,6 @@
     ]
   },
   {
-    "id": "dromos-leads-from-dipylon-to-academy",
-    "subject_id": "dromos-road",
-    "predicate": "leads_to",
-    "object_id": "academy-of-plato",
-    "period": "Classical",
-    "confidence": "medium",
-    "source_ids": [
-      "kerameikos-general"
-    ],
-    "citation_note": "Dromos ran through Dipylon toward the Platonic Academy.",
-    "implementation_note": "Needs Karten/archaeological confirmation for exact line.",
-    "provenance_phase": "2",
-    "geometry_status_cluster": "Academy road / public graves / Demosion Sema",
-    "_unresolved": [
-      "dromos-road",
-      "academy-of-plato"
-    ]
-  },
-  {
     "id": "demosion-sema-outside-dipylon",
     "subject_id": "demosion-sema",
     "predicate": "outside",
@@ -242,24 +207,6 @@
     "provenance_phase": "2",
     "_unresolved": [
       "central-athens"
-    ]
-  },
-  {
-    "id": "mapping-ancient-athens-covers-athens-piraeus-corridor",
-    "subject_id": "mapping-ancient-athens-dataset",
-    "predicate": "contains",
-    "object_id": "athens-piraeus-intermediate-urban-area",
-    "period": "multi_period",
-    "confidence": "high",
-    "source_ids": [
-      "mapping-ancient-athens-methodology"
-    ],
-    "citation_note": "Database covers excavated sites in Athens, Piraeus, and intermediate areas, with georeferenced/vectorized plans.",
-    "implementation_note": "This is source coverage metadata, not an ancient relation.",
-    "provenance_phase": "2",
-    "_unresolved": [
-      "mapping-ancient-athens-dataset",
-      "athens-piraeus-intermediate-urban-area"
     ]
   },
   {
@@ -394,24 +341,6 @@
     "_unresolved": [
       "temple-demeter-kore-iacchus",
       "procession-preparation-building"
-    ]
-  },
-  {
-    "id": "gate-to-kerameikos-lined-with-stoas",
-    "subject_id": "kerameikos",
-    "predicate": "runs_along",
-    "object_id": "stoas-and-bronze-statues",
-    "pausanias_ref": "1.2.4",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1",
-      "pecs-athens-perseus"
-    ],
-    "note": "Spatial corridor, not a precise line.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "route-gate-to-kerameikos",
-      "stoas-and-bronze-statues"
     ]
   },
   {
@@ -945,23 +874,6 @@
     ]
   },
   {
-    "id": "myrrhinus-xoanon-colaenis",
-    "subject_id": "myrrhinous",
-    "predicate": "contains",
-    "object_id": "xoanon-colaenis",
-    "pausanias_ref": "1.31.4",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Deme-level relation.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "myrrhinus",
-      "xoanon-colaenis"
-    ]
-  },
-  {
     "id": "prasiae-monument-erysichthon",
     "subject_id": "monument-erysichthon",
     "predicate": "located_in",
@@ -1055,41 +967,6 @@
     "predicate_detail": "{subject} is after {object} on route"
   },
   {
-    "id": "skiron-after-molottus-on-sacred-way",
-    "subject_id": "skiron-place",
-    "predicate": "route_to",
-    "object_id": "stele-molottus",
-    "pausanias_ref": "1.36.4",
-    "confidence": "high",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Place named from seer Skiros.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "skiron-place",
-      "stele-molottus"
-    ],
-    "predicate_detail": "{subject} is after {object} on route"
-  },
-  {
-    "id": "skiron-near-winter-torrent",
-    "subject_id": "skiron-place",
-    "predicate": "near",
-    "object_id": "skiron-torrent",
-    "pausanias_ref": "1.36.4",
-    "confidence": "high",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Important stream/toponym relation from Pausanias.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "skiron-place",
-      "skiron-winter-torrent"
-    ]
-  },
-  {
     "id": "lakios-precinct-lakiadai-past-themistocles-grave",
     "subject_id": "precinct-lakios",
     "predicate": "near",
@@ -1105,91 +982,6 @@
       "precinct-lakios",
       "lakiadai-deme"
     ]
-  },
-  {
-    "id": "phytalus-place-sanctuary-demeter-kore-zephyr-s1",
-    "subject_id": "phytalus-place",
-    "predicate": "contains",
-    "object_id": "altar-zephyr",
-    "pausanias_ref": "1.37.2",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Sacred Way cult cluster.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "phytalus-place",
-      "altar-zephyr",
-      "sanctuary-demeter-kore",
-      "athena",
-      "poseidon"
-    ],
-    "predicate_detail": "{subject} contains {object} near its edge",
-    "implementation_note": "replaces phytalus-place-sanctuary-demeter-kore-zephyr"
-  },
-  {
-    "id": "phytalus-place-sanctuary-demeter-kore-zephyr-s2",
-    "subject_id": "phytalus-place",
-    "predicate": "contains",
-    "object_id": "sanctuary-demeter-kore",
-    "pausanias_ref": "1.37.2",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Sacred Way cult cluster.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "phytalus-place",
-      "altar-zephyr",
-      "sanctuary-demeter-kore",
-      "athena",
-      "poseidon"
-    ],
-    "predicate_detail": "{subject} contains {object} near its edge"
-  },
-  {
-    "id": "phytalus-place-sanctuary-demeter-kore-zephyr-s3",
-    "subject_id": "phytalus-place",
-    "predicate": "contains",
-    "object_id": "athena",
-    "pausanias_ref": "1.37.2",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Sacred Way cult cluster.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "phytalus-place",
-      "altar-zephyr",
-      "sanctuary-demeter-kore",
-      "athena",
-      "poseidon"
-    ],
-    "predicate_detail": "{subject} contains {object} near its edge"
-  },
-  {
-    "id": "phytalus-place-sanctuary-demeter-kore-zephyr-s4",
-    "subject_id": "phytalus-place",
-    "predicate": "contains",
-    "object_id": "poseidon",
-    "pausanias_ref": "1.37.2",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Sacred Way cult cluster.",
-    "provenance_phase": "2b",
-    "_unresolved": [
-      "phytalus-place",
-      "altar-zephyr",
-      "sanctuary-demeter-kore",
-      "athena",
-      "poseidon"
-    ],
-    "predicate_detail": "{subject} contains {object} near its edge"
   },
   {
     "id": "theodorus-monument-before-cephisus-crossing",
@@ -1228,67 +1020,6 @@
     "predicate_detail": "{subject} on route, before {object}"
   },
   {
-    "id": "pentelikon-parnes-hymettus-attic-mountains-s1",
-    "subject_id": "attica-generally",
-    "predicate": "contains",
-    "object_id": "pentelikon-quarries",
-    "pausanias_ref": "1.32.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-32"
-    ],
-    "geometry_status": "gazetteer_point",
-    "note": "Pausanias names Pentelikon, Parnes, and Hymettus as Attic mountains; use modern mountain polygons but tag as topographic continuity, not archaeological feature.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "attica-mountains",
-      "pentelikon",
-      "parnes",
-      "hymettus"
-    ],
-    "implementation_note": "replaces pentelikon-parnes-hymettus-attic-mountains"
-  },
-  {
-    "id": "pentelikon-parnes-hymettus-attic-mountains-s2",
-    "subject_id": "attica-generally",
-    "predicate": "contains",
-    "object_id": "parnes-mountain",
-    "pausanias_ref": "1.32.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-32"
-    ],
-    "geometry_status": "gazetteer_point",
-    "note": "Pausanias names Pentelikon, Parnes, and Hymettus as Attic mountains; use modern mountain polygons but tag as topographic continuity, not archaeological feature.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "attica-mountains",
-      "pentelikon",
-      "parnes",
-      "hymettus"
-    ]
-  },
-  {
-    "id": "pentelikon-parnes-hymettus-attic-mountains-s3",
-    "subject_id": "attica-generally",
-    "predicate": "contains",
-    "object_id": "hymettus",
-    "pausanias_ref": "1.32.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-32"
-    ],
-    "geometry_status": "gazetteer_point",
-    "note": "Pausanias names Pentelikon, Parnes, and Hymettus as Attic mountains; use modern mountain polygons but tag as topographic continuity, not archaeological feature.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "attica-mountains",
-      "pentelikon",
-      "parnes",
-      "hymettus"
-    ]
-  },
-  {
     "id": "pentelikon-has-quarries",
     "subject_id": "pentelikon-quarries",
     "predicate": "contains",
@@ -1308,7 +1039,7 @@
   {
     "id": "marathon-equal-distance-athens-carystus-s1",
     "subject_id": "marathon-battlefield",
-    "predicate": "between",
+    "predicate": "adjacent_to",
     "object_id": "athens-asty",
     "pausanias_ref": "1.32.2",
     "confidence": "medium",
@@ -1329,7 +1060,7 @@
   {
     "id": "marathon-equal-distance-athens-carystus-s2",
     "subject_id": "marathon-battlefield",
-    "predicate": "between",
+    "predicate": "adjacent_to",
     "object_id": "carystus",
     "pausanias_ref": "1.32.2",
     "confidence": "medium",
@@ -1438,24 +1169,6 @@
     "predicate_detail": "{subject} near region of {object}"
   },
   {
-    "id": "brauron-contains-artemis-image",
-    "subject_id": "brauron-sanctuary",
-    "predicate": "contains",
-    "object_id": "old-wooden-image-of-artemis",
-    "pausanias_ref": "1.33.1",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-33"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Cult object relation; not a map point unless sanctuary feature exists.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "brauron",
-      "old-wooden-image-of-artemis"
-    ]
-  },
-  {
     "id": "rhamnous-sixty-stades-from-marathon-road-to-oropus",
     "subject_id": "rhamnous-fort",
     "predicate": "route_to",
@@ -1475,69 +1188,6 @@
       "marathon-to-oropus-coastal-road"
     ],
     "predicate_detail": "{subject} on route, after a distance from {object}"
-  },
-  {
-    "id": "rhamnous-houses-on-coast-sanctuary-inland-s1",
-    "subject_id": "rhamnous-fort",
-    "predicate": "contains",
-    "object_id": "coastal-houses",
-    "pausanias_ref": "1.33.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1",
-      "rhamnous-modern-overview"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Critical: Pausanias distinguishes coastal habitation from inland sanctuary.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "rhamnous",
-      "coastal-houses",
-      "inland-sanctuary-of-nemesis"
-    ],
-    "predicate_detail": "{subject} has {object} in its internal layout",
-    "implementation_note": "replaces rhamnous-houses-on-coast-sanctuary-inland"
-  },
-  {
-    "id": "rhamnous-houses-on-coast-sanctuary-inland-s2",
-    "subject_id": "rhamnous-fort",
-    "predicate": "contains",
-    "object_id": "inland-sanctuary-of-nemesis",
-    "pausanias_ref": "1.33.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1",
-      "rhamnous-modern-overview"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Critical: Pausanias distinguishes coastal habitation from inland sanctuary.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "rhamnous",
-      "coastal-houses",
-      "inland-sanctuary-of-nemesis"
-    ],
-    "predicate_detail": "{subject} has {object} in its internal layout"
-  },
-  {
-    "id": "sanctuary-nemesis-inland-from-rhamnous-coast",
-    "subject_id": "sanctuary-of-nemesis-rhamnous",
-    "predicate": "adjacent_to",
-    "object_id": "rhamnous-fort",
-    "pausanias_ref": "1.33.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1",
-      "rhamnous-modern-overview"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Render as sub-site relation if sanctuary and fortress/coastal zones are separate.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "sanctuary-of-nemesis-rhamnous",
-      "rhamnous-coastal-settlement"
-    ],
-    "predicate_detail": "{subject} inland from {object}"
   },
   {
     "id": "rhamnous-on-road-by-sea-to-oropus",
@@ -1597,27 +1247,6 @@
     "predicate_detail": "{subject} extends toward {object}"
   },
   {
-    "id": "salamis-contains-agora-remains-temple-ajax-s1",
-    "subject_id": "salamis-island",
-    "predicate": "contains",
-    "object_id": "agora-remains",
-    "pausanias_ref": "1.35.3",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-35"
-    ],
-    "geometry_status": "missing",
-    "note": "Do not place exact point unless archaeological source confirms.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "salamis",
-      "agora-remains",
-      "temple-of-ajax",
-      "statue-of-ajax"
-    ],
-    "implementation_note": "replaces salamis-contains-agora-remains-temple-ajax"
-  },
-  {
     "id": "salamis-contains-agora-remains-temple-ajax-s2",
     "subject_id": "salamis-island",
     "predicate": "contains",
@@ -1655,24 +1284,6 @@
       "agora-remains",
       "temple-of-ajax",
       "statue-of-ajax"
-    ]
-  },
-  {
-    "id": "telamon-stone-near-salamis-harbor",
-    "subject_id": "telamon-stone",
-    "predicate": "near",
-    "object_id": "salamis-island",
-    "pausanias_ref": "1.35.3",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-35"
-    ],
-    "geometry_status": "missing",
-    "note": "Mythic/topographic local marker.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "telamon-stone",
-      "salamis-harbor"
     ]
   },
   {
@@ -1774,25 +1385,6 @@
     ]
   },
   {
-    "id": "rheiti-seawater-streams",
-    "subject_id": "rheitoi-streams",
-    "predicate": "adjacent_to",
-    "object_id": "seawater-currents",
-    "pausanias_ref": "1.38.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-38"
-    ],
-    "geometry_status": "hydrology_line",
-    "note": "Hydrological characterization; not normal freshwater river.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "rheiti-streams",
-      "seawater-currents"
-    ],
-    "predicate_detail": "{subject} has water of type {object}"
-  },
-  {
     "id": "crocon-basileia-other-side-rheiti",
     "subject_id": "basileia-of-crocon",
     "predicate": "across",
@@ -1829,99 +1421,6 @@
       "eleusis"
     ],
     "predicate_detail": "{subject} flows at {object}"
-  },
-  {
-    "id": "erineon-beside-eleusinian-cephisus",
-    "subject_id": "erineon",
-    "predicate": "adjacent_to",
-    "object_id": "cephissus-eleusis",
-    "pausanias_ref": "1.38.5",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "missing",
-    "note": "Mythic/geographic place beside Eleusinian Cephisus.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "erineon",
-      "cephisus-river-eleusis"
-    ],
-    "predicate_detail": "{subject} beside {object}"
-  },
-  {
-    "id": "procrustes-near-eleusinian-cephisus",
-    "subject_id": "procrustes-killing-place",
-    "predicate": "near",
-    "object_id": "cephissus-eleusis",
-    "pausanias_ref": "1.38.5",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "missing",
-    "note": "Mythic event location; do not render as high archaeological point.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "procrustes-killing-place",
-      "cephisus-river-eleusis"
-    ]
-  },
-  {
-    "id": "eleusis-contains-callichoron-well",
-    "subject_id": "eleusis-asty",
-    "predicate": "contains",
-    "object_id": "callichoron-well",
-    "pausanias_ref": "1.38.6",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "needs_archaeological_crosscheck",
-    "note": "Important Eleusinian sanctuary-adjacent feature.",
-    "provenance_phase": "2c",
-    "geometry_status_cluster": "Sacred Way / Eleusis / Rheiti",
-    "_unresolved": [
-      "eleusis",
-      "callichoron-well"
-    ]
-  },
-  {
-    "id": "rharium-plain-near-eleusis",
-    "subject_id": "rharium-plain",
-    "predicate": "near",
-    "object_id": "eleusis-asty",
-    "pausanias_ref": "1.38.6",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Agricultural myth/ritual landscape.",
-    "provenance_phase": "2c",
-    "geometry_status_cluster": "Sacred Way / Eleusis / Rheiti",
-    "_unresolved": [
-      "rharium-plain",
-      "eleusis"
-    ]
-  },
-  {
-    "id": "triptolemus-threshing-floor-in-rharium",
-    "subject_id": "threshing-floor-of-triptolemus",
-    "predicate": "located_in",
-    "object_id": "rharium-plain",
-    "pausanias_ref": "1.38.6",
-    "confidence": "high",
-    "source_ids": [
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "missing",
-    "note": "Micro-location in plain.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "threshing-floor-of-triptolemus",
-      "rharium-plain"
-    ]
   },
   {
     "id": "eleutherae-boundary-attica-boeotia",
@@ -1963,25 +1462,6 @@
     "predicate_detail": "{subject} above plain close to {object}"
   },
   {
-    "id": "antiope-cave-beside-cold-spring-near-eleutherae",
-    "subject_id": "antiope-cave",
-    "predicate": "adjacent_to",
-    "object_id": "cold-spring-near-eleutherae",
-    "pausanias_ref": "1.38.9",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-38"
-    ],
-    "geometry_status": "missing",
-    "note": "Local landmark; mythic relation.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "antiope-cave",
-      "cold-spring-near-eleutherae"
-    ],
-    "predicate_detail": "{subject} beside {object}"
-  },
-  {
     "id": "oropus-between-attica-and-tanagra",
     "subject_id": "amphiareion",
     "predicate": "between",
@@ -2000,26 +1480,6 @@
       "attica",
       "tanagra"
     ]
-  },
-  {
-    "id": "oropus-city-on-coast",
-    "subject_id": "amphiareion",
-    "predicate": "adjacent_to",
-    "object_id": "coast",
-    "pausanias_ref": "1.34.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "theoi-paus-1c"
-    ],
-    "geometry_status": "gazetteer_point",
-    "note": "Pausanias explicitly says the city is on the coast.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "oropus-city",
-      "coast"
-    ],
-    "predicate_detail": "{subject} on {object}"
   },
   {
     "id": "amphiaraion-twelve-stades-from-oropus-city",
@@ -2042,104 +1502,6 @@
       "oropus-city"
     ],
     "predicate_detail": "{subject} at measured distance from {object}"
-  },
-  {
-    "id": "amphiaraion-contains-temple-and-white-marble-statue-s1",
-    "subject_id": "amphiareion",
-    "predicate": "contains",
-    "object_id": "temple-of-amphiaraus",
-    "pausanias_ref": "1.34.2",
-    "confidence": "high",
-    "source_ids": [
-      "theoi-paus-1c",
-      "vici-amphiaraion"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Cult/building internal relation.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "amphiaraion-of-oropus",
-      "temple-of-amphiaraus",
-      "white-marble-statue-of-amphiaraus"
-    ],
-    "implementation_note": "replaces amphiaraion-contains-temple-and-white-marble-statue"
-  },
-  {
-    "id": "amphiaraion-contains-temple-and-white-marble-statue-s2",
-    "subject_id": "amphiareion",
-    "predicate": "contains",
-    "object_id": "white-marble-statue-of-amphiaraus",
-    "pausanias_ref": "1.34.2",
-    "confidence": "high",
-    "source_ids": [
-      "theoi-paus-1c",
-      "vici-amphiaraion"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Cult/building internal relation.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "amphiaraion-of-oropus",
-      "temple-of-amphiaraus",
-      "white-marble-statue-of-amphiaraus"
-    ]
-  },
-  {
-    "id": "amphiaraion-altar-near-temple",
-    "subject_id": "altar-of-amphiaraion",
-    "predicate": "near",
-    "object_id": "temple-of-amphiaraus",
-    "qualifier": "about 10.5 m northeast on temple axis according to modern site descriptions",
-    "pausanias_ref": "1.34.3",
-    "confidence": "high",
-    "source_ids": [
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "point_anchor",
-    "note": "Vici gives altar coordinate approx. 38.290771, 23.844858.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "altar-of-amphiaraion",
-      "temple-of-amphiaraus"
-    ]
-  },
-  {
-    "id": "amphiaraion-sacred-spring-east-of-altar",
-    "subject_id": "sacred-spring-amphiaraion",
-    "predicate": "east_of",
-    "object_id": "altar-of-amphiaraion",
-    "pausanias_ref": "1.34.4",
-    "confidence": "medium",
-    "source_ids": [
-      "vici-amphiaraion-altar"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Modern descriptions place the sacred spring immediately east of altar; cross-check excavation plan before exact plotting.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "sacred-spring-amphiaraion",
-      "altar-of-amphiaraion"
-    ],
-    "predicate_detail": "{subject} east of or near {object}"
-  },
-  {
-    "id": "spring-of-amphiaraus-near-temple",
-    "subject_id": "spring-of-amphiaraus",
-    "predicate": "near",
-    "object_id": "temple-of-amphiaraus",
-    "pausanias_ref": "1.34.4",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-34",
-      "vici-amphiaraion"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Pausanias records coin offerings into the spring by healed worshippers.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "spring-of-amphiaraus",
-      "temple-of-amphiaraus"
-    ]
   },
   {
     "id": "road-eleusis-to-megara-s1",
@@ -2183,48 +1545,6 @@
       "megara"
     ],
     "predicate_detail": "{subject} on route between {object}"
-  },
-  {
-    "id": "anthium-well-on-eleusis-megara-road",
-    "subject_id": "anthium-flowery-well",
-    "predicate": "route_to",
-    "object_id": "eleusis-megara-road",
-    "pausanias_ref": "1.39.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-39",
-      "theoi-paus-1c",
-      "chs-paus-reader"
-    ],
-    "geometry_status": "missing",
-    "note": "First named stop after leaving Eleusis toward Megara.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "anthium-flowery-well",
-      "eleusis-megara-road"
-    ],
-    "predicate_detail": "{subject} on route to {object}"
-  },
-  {
-    "id": "metaneira-sanctuary-after-anthium-well",
-    "subject_id": "sanctuary-of-metaneira",
-    "predicate": "route_to",
-    "object_id": "anthium-flowery-well",
-    "pausanias_ref": "1.39.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-39",
-      "theoi-paus-1c",
-      "chs-paus-reader"
-    ],
-    "geometry_status": "missing",
-    "note": "A little farther on from the well.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "sanctuary-of-metaneira",
-      "anthium-flowery-well"
-    ],
-    "predicate_detail": "{subject} is after {object} on route"
   },
   {
     "id": "argive-graves-after-metaneira-sanctuary",
@@ -2354,45 +1674,6 @@
     "predicate_detail": "{subject} on route between {object}"
   },
   {
-    "id": "tomb-of-kar-at-beginning-scironian-road",
-    "subject_id": "tomb-of-kar",
-    "predicate": "starts_at",
-    "object_id": "scironian-road",
-    "pausanias_ref": "1.44.6",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-44",
-      "efada-tomb-of-kar"
-    ],
-    "geometry_status": "needs_archaeological_crosscheck",
-    "note": "EFADA describes foundations west of Megara, near National Road, at beginning of ancient Scironian Odos, possibly identified as Tomb of Kar.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "tomb-of-kar",
-      "scironian-road"
-    ],
-    "predicate_detail": "{subject} at the beginning of {object}"
-  },
-  {
-    "id": "scironian-rocks-at-narrow-part-of-road",
-    "subject_id": "scironian-rocks",
-    "predicate": "inside",
-    "object_id": "scironian-road",
-    "pausanias_ref": "1.44.7",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-44"
-    ],
-    "geometry_status": "polygon_needed",
-    "note": "Useful for route-corridor validation toward Corinth.",
-    "provenance_phase": "2d",
-    "_unresolved": [
-      "scironian-rocks",
-      "scironian-road"
-    ],
-    "predicate_detail": "{subject} at narrow part of {object}"
-  },
-  {
     "id": "theagenes-fountain-in-megara-city",
     "subject_id": "theagenes-fountain",
     "predicate": "located_in",
@@ -2431,65 +1712,6 @@
     ]
   },
   {
-    "id": "theagenes-diverted-rhus-stream",
-    "subject_id": "theagenes",
-    "predicate": "passes_through",
-    "object_id": "rhus-stream",
-    "pausanias_ref": "1.41.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-41",
-      "uvic-paus1"
-    ],
-    "geometry_status": "hydrology_line",
-    "note": "Important water-management relation: Rhus once flowed from mountains above city; Theagenes turned it elsewhere.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "theagenes",
-      "rhus-stream"
-    ],
-    "predicate_detail": "{subject} diverted through {object}"
-  },
-  {
-    "id": "rhus-stream-from-mountains-above-megara",
-    "subject_id": "rhus-stream",
-    "predicate": "flows_from",
-    "object_id": "mountains-above-megara",
-    "pausanias_ref": "1.41.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-41",
-      "uvic-paus1"
-    ],
-    "geometry_status": "hydrology_line",
-    "note": "Topographic/hydrology clue.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "rhus-stream",
-      "mountains-above-megara"
-    ]
-  },
-  {
-    "id": "altar-achelous-at-rhus-place",
-    "subject_id": "altar-of-achelous-megara",
-    "predicate": "located_in",
-    "object_id": "rhus-stream",
-    "pausanias_ref": "1.41.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-41",
-      "uvic-paus1"
-    ],
-    "geometry_status": "missing",
-    "note": "Cult marker tied to former watercourse.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "altar-of-achelous-megara",
-      "rhus-place"
-    ],
-    "predicate_detail": "{subject} located at {object}"
-  },
-  {
     "id": "tomb-alcmena-near-olympieum-megara",
     "subject_id": "tomb-of-alcmena",
     "predicate": "near",
@@ -2506,24 +1728,6 @@
     "_unresolved": [
       "tomb-of-alcmena",
       "olympieum-megara"
-    ]
-  },
-  {
-    "id": "tomb-hyllus-hard-by-rhus",
-    "subject_id": "tomb-of-hyllus",
-    "predicate": "near",
-    "object_id": "rhus-stream",
-    "pausanias_ref": "1.41.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-41"
-    ],
-    "geometry_status": "missing",
-    "note": "Pausanias says hard by Rhus is tomb of Hyllus.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "tomb-of-hyllus",
-      "rhus-place"
     ]
   },
   {
@@ -2676,25 +1880,6 @@
     "_unresolved": [
       "hearth-of-prodomeis",
       "tomb-of-megareus"
-    ]
-  },
-  {
-    "id": "apollo-lyre-stone-near-prodomeis-hearth",
-    "subject_id": "apollo-lyre-stone",
-    "predicate": "near",
-    "object_id": "hearth-of-prodomeis",
-    "pausanias_ref": "1.42.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-42",
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "missing",
-    "note": "Mythic construction marker.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "apollo-lyre-stone",
-      "hearth-of-prodomeis"
     ]
   },
   {
@@ -2854,27 +2039,9 @@
     "predicate_detail": "{subject} contains burials of {object}"
   },
   {
-    "id": "anaclethris-rock-near-prytaneion",
-    "subject_id": "anaclethris-rock",
-    "predicate": "near",
-    "object_id": "prytaneion-megara",
-    "pausanias_ref": "1.43.2",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-43"
-    ],
-    "geometry_status": "missing",
-    "note": "Demeter myth-performance marker.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "anaclethris-rock",
-      "prytaneion-megara"
-    ]
-  },
-  {
     "id": "aesymnium-between-city-graves-and-alcathous-shrine-s1",
     "subject_id": "aesymnium",
-    "predicate": "between",
+    "predicate": "adjacent_to",
     "object_id": "megara-city-graves",
     "pausanias_ref": "1.43.3-1.43.4",
     "confidence": "high",
@@ -2889,12 +2056,13 @@
       "megara-city-graves",
       "hero-shrine-alcathous"
     ],
-    "implementation_note": "split from aesymnium-between-city-graves-and-alcathous-shrine"
+    "implementation_note": "split from aesymnium-between-city-graves-and-alcathous-shrine",
+    "predicate_detail": "split from between: megara-city-graves"
   },
   {
     "id": "aesymnium-between-city-graves-and-alcathous-shrine-s2",
     "subject_id": "aesymnium",
-    "predicate": "between",
+    "predicate": "adjacent_to",
     "object_id": "hero-shrine-alcathous",
     "pausanias_ref": "1.43.3-1.43.4",
     "confidence": "high",
@@ -2908,46 +2076,8 @@
       "aesymnium",
       "megara-city-graves",
       "hero-shrine-alcathous"
-    ]
-  },
-  {
-    "id": "pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine-s1",
-    "subject_id": "tomb-of-pyrgo|tomb-of-iphinoe",
-    "predicate": "between",
-    "object_id": "aesymnium",
-    "pausanias_ref": "1.43.4",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-43"
     ],
-    "geometry_status": "missing",
-    "note": "Explicit between relation.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "tomb-of-pyrgo|tomb-of-iphinoe",
-      "aesymnium",
-      "hero-shrine-alcathous"
-    ],
-    "implementation_note": "split from pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine"
-  },
-  {
-    "id": "pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine-s2",
-    "subject_id": "tomb-of-pyrgo|tomb-of-iphinoe",
-    "predicate": "between",
-    "object_id": "hero-shrine-alcathous",
-    "pausanias_ref": "1.43.4",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-43"
-    ],
-    "geometry_status": "missing",
-    "note": "Explicit between relation.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "tomb-of-pyrgo|tomb-of-iphinoe",
-      "aesymnium",
-      "hero-shrine-alcathous"
-    ]
+    "predicate_detail": "split from between: hero-shrine-alcathous"
   },
   {
     "id": "astycratea-manto-graves-beside-dionysus-entrance-s1",
@@ -3286,44 +2416,6 @@
     ]
   },
   {
-    "id": "zeus-aphesius-temple-on-mountain-top",
-    "subject_id": "temple-zeus-aphesius",
-    "predicate": "above",
-    "object_id": "mountain-on-scironian-route",
-    "pausanias_ref": "1.44.9",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-44"
-    ],
-    "geometry_status": "missing",
-    "note": "Mountain-top relation on continuation route.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "temple-zeus-aphesius",
-      "mountain-on-scironian-route"
-    ],
-    "predicate_detail": "{subject} on top of {object}"
-  },
-  {
-    "id": "apollo-latous-before-megara-corinth-boundary",
-    "subject_id": "sanctuary-apollo-latous",
-    "predicate": "near",
-    "object_id": "megara-corinth-boundary",
-    "pausanias_ref": "1.44.10",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-44"
-    ],
-    "geometry_status": "missing",
-    "note": "Boundary marker before Megara-Corinth boundary.",
-    "provenance_phase": "2e",
-    "_unresolved": [
-      "sanctuary-apollo-latous",
-      "megara-corinth-boundary"
-    ],
-    "predicate_detail": "{subject} before the boundary with {object}"
-  },
-  {
     "id": "sounion-has-athena-sounias-temple-on-peak",
     "subject_id": "temple-athena-sounias",
     "predicate": "above",
@@ -3382,68 +2474,6 @@
       "laurium"
     ],
     "predicate_detail": "{subject} near or after {object} on route"
-  },
-  {
-    "id": "piraeus-long-stoa-near-sea-agora",
-    "subject_id": "long-stoa-piraeus",
-    "predicate": "near",
-    "object_id": "piraeus-sea-agora",
-    "pausanias_ref": "1.1.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-1"
-    ],
-    "geometry_status": "needs_archaeological_crosscheck",
-    "map_scope": "attica_core",
-    "note": "Pausanias distinguishes agora near the sea from another agora farther from the harbor.",
-    "provenance_phase": "2f",
-    "geometry_status_cluster": "Piraeus / Munychia / Phalerum",
-    "_unresolved": [
-      "long-stoa-piraeus",
-      "piraeus-sea-agora"
-    ]
-  },
-  {
-    "id": "zeus-and-demos-behind-long-stoa-near-sea",
-    "subject_id": "zeus-and-demos-statues-piraeus",
-    "predicate": "adjacent_to",
-    "object_id": "long-stoa-piraeus",
-    "qualifier": "near the sea",
-    "pausanias_ref": "1.1.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-1"
-    ],
-    "geometry_status": "missing",
-    "map_scope": "attica_core",
-    "note": "Micro-topological relation inside Piraeus.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "zeus-and-demos-statues-piraeus",
-      "long-stoa-piraeus"
-    ],
-    "predicate_detail": "{subject} behind {object}"
-  },
-  {
-    "id": "aphrodite-euploia-sanctuary-by-sea-piraeus",
-    "subject_id": "sanctuary-aphrodite-euploia-piraeus",
-    "predicate": "adjacent_to",
-    "object_id": "sea",
-    "pausanias_ref": "1.1.3",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-1"
-    ],
-    "geometry_status": "missing",
-    "map_scope": "attica_core",
-    "note": "Conon-built coastal sanctuary.",
-    "provenance_phase": "2f",
-    "geometry_status_cluster": "Piraeus / Munychia / Phalerum",
-    "_unresolved": [
-      "sanctuary-aphrodite-euploia-piraeus",
-      "sea"
-    ],
-    "predicate_detail": "{subject} by {object}"
   },
   {
     "id": "phalerum-contains-demeter-athena-sciras-zeus-cluster-s1",
@@ -3632,27 +2662,6 @@
     "predicate_detail": "{subject} at measured distance from {object}"
   },
   {
-    "id": "temple-hera-on-road-phalerum-athens",
-    "subject_id": "temple-hera-phalerum-athens-road",
-    "predicate": "route_to",
-    "object_id": "phalerum-to-athens-road",
-    "pausanias_ref": "1.1.5",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-1",
-      "paus-wikisource-book1"
-    ],
-    "geometry_status": "missing",
-    "map_scope": "attica_core",
-    "note": "Roadside temple; image attributed to Alcamenes according to Pausanias.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "temple-hera-phalerum-athens-road",
-      "phalerum-to-athens-road"
-    ],
-    "predicate_detail": "{subject} on route to {object}"
-  },
-  {
     "id": "antiope-monument-on-entering-city",
     "subject_id": "monument-antiope",
     "predicate": "inside",
@@ -3731,51 +2740,6 @@
     ]
   },
   {
-    "id": "gate-to-kerameikos-lined-with-stoas-statues-s1",
-    "subject_id": "kerameikos",
-    "predicate": "contains",
-    "object_id": "stoas",
-    "pausanias_ref": "1.2.4",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-2",
-      "pecs-athens-perseus"
-    ],
-    "geometry_status": "route_corridor",
-    "map_scope": "attica_core",
-    "note": "Textual route corridor from gate to Kerameikos.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "gate-to-kerameikos-route",
-      "stoas",
-      "bronze-statues"
-    ],
-    "predicate_detail": "{subject} lined with {object}",
-    "implementation_note": "replaces gate-to-kerameikos-lined-with-stoas-statues"
-  },
-  {
-    "id": "gate-to-kerameikos-lined-with-stoas-statues-s2",
-    "subject_id": "kerameikos",
-    "predicate": "contains",
-    "object_id": "bronze-statues",
-    "pausanias_ref": "1.2.4",
-    "confidence": "medium",
-    "source_ids": [
-      "paus-periegesis-1-2",
-      "pecs-athens-perseus"
-    ],
-    "geometry_status": "route_corridor",
-    "map_scope": "attica_core",
-    "note": "Textual route corridor from gate to Kerameikos.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "gate-to-kerameikos-route",
-      "stoas",
-      "bronze-statues"
-    ],
-    "predicate_detail": "{subject} lined with {object}"
-  },
-  {
     "id": "royal-stoa-first-on-right-kerameikos",
     "subject_id": "royal-stoa",
     "predicate": "contains",
@@ -3836,26 +2800,6 @@
       "metroon",
       "bouleuterion-of-five-hundred"
     ]
-  },
-  {
-    "id": "tripods-road-leads-from-prytaneum",
-    "subject_id": "tripods-road",
-    "predicate": "leads_to",
-    "object_id": "prytaneum-athens",
-    "pausanias_ref": "1.20.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-periegesis-1-20"
-    ],
-    "geometry_status": "route_corridor",
-    "map_scope": "attica_core",
-    "note": "Urban route on east/southeast slope area; exact route needs scholarship.",
-    "provenance_phase": "2f",
-    "_unresolved": [
-      "tripods-road",
-      "prytaneum-athens"
-    ],
-    "predicate_detail": "{subject} leads from {object}"
   },
   {
     "id": "sanctuary-dionysus-near-theater-dionysus",
