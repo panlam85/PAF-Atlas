@@ -40,7 +40,7 @@
       "type": "Feature",
       "properties": {
         "name": "Rundbau_tumulus",
-        "kind": "cemetery",
+        "kind": "tomb",
         "confidence": "high",
         "provenance": null,
         "id": "rundbau-tumulus",
@@ -76,7 +76,7 @@
         "id": "marathon-soros",
         "name": "Soros (Tumulus of the Athenians)",
         "name_grc": "Σορός",
-        "kind": "cemetery",
+        "kind": "tomb",
         "confidence": "high",
         "evidence_level": "identified",
         "source_ids": [
@@ -185,7 +185,7 @@
       "properties": {
         "id": "menidi-tholos",
         "name": "Menidi tholos tomb (Acharnai)",
-        "kind": "cemetery",
+        "kind": "tomb",
         "confidence": "high",
         "evidence_level": "identified",
         "source_ids": [
