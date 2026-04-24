@@ -1,0 +1,160 @@
+{
+  "type": "Feature",
+  "properties": {
+    "id": "pentelikon-quarries",
+    "name": "Pentelic quarries",
+    "name_grc": "Πεντελικόν",
+    "kind": "quarry",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "goette-2012"
+    ],
+    "region": "Trikomia",
+    "notes": "Pentelic quarry zone polygon (29 vertices, ~14.34 km^2). Convex hull over 20 OSM landuse=quarry polygons on the SW flank of Mt Pentelikon (Dionysos/Penteli area), incl. \"Μάρμαρα Διονύσου\" (way 121528195). Encompasses both ancient Pentelic marble extraction zones (cf. Korres 1995, From Pentelicon to the Parthenon) and modern continuations on the same outcrops. Authority: OSM landuse=quarry + Korres 1995. Concession: convex hull includes some intervening non-quarry land between ancient and modern faces.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "updated_by": {
+        "slug": "pafsa",
+        "role": "content_agent",
+        "display_name": "Pafsa"
+      },
+      "updated_at": "2026-04-24T00:00:00Z",
+      "version": 2,
+      "source_of_record": "manual",
+      "changeset_id": "pafsa-r11-stream-b-2026-04-24"
+    }
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          23.858979,
+          38.081342
+        ],
+        [
+          23.859891,
+          38.078121
+        ],
+        [
+          23.859988,
+          38.077808
+        ],
+        [
+          23.867587,
+          38.068239
+        ],
+        [
+          23.869198,
+          38.066436
+        ],
+        [
+          23.869379,
+          38.066258
+        ],
+        [
+          23.870936,
+          38.06576
+        ],
+        [
+          23.871486,
+          38.065682
+        ],
+        [
+          23.886378,
+          38.063796
+        ],
+        [
+          23.886637,
+          38.063872
+        ],
+        [
+          23.888451,
+          38.064599
+        ],
+        [
+          23.889341,
+          38.064979
+        ],
+        [
+          23.889576,
+          38.065088
+        ],
+        [
+          23.908593,
+          38.076807
+        ],
+        [
+          23.908668,
+          38.07693
+        ],
+        [
+          23.909022,
+          38.077644
+        ],
+        [
+          23.909097,
+          38.077812
+        ],
+        [
+          23.909284,
+          38.078437
+        ],
+        [
+          23.914857,
+          38.103822
+        ],
+        [
+          23.914814,
+          38.104126
+        ],
+        [
+          23.914686,
+          38.104397
+        ],
+        [
+          23.914589,
+          38.104574
+        ],
+        [
+          23.913559,
+          38.105545
+        ],
+        [
+          23.913301,
+          38.105553
+        ],
+        [
+          23.869349,
+          38.093407
+        ],
+        [
+          23.859896,
+          38.082977
+        ],
+        [
+          23.859526,
+          38.082554
+        ],
+        [
+          23.859172,
+          38.082136
+        ],
+        [
+          23.859,
+          38.081668
+        ],
+        [
+          23.858979,
+          38.081342
+        ]
+      ]
+    ]
+  }
+}
