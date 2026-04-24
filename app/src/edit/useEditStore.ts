@@ -1,9 +1,10 @@
 /**
- * useEditStore — Zustand slice for in-app editing (Phase 1).
+ * useEditStore — Zustand slice for in-app editing (Phase 1 + 2).
  *
  * localStorage keys:
- *   atlas_drafts_v1   — persisted draft list (DraftFeature[])
- *   atlas_author_v1   — persisted author handle (string)
+ *   atlas_drafts_v1          — persisted draft list (DraftFeature[])
+ *   atlas_author_v1          — persisted author handle (string)
+ *   atlas_raster_overlay_v1  — persisted RasterOverlay (Phase 2)
  *
  * Drafts are never written back to data/layers/; the "Download proposal"
  * button emits them for human review and optional ingest via
@@ -17,7 +18,41 @@ import type { Confidence, EvidenceLevel } from "../data/types";
 
 // ---- Types ----------------------------------------------------------------
 
-export type EditMode = "view" | "add_point" | "edit_properties";
+export type EditMode = "view" | "add_point" | "edit_properties" | "pick_control_point";
+
+// ---- Raster overlay (Phase 2) --------------------------------------------
+
+export interface ControlPoint {
+  /** Pixel coordinate on the uploaded image [x, y] (origin = top-left). */
+  img_px: [number, number];
+  /** Corresponding map coordinate [lng, lat]. */
+  map_lnglat: [number, number];
+}
+
+/**
+ * A single raster overlay backed by a base64 PNG.
+ * corners_lnglat uses MapLibre image-source order: [NW, NE, SE, SW].
+ */
+export interface RasterOverlay {
+  id: string;
+  source_file_name: string;
+  /** Full base64 data URL — "data:image/png;base64,..." */
+  image_data_url: string;
+  image_width_px: number;
+  image_height_px: number;
+  mode: "4corner" | "2point";
+  /** Set for both modes after georef is confirmed. Order: [NW, NE, SE, SW]. */
+  corners_lnglat?: {
+    nw: [number, number];
+    ne: [number, number];
+    se: [number, number];
+    sw: [number, number];
+  };
+  /** Set only for 2point mode (two pairs of image→map correspondences). */
+  control_points?: ControlPoint[];
+  visible: boolean;
+  opacity: number; // 0..1
+}
 
 /** Layers that accept point-type drafts. Polygon layers (terrain, confidence_zones)
  *  are excluded — polygon authoring is Phase 4. */
@@ -75,6 +110,15 @@ export type DraftFeature = AddPointDraft | EditPropertiesDraft;
 
 const LS_DRAFTS_KEY = "atlas_drafts_v1";
 const LS_AUTHOR_KEY = "atlas_author_v1";
+const LS_OVERLAY_KEY = "atlas_raster_overlay_v1";
+
+/**
+ * Hard size limit for uploaded overlay images. We still reject at 20 MB to
+ * guard against runaway base64 parsing, but we only *persist* up to ~3.5 MB
+ * (the ReferencePanel cap) to stay inside the typical 5–10 MB origin quota.
+ */
+export const OVERLAY_MAX_BYTES = 20 * 1024 * 1024; // 20 MB
+export const OVERLAY_PERSIST_BYTES = 3.5 * 1024 * 1024; // 3.5 MB
 
 function loadDrafts(): DraftFeature[] {
   try {
@@ -111,6 +155,37 @@ function saveAuthor(author: string): void {
   }
 }
 
+function loadOverlay(): RasterOverlay | null {
+  try {
+    const raw = localStorage.getItem(LS_OVERLAY_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as RasterOverlay;
+  } catch {
+    return null;
+  }
+}
+
+function saveOverlay(overlay: RasterOverlay | null): void {
+  try {
+    if (overlay === null) {
+      localStorage.removeItem(LS_OVERLAY_KEY);
+      return;
+    }
+    // Only persist overlays whose base64 data URL is within the quota-safe limit.
+    // Larger overlays stay in memory but won't survive a reload.
+    const approxBytes = overlay.image_data_url.length * 0.75; // base64 → bytes approx
+    if (approxBytes <= OVERLAY_PERSIST_BYTES) {
+      localStorage.setItem(LS_OVERLAY_KEY, JSON.stringify(overlay));
+    } else {
+      // Remove any stale persisted value; the overlay lives in memory only.
+      localStorage.removeItem(LS_OVERLAY_KEY);
+    }
+  } catch {
+    // QuotaExceededError — overlay stays in memory only
+    console.warn("atlas: localStorage quota exceeded; overlay not persisted");
+  }
+}
+
 // ---- Store ----------------------------------------------------------------
 
 interface EditState {
@@ -118,6 +193,8 @@ interface EditState {
   pendingDrafts: DraftFeature[];
   selectedDraftId: string | null;
   author: string;
+  /** The active raster overlay, or null if none loaded. */
+  rasterOverlay: RasterOverlay | null;
 
   setMode(m: EditMode): void;
   setAuthor(name: string): void;
@@ -140,6 +217,13 @@ interface EditState {
   removeDraft(id: string): void;
   clearDrafts(): void;
   setSelectedDraftId(id: string | null): void;
+
+  /** Replace or clear the active raster overlay. */
+  setRasterOverlay(overlay: RasterOverlay | null): void;
+  /** Update opacity in place (0..1). */
+  setOverlayOpacity(opacity: number): void;
+  /** Toggle visibility in place. */
+  setOverlayVisible(visible: boolean): void;
 }
 
 export const useEditStore = create<EditState>((set, get) => ({
@@ -147,6 +231,7 @@ export const useEditStore = create<EditState>((set, get) => ({
   pendingDrafts: loadDrafts(),
   selectedDraftId: null,
   author: loadAuthor(),
+  rasterOverlay: loadOverlay(),
 
   setMode(m) {
     set({ mode: m });
@@ -155,6 +240,27 @@ export const useEditStore = create<EditState>((set, get) => ({
   setAuthor(name) {
     saveAuthor(name);
     set({ author: name });
+  },
+
+  setRasterOverlay(overlay) {
+    saveOverlay(overlay);
+    set({ rasterOverlay: overlay });
+  },
+
+  setOverlayOpacity(opacity) {
+    const current = get().rasterOverlay;
+    if (!current) return;
+    const updated = { ...current, opacity };
+    saveOverlay(updated);
+    set({ rasterOverlay: updated });
+  },
+
+  setOverlayVisible(visible) {
+    const current = get().rasterOverlay;
+    if (!current) return;
+    const updated = { ...current, visible };
+    saveOverlay(updated);
+    set({ rasterOverlay: updated });
   },
 
   addDraftPoint(lngLat) {
