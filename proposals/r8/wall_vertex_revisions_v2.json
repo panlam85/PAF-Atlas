@@ -1,0 +1,62 @@
+[
+  {
+    "vertex_id": "v17",
+    "current_coord": [23.7320, 37.9810],
+    "proposed_coord": [23.7305, 37.9805],
+    "source": "theocharaki-2011-fig1-warped",
+    "precision_m": 30,
+    "method": "GCP-based warp (8 graticule-tick GCPs, EPSG:2100→WGS84); vertex pulled to visible wall-trench cluster Th28-Th34 running SW→NE near Stadiou/Panepistimiou axis",
+    "vertex_status": "ANCHOR",
+    "notes": "Fig 1 crop (/tmp/fig1_crop_v17.png) clearly shows labeled trenches Th28, Th29, Th30, Th31, Th32, Th33, Th34, Th34.1 in red along the wall line. Current v17 was placed ~137 m E and ~50 m N of the trench cluster centroid. Revised coord places v17 on Th29."
+  },
+  {
+    "vertex_id": "v06",
+    "current_coord": [23.7160, 37.9705],
+    "proposed_coord": null,
+    "source": "theocharaki-2011-fig1-warped",
+    "precision_m": null,
+    "method": "GCP-based warp confirms v06 sits in plate extent; visual crop (/tmp/fig1_crop_v06_melitides.png) shows Philopappou/Mouseion hill with sparse wall indicators. Region is topographically correct but Fig 1 does not show enough excavation detail on the hill to refine pixel position.",
+    "vertex_status": "INTERPOLATED",
+    "notes": "DEFERRED-REFINEMENT. Plate confirms v06 is in Mouseion/Philopappos sector. No confident pixel pick possible — Theocharaki's plate shows Diateichisma (inner wall) and scattered trenches on hillside; main Themistoklean circuit trace across Mouseion saddle is schematic. Needs human QGIS pass against Travlos 1971 fig. 219 + Theocharaki Fig 3 (Mouseion detail insert)."
+  },
+  {
+    "vertex_id": "v07",
+    "current_coord": [23.7180, 37.9695],
+    "proposed_coord": null,
+    "source": "theocharaki-2011-fig1-warped",
+    "precision_m": null,
+    "method": "GCP-based warp confirms v07 sits in plate extent; visual crop shows 'D1' label (Diateichisma segment 1, orange) + trench Th96 (red) nearby; main circuit line sparse here.",
+    "vertex_status": "INTERPOLATED",
+    "notes": "DEFERRED-REFINEMENT. v07 is placed on or near the Diateichisma, not the outer Themistoklean circuit. This was the suspected error from R6. Correct position is ~150-200m W of current, along the base of the Pnyx/Mouseion W slope. Refinement requires Theocharaki Fig 3 inset (not Fig 1 whole-plate)."
+  },
+  {
+    "vertex_id": "v12",
+    "current_coord": [23.7315, 37.9700],
+    "proposed_coord": null,
+    "source": "theocharaki-2011-fig1-warped",
+    "precision_m": null,
+    "method": "GCP-based warp confirms v12 sits in plate extent; visual crop shows Makri/Tziraion/Syngrou street cluster + Olympieion temenos (grey rectangle) to east.",
+    "vertex_status": "INTERPOLATED",
+    "notes": "DEFERRED-REFINEMENT. Plate confirms v12 region is SE wall corner near Olympieion. No confident pixel pick — the Itonian Gate and associated wall vertex at this longitude sit under modern Makri/Syngrou streets; trench indicators are faint at whole-plate resolution."
+  },
+  {
+    "vertex_id": "v14",
+    "current_coord": [23.7360, 37.9740],
+    "proposed_coord": null,
+    "source": "theocharaki-2011-fig1-warped",
+    "precision_m": null,
+    "method": "GCP-based warp confirms v14 sits in plate extent; wide crop (/tmp/fig1_crop_east_sector.png) shows Theocharaki's own explicit vertex labels V6, V7, V8, V9, V10, V11, V12, V13, V14 along the E wall, with trenches Th38-Th54 clearly readable.",
+    "vertex_status": "INTERPOLATED",
+    "notes": "DEFERRED-REFINEMENT. Theocharaki's own vertex labels V6-V14 are visible on Fig 1 at this sector and can anchor each of our E-sector vertices to her numbering. Back-of-envelope visual reads suggest her V11-V14 sit slightly E of current v14 (by ~20-50 m) but visual-pick precision from display-rendered crop is too weak (~±40 m) to ship. Next round: dedicated human QGIS pass reading Fig 1 at native 600 DPI to align v08-v17 polyline with Theocharaki's V1-V24 vertex scheme vertex-by-vertex."
+  },
+  {
+    "vertex_id": "gate-itonian",
+    "current_coord": [23.7315, 37.9700],
+    "proposed_coord": null,
+    "source": "theocharaki-2011-fig1-warped",
+    "precision_m": null,
+    "method": "Identical to v12 (the vertex coincides with the Itonian Gate Point in defense.geojson).",
+    "vertex_status": "INTERPOLATED",
+    "notes": "DEFERRED-REFINEMENT. Same reasoning as v12. Theocharaki 2011 text does not tabulate per-trench lat/lon; confident refinement requires either (a) human visual pick against Fig 1 at native resolution, or (b) Theocharaki 2007 PhD (NKUA Pergamos) coordinate tables if those exist (R7 recommendation, not yet probed)."
+  }
+]

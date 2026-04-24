@@ -1,0 +1,13 @@
+# GCPs for Theocharaki 2011 Hesperia Fig 1 (page 14, foldout wall circuit map)
+# Source PNG: /tmp/theocharaki-page-14.png (4800x3590, rendered by gs -r300)
+# Source CRS: EPSG:2100 (Greek Grid / GGRS87)
+# Method: graticule tick labels extracted via pdftotext -bbox-layout, PDF-pt -> pixel linear map
+# Columns: pixel_x pixel_y easting northing label
+439.16 3100.13 474600 4201730 SW-corner
+4543.99 3100.13 477160 4201730 SE-corner
+439.16 293.81 474600 4203480 NW-corner
+4543.99 293.81 477160 4203480 NE-corner
+1208.5 1752.68 475080 4202570 interior-W-mid
+3773.81 1752.68 476680 4202570 interior-E-mid
+2491.57 2650.97 475880 4202010 interior-S-mid
+2491.57 855.23 475880 4203130 interior-N-mid

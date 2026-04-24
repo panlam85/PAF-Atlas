@@ -1,0 +1,794 @@
+{
+  "canonical_23": [
+    "adjacent_to",
+    "between",
+    "contains",
+    "crosses",
+    "divides",
+    "east_of",
+    "fed_by",
+    "inside",
+    "leads_to",
+    "located_in",
+    "near",
+    "north_of",
+    "northwest_of",
+    "outside",
+    "parallel_to",
+    "part_of",
+    "passes_through",
+    "route_to",
+    "runs_along",
+    "south_of",
+    "southeast_of",
+    "starts_at",
+    "west_of"
+  ],
+  "total_distinct_predicates": 95,
+  "canonical_identity_rows": 14,
+  "mapped_to_canonical": 61,
+  "flagged_needs_new_canonical": 20,
+  "unmapped": 0,
+  "mappings": [
+    {
+      "pack_predicate": "near",
+      "canonical_predicate": "near",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 34,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "contains",
+      "canonical_predicate": "contains",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 16,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "located_in",
+      "canonical_predicate": "located_in",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 12,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "after_on_route",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} is after {object} on route",
+      "confidence": "high",
+      "occurrences": 6,
+      "note": "sequence-on-route"
+    },
+    {
+      "pack_predicate": "behind",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} behind {object}",
+      "confidence": "high",
+      "occurrences": 4,
+      "note": "relative-directional — propose new canonical"
+    },
+    {
+      "pack_predicate": "between",
+      "canonical_predicate": "between",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 4,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "down_from",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} down from {object}",
+      "confidence": "high",
+      "occurrences": 4,
+      "note": "vertical"
+    },
+    {
+      "pack_predicate": "located_at",
+      "canonical_predicate": "located_in",
+      "detail_template": "{subject} located at {object}",
+      "confidence": "high",
+      "occurrences": 4,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on_route",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} on route to {object}",
+      "confidence": "high",
+      "occurrences": 4,
+      "note": ""
+    },
+    {
+      "pack_predicate": "sacred_to",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} sacred to {object}",
+      "confidence": "high",
+      "occurrences": 4,
+      "note": "cultic — not topological. Propose cultic predicate class."
+    },
+    {
+      "pack_predicate": "beside",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} beside {object}",
+      "confidence": "high",
+      "occurrences": 3,
+      "note": ""
+    },
+    {
+      "pack_predicate": "not_far_from",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} not far from {object}",
+      "confidence": "high",
+      "occurrences": 3,
+      "note": ""
+    },
+    {
+      "pack_predicate": "route_between",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} on route between {object}",
+      "confidence": "high",
+      "occurrences": 3,
+      "note": "compound endpoints — see R5.3 split"
+    },
+    {
+      "pack_predicate": "above",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} above {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "vertical — propose new canonical \"above\""
+    },
+    {
+      "pack_predicate": "across",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} across {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "relative — consider \"crosses\" but weaker"
+    },
+    {
+      "pack_predicate": "along_road_to",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} along road to {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": ""
+    },
+    {
+      "pack_predicate": "before_crossing",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} before crossing to {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": ""
+    },
+    {
+      "pack_predicate": "contains_near",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} contains {object} near its edge",
+      "confidence": "medium",
+      "occurrences": 2,
+      "note": "hybrid"
+    },
+    {
+      "pack_predicate": "distance_from",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} at measured distance from {object}",
+      "confidence": "medium",
+      "occurrences": 2,
+      "note": "measurement, not topology; preserve qualifier"
+    },
+    {
+      "pack_predicate": "known_for",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} known for {object}",
+      "confidence": "medium",
+      "occurrences": 2,
+      "note": "descriptive — not topological"
+    },
+    {
+      "pack_predicate": "leads_to",
+      "canonical_predicate": "leads_to",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "located_on",
+      "canonical_predicate": "located_in",
+      "detail_template": "{subject} located on {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": ""
+    },
+    {
+      "pack_predicate": "near_region_of",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} near region of {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on_entering",
+      "canonical_predicate": "inside",
+      "detail_template": "on entering {object}, {subject} visible",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "Pausanias itinerary idiom"
+    },
+    {
+      "pack_predicate": "on_top_of",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} on top of {object}",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "vertical — propose new canonical \"above\""
+    },
+    {
+      "pack_predicate": "outside",
+      "canonical_predicate": "outside",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "right_of",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} to the right of {object}",
+      "confidence": "medium",
+      "occurrences": 2,
+      "note": "itinerary-relative; direction unresolved"
+    },
+    {
+      "pack_predicate": "runs_along",
+      "canonical_predicate": "runs_along",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "starts_at",
+      "canonical_predicate": "starts_at",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 2,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "above_plain_close_to",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} above plain close to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "vertical"
+    },
+    {
+      "pack_predicate": "adjoining",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} adjoining {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "after_on_coastal_route",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} after {object} on coastal route",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "at_beginning_of",
+      "canonical_predicate": "starts_at",
+      "detail_template": "{subject} at the beginning of {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "at_narrow_part_of",
+      "canonical_predicate": "inside",
+      "detail_template": "{subject} at narrow part of {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "at_or_near",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} at or near {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "before_boundary",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} before the boundary with {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "before_entrance_to",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} before entrance to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "before_on_route",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} is before {object} on route",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "before_or_near",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} before or near {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "hedged"
+    },
+    {
+      "pack_predicate": "below_near_sea",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} below {object}, near the sea",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "vertical+locator"
+    },
+    {
+      "pack_predicate": "below_or_near",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} below or near {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "hedged vertical+proximity"
+    },
+    {
+      "pack_predicate": "beneath",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} beneath {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "vertical — propose new canonical \"below\""
+    },
+    {
+      "pack_predicate": "beside_entrance_to",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} beside entrance to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "boundary_between",
+      "canonical_predicate": "between",
+      "detail_template": "{subject} on boundary between {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "buried_on",
+      "canonical_predicate": "located_in",
+      "detail_template": "{subject} buried on {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "acceptable mapping; detail preserves"
+    },
+    {
+      "pack_predicate": "by",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} by {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "weak locator"
+    },
+    {
+      "pack_predicate": "central_on",
+      "canonical_predicate": "inside",
+      "detail_template": "{subject} central on {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "close_to",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} close to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "contains_burials_of",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} contains burials of {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "narrative-laden; people not places"
+    },
+    {
+      "pack_predicate": "cult_of",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} site of cult of {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "cultic"
+    },
+    {
+      "pack_predicate": "dedicated_to",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} dedicated to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "cultic"
+    },
+    {
+      "pack_predicate": "descends_to",
+      "canonical_predicate": "leads_to",
+      "detail_template": "{subject} descends to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "diverted",
+      "canonical_predicate": "passes_through",
+      "detail_template": "{subject} diverted through {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "hydrology-modification"
+    },
+    {
+      "pack_predicate": "divides",
+      "canonical_predicate": "divides",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "east_of_entry_and_north_of",
+      "canonical_predicate": "east_of",
+      "detail_template": "{subject} east of entry and north of {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "compound — preserve detail"
+    },
+    {
+      "pack_predicate": "east_of_or_near",
+      "canonical_predicate": "east_of",
+      "detail_template": "{subject} east of or near {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "hedged"
+    },
+    {
+      "pack_predicate": "equidistant_from",
+      "canonical_predicate": "between",
+      "detail_template": "{subject} equidistant from {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "geometric — consider new canonical"
+    },
+    {
+      "pack_predicate": "extends_toward",
+      "canonical_predicate": "leads_to",
+      "detail_template": "{subject} extends toward {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "first_on_right",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} has {object} first on the right",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "Pausanias itinerary idiom"
+    },
+    {
+      "pack_predicate": "flows_at",
+      "canonical_predicate": "passes_through",
+      "detail_template": "{subject} flows at {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "hydrology"
+    },
+    {
+      "pack_predicate": "flows_from",
+      "canonical_predicate": "starts_at",
+      "detail_template": "{subject} flows from {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "hydrology"
+    },
+    {
+      "pack_predicate": "flows_into",
+      "canonical_predicate": "leads_to",
+      "detail_template": "{subject} flows into {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "hydrology — consider new canonical \"flows_into\""
+    },
+    {
+      "pack_predicate": "former_boundary_toward",
+      "canonical_predicate": "between",
+      "detail_template": "{subject} former boundary toward {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "diachronic boundary"
+    },
+    {
+      "pack_predicate": "hard_by",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} hard by {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "Jones-trans idiom"
+    },
+    {
+      "pack_predicate": "has_access",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} has access to {object}",
+      "confidence": "low",
+      "occurrences": 1,
+      "note": "weak; reviewer may demote to near"
+    },
+    {
+      "pack_predicate": "has_beside",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} has {object} beside it",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "subject-object inversion of beside"
+    },
+    {
+      "pack_predicate": "has_internal_layout",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} has {object} in its internal layout",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "has_water_type",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} has water of type {object}",
+      "confidence": "low",
+      "occurrences": 1,
+      "note": "attribute, not topology; move out"
+    },
+    {
+      "pack_predicate": "inland_from",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} inland from {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "coast-relative"
+    },
+    {
+      "pack_predicate": "inside",
+      "canonical_predicate": "inside",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "leads_from",
+      "canonical_predicate": "leads_to",
+      "detail_template": "{subject} leads from {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "direction-flipped; reviewer may swap subject/object"
+    },
+    {
+      "pack_predicate": "lined_with",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} lined with {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "named_from",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} named from {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "etymological — not topological"
+    },
+    {
+      "pack_predicate": "near_contains",
+      "canonical_predicate": "contains",
+      "detail_template": "{subject} near-contains {object}",
+      "confidence": "low",
+      "occurrences": 1,
+      "note": "hedged containment"
+    },
+    {
+      "pack_predicate": "near_or_after",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} near or after {object} on route",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "hedged locator"
+    },
+    {
+      "pack_predicate": "nearest_to",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} nearest to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "next_to",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} next to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "northwest_of",
+      "canonical_predicate": "northwest_of",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "off_highway_to",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} off the highway to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} on {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": "ambiguous — often vertical"
+    },
+    {
+      "pack_predicate": "on_bank_of",
+      "canonical_predicate": "adjacent_to",
+      "detail_template": "{subject} on bank of {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on_peak_of",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} on peak of {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "vertical — propose new canonical \"above\""
+    },
+    {
+      "pack_predicate": "on_road_to",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} on road to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on_route_after_distance",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} on route, after a distance from {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on_route_before",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} on route, before {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "on_route_to",
+      "canonical_predicate": "route_to",
+      "detail_template": "{subject} on route to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "opposite",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} opposite {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "relative-directional — propose \"opposite_of\""
+    },
+    {
+      "pack_predicate": "other_side_of",
+      "canonical_predicate": "NEEDS-NEW",
+      "detail_template": "{subject} on the other side of {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "relative-directional"
+    },
+    {
+      "pack_predicate": "outside_city_nearest",
+      "canonical_predicate": "outside",
+      "detail_template": "{subject} outside, nearest {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "parallel_to",
+      "canonical_predicate": "parallel_to",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "passes_through",
+      "canonical_predicate": "passes_through",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "right_of_ascent_to",
+      "canonical_predicate": "near",
+      "detail_template": "{subject} to the right of the ascent to {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "right_of_route_entry",
+      "canonical_predicate": "inside",
+      "detail_template": "{subject} right of entry route to {object}",
+      "confidence": "medium",
+      "occurrences": 1,
+      "note": ""
+    },
+    {
+      "pack_predicate": "route_to",
+      "canonical_predicate": "route_to",
+      "detail_template": "",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": "already canonical — identity mapping"
+    },
+    {
+      "pack_predicate": "surrounded_by",
+      "canonical_predicate": "inside",
+      "detail_template": "{subject} surrounded by {object}",
+      "confidence": "high",
+      "occurrences": 1,
+      "note": ""
+    }
+  ]
+}

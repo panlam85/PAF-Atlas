@@ -1,0 +1,443 @@
+{
+  "canonical_9": [
+    "gazetteer_point",
+    "hydrology_line",
+    "island_polygon",
+    "missing",
+    "needs_archaeological_crosscheck",
+    "point_anchor",
+    "polygon_needed",
+    "relation_only",
+    "route_corridor"
+  ],
+  "total_distinct_pack_values": 61,
+  "mappings": [
+    {
+      "pack_status": "missing",
+      "canonical_status": "missing",
+      "occurrences": 52,
+      "confidence": "high",
+      "note": "already canonical"
+    },
+    {
+      "pack_status": "route_corridor_needed",
+      "canonical_status": "route_corridor",
+      "occurrences": 7,
+      "confidence": "high",
+      "note": "same concept — \"needed\" suffix dropped"
+    },
+    {
+      "pack_status": "island_polygon",
+      "canonical_status": "island_polygon",
+      "occurrences": 5,
+      "confidence": "high",
+      "note": "already canonical"
+    },
+    {
+      "pack_status": "known_archaeological_site",
+      "canonical_status": "polygon_needed",
+      "occurrences": 5,
+      "confidence": "high",
+      "note": "known site but geometry not yet drawn"
+    },
+    {
+      "pack_status": "northwest_slope_cave_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 3,
+      "confidence": "high",
+      "note": "cave zone"
+    },
+    {
+      "pack_status": "acropolis_plateau_known_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "known plateau zone"
+    },
+    {
+      "pack_status": "hydrology_missing",
+      "canonical_status": "hydrology_line",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "hydrology but unmapped"
+    },
+    {
+      "pack_status": "known_agora_feature",
+      "canonical_status": "point_anchor",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "feature inside known Agora polygon"
+    },
+    {
+      "pack_status": "known_site_polygon",
+      "canonical_status": "polygon_needed",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "same"
+    },
+    {
+      "pack_status": "known_visible_feature_point",
+      "canonical_status": "point_anchor",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "visible feature = point anchor"
+    },
+    {
+      "pack_status": "landscape_feature_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "landscape = polygon"
+    },
+    {
+      "pack_status": "mining_region_polygon_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "mining zone"
+    },
+    {
+      "pack_status": "needs_archaeological_crosscheck",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "already canonical"
+    },
+    {
+      "pack_status": "north_slope_zone_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 2,
+      "confidence": "high",
+      "note": "zone on acropolis north slope"
+    },
+    {
+      "pack_status": "site_internal_feature_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 2,
+      "confidence": "medium",
+      "note": "sub-feature inside known site"
+    },
+    {
+      "pack_status": "cluster_missing",
+      "canonical_status": "missing",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "cluster — split needed in R5.3"
+    },
+    {
+      "pack_status": "event_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "event-zone polygon (battlefield, etc.)"
+    },
+    {
+      "pack_status": "gazetteer_point",
+      "canonical_status": "gazetteer_point",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "already canonical"
+    },
+    {
+      "pack_status": "gazetteer_point_or_modern_mountain_polygon",
+      "canonical_status": "gazetteer_point",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "prefer gazetteer point for mountain"
+    },
+    {
+      "pack_status": "gazetteer_point_or_sanctuary_polygon",
+      "canonical_status": "gazetteer_point",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "prefer gazetteer point"
+    },
+    {
+      "pack_status": "gazetteer_point_or_site_zone",
+      "canonical_status": "gazetteer_point",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "prefer gazetteer point"
+    },
+    {
+      "pack_status": "hydrology_line_needed",
+      "canonical_status": "hydrology_line",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "hydrology"
+    },
+    {
+      "pack_status": "hydrology_line_or_points_needed",
+      "canonical_status": "hydrology_line",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "hydrology"
+    },
+    {
+      "pack_status": "hydrology_source_needed",
+      "canonical_status": "hydrology_line",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "hydrology source point/line"
+    },
+    {
+      "pack_status": "known_archaeological_site_or_needs_plan",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "pack_status": "known_archaeological_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "known zone"
+    },
+    {
+      "pack_status": "known_monument_point_or_polygon",
+      "canonical_status": "point_anchor",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "prefer point for monument"
+    },
+    {
+      "pack_status": "known_or_check_archaeological_plan",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "requires excavation-plan consultation"
+    },
+    {
+      "pack_status": "known_or_check_archaeological_site",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "same"
+    },
+    {
+      "pack_status": "known_or_needs_crosscheck",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "pack_status": "known_port_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "port zone"
+    },
+    {
+      "pack_status": "known_ruins_polygon",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "ruins polygon"
+    },
+    {
+      "pack_status": "known_site_point_or_polygon",
+      "canonical_status": "point_anchor",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "prefer point first"
+    },
+    {
+      "pack_status": "known_site_points_or_polygons",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "multiple features at site"
+    },
+    {
+      "pack_status": "known_site_polygon_or_internal_missing",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "main polygon known, inner feature missing"
+    },
+    {
+      "pack_status": "known_topographic_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "topographic zone"
+    },
+    {
+      "pack_status": "known_topographic_zone_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "topographic zone"
+    },
+    {
+      "pack_status": "known_tumulus_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "tumulus polygon"
+    },
+    {
+      "pack_status": "known_visible_feature_or_identification_uncertain",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "identification uncertain"
+    },
+    {
+      "pack_status": "missing_or_agora_identification_needed",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "Agora ID uncertain"
+    },
+    {
+      "pack_status": "missing_or_archaeological_check",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "pack_status": "missing_or_mythic_toponym",
+      "canonical_status": "missing",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "mythic → flag"
+    },
+    {
+      "pack_status": "missing_or_site_zone",
+      "canonical_status": "missing",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "defaulted to missing (site zone uncertain)"
+    },
+    {
+      "pack_status": "mountain_polygon",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "mountain polygon"
+    },
+    {
+      "pack_status": "mythic_location",
+      "canonical_status": "missing",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "mythic — flag to narrative_entities.json"
+    },
+    {
+      "pack_status": "needs_localization",
+      "canonical_status": "missing",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "unlocalized"
+    },
+    {
+      "pack_status": "needs_quarry_geometry",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "quarry polygon needed"
+    },
+    {
+      "pack_status": "olympieion_zone",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "Olympieion precinct zone"
+    },
+    {
+      "pack_status": "olympieion_zone_or_known_site_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "Olympieion precinct zone"
+    },
+    {
+      "pack_status": "plain_polygon_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "plain polygon"
+    },
+    {
+      "pack_status": "possibly_pompeion_crosscheck",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "identification uncertain (Pompeion)"
+    },
+    {
+      "pack_status": "promontory_point_or_polygon",
+      "canonical_status": "point_anchor",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "promontory point"
+    },
+    {
+      "pack_status": "region_polygon",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "region polygon"
+    },
+    {
+      "pack_status": "route_corridor_known_but_graves_need_mapping",
+      "canonical_status": "route_corridor",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "route OK; grave features = separate R5.3 stubs"
+    },
+    {
+      "pack_status": "sanctuary_polygon_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "sanctuary polygon"
+    },
+    {
+      "pack_status": "site_internal_features_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "same (plural)"
+    },
+    {
+      "pack_status": "site_polygon_or_gazetteer",
+      "canonical_status": "gazetteer_point",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "prefer gazetteer point"
+    },
+    {
+      "pack_status": "site_polygon_plus_sanctuary_polygon",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "medium",
+      "note": "nested polygons — split on digitization"
+    },
+    {
+      "pack_status": "territory_polygon_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "territory polygon"
+    },
+    {
+      "pack_status": "uncertain_or_identification_needed",
+      "canonical_status": "needs_archaeological_crosscheck",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": ""
+    },
+    {
+      "pack_status": "zone_needed",
+      "canonical_status": "polygon_needed",
+      "occurrences": 1,
+      "confidence": "high",
+      "note": "generic zone"
+    }
+  ]
+}

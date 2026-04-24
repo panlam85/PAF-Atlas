@@ -1,0 +1,57 @@
+[
+  {
+    "object_id": "sacred-gate|dipylon-gate",
+    "action": "keep-as-between",
+    "rationale": "'between X and Y' is a legitimate spatial operator. Preserve pipe syntax or Jacobs introduces a 'between' predicate with a multi-value target."
+  },
+  {
+    "object_id": "eleusinian-land|athenian-land",
+    "action": "drop-pair",
+    "rationale": "Generic territorial. Represent adjacency in notes; neither side is a feature."
+  },
+  {
+    "object_id": "athens-asty|carystus",
+    "action": "split-to-two-rows",
+    "rationale": "Destination pair for a route reference. Emit one relation per destination; athens-asty is a feature, carystus is a NE (this round)."
+  },
+  {
+    "object_id": "boeotia|attica",
+    "action": "drop-pair",
+    "rationale": "Region-level adjacency; model in notes."
+  },
+  {
+    "object_id": "attica|tanagra",
+    "action": "split-to-two-rows",
+    "rationale": "One is region, the other a polis NE."
+  },
+  {
+    "object_id": "sanctuary-athena-nike-megara|sanctuary-athena-aeantis",
+    "action": "split-to-two-rows",
+    "rationale": "Both resolved to stubs this round; emit one relation per sanctuary."
+  },
+  {
+    "object_id": "megara-city-graves|hero-shrine-alcathous",
+    "action": "split-to-two-rows",
+    "rationale": "Both resolved — megara-city-graves as a grave-cluster stub (NEW below as 'megara-city-graves'), hero-shrine-alcathous as a NEW stub."
+  },
+  {
+    "object_id": "tomb-of-pyrgo|tomb-of-iphinoe",
+    "action": "split-to-two-rows",
+    "rationale": "Both stubbed this round."
+  },
+  {
+    "object_id": "aesymnium|hero-shrine-alcathous",
+    "action": "split-to-two-rows",
+    "rationale": "Both stubbed this round."
+  },
+  {
+    "object_id": "grave-of-astycratea|grave-of-manto",
+    "action": "split-to-two-rows",
+    "rationale": "Both stubbed this round."
+  },
+  {
+    "object_id": "pagae|aegosthena",
+    "action": "split-to-two-rows",
+    "rationale": "Both existing stubs; redundant pipe."
+  }
+]

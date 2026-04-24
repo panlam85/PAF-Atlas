@@ -1,0 +1,3018 @@
+{
+ "_metadata": {
+  "round": "Pafsa R10",
+  "date": "2026-04-24",
+  "method": "Wikidata wbsearchentities + EntityData P625, Pleiades search_rss + /places/{id}/json reprPoint. 5 km sanity gate. Seeds from R9 coord_audit + R2 memory.",
+  "feature_count": 314,
+  "wikidata_qid_coverage": 57,
+  "pleiades_id_coverage": 78,
+  "verified_by_coord_gate": 56,
+  "brief_target": "990 features (brief-claimed); actual inventory 315 (93 layer + 172 stubs + 50 narrative). Discrepancy flagged.",
+  "policy_notes": [
+   "Narrative entities (persons/heroes) have no coord; Wikidata search skipped; pl+qid left null.",
+   "Stubs without coords: label match required but no coord gate; verified=false.",
+   "Stubs with coords: full 5 km gate applied.",
+   "verified=true iff authority P625 (or Pleiades reprPoint) within 5 km of stored coord AND label token match.",
+   "Pleiades search used RSS endpoint then /places/{id}/json for reprPoint. Soft label token match."
+  ]
+ },
+ "features": {
+  "marathon-battlefield": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q31900",
+   "authority_coord": [
+    23.978333333333,
+    38.118055555556
+   ],
+   "authority_distance_m": 2474,
+   "verified": true,
+   "source": "layer:battlefields.geojson",
+   "name": "Battle of Marathon (490 BCE)"
+  },
+  "rhamnous-theatre": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q1768553",
+   "authority_coord": [
+    24.02684,
+    38.21942
+   ],
+   "authority_distance_m": 188,
+   "verified": true,
+   "source": "layer:culture.geojson",
+   "name": "Theatre of Rhamnous"
+  },
+  "thorikos-theatre": {
+   "pleiades_id": "375191030",
+   "wikidata_qid": "Q46812956",
+   "authority_coord": [
+    24.05375,
+    37.738028
+   ],
+   "authority_distance_m": 271,
+   "verified": true,
+   "source": "layer:culture.geojson",
+   "name": "Theatre of Thorikos"
+  },
+  "dionysus-theatre": {
+   "pleiades_id": "649966335",
+   "wikidata_qid": "Q1227044",
+   "authority_coord": [
+    23.727777,
+    37.970404
+   ],
+   "authority_distance_m": 13,
+   "verified": true,
+   "source": "layer:culture.geojson",
+   "name": "Theatre of Dionysus"
+  },
+  "odeon-perikles": {
+   "pleiades_id": "154745711",
+   "wikidata_qid": "Q2704249",
+   "authority_coord": [
+    23.728611,
+    37.970556
+   ],
+   "authority_distance_m": 94,
+   "verified": true,
+   "source": "layer:culture.geojson",
+   "name": "Odeon of Pericles"
+  },
+  "propylaia": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q3407649",
+   "authority_coord": [
+    23.72511111111111,
+    37.971694444444445
+   ],
+   "authority_distance_m": 12,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Propylaia"
+  },
+  "themistoklean-wall-circuit": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Themistoklean city wall (asty circuit, preliminary reconstruction)"
+  },
+  "dipylon-gate": {
+   "pleiades_id": "799093248",
+   "wikidata_qid": "Q3708916",
+   "authority_coord": [
+    23.719,
+    37.9786
+   ],
+   "authority_distance_m": 58,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Dipylon Gate"
+  },
+  "sacred-gate": {
+   "pleiades_id": "717754998",
+   "wikidata_qid": "Q16571242",
+   "authority_coord": [
+    23.71856,
+    37.97806
+   ],
+   "authority_distance_m": 28,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Sacred Gate"
+  },
+  "gate-peiraic": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Piraeus Gate"
+  },
+  "gate-melitides": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q116334786",
+   "authority_coord": [
+    23.7158,
+    37.9665
+   ],
+   "authority_distance_m": 445,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Melitides Gate"
+  },
+  "gate-hippades": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Knights Gate"
+  },
+  "gate-itonian": {
+   "pleiades_id": "496542328",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Itonian Gate"
+  },
+  "gate-diomeian": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Diomeian Gate"
+  },
+  "gate-diocharous": {
+   "pleiades_id": "945419342",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Diochares Gate"
+  },
+  "gate-acharnian": {
+   "pleiades_id": "249767015",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Acharnian Gate"
+  },
+  "gate-north": {
+   "pleiades_id": "144293713",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "North Gate"
+  },
+  "sounion-fort": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:defense.geojson",
+   "name": "Fortress of Sounion"
+  },
+  "rhamnous-fort": {
+   "pleiades_id": "580097",
+   "wikidata_qid": "Q1768553",
+   "authority_coord": [
+    24.02684,
+    38.21942
+   ],
+   "authority_distance_m": 172,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Fortress-deme of Rhamnous"
+  },
+  "eleutherai-fortress": {
+   "pleiades_id": "540756",
+   "wikidata_qid": "Q1328318",
+   "authority_coord": [
+    23.376001,
+    38.179396
+   ],
+   "authority_distance_m": 102,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Fortress of Eleutherai"
+  },
+  "phyle-fortress": {
+   "pleiades_id": "580079",
+   "wikidata_qid": "Q2089186",
+   "authority_coord": [
+    23.64121,
+    38.144015
+   ],
+   "authority_distance_m": 578,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Fortress of Phyle"
+  },
+  "aigosthena-fortress": {
+   "pleiades_id": "570051",
+   "wikidata_qid": "Q2827860",
+   "authority_coord": [
+    23.22855556,
+    38.14738889
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:defense.geojson",
+   "name": "Aigosthena"
+  },
+  "kerameikos-centre": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q630974",
+   "authority_coord": [
+    23.718611111111,
+    37.978333333333
+   ],
+   "authority_distance_m": 30,
+   "verified": true,
+   "source": "layer:funerary.geojson",
+   "name": "Kerameikos_centre"
+  },
+  "rundbau-tumulus": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q630974",
+   "authority_coord": [
+    23.718611111111,
+    37.978333333333
+   ],
+   "authority_distance_m": 53,
+   "verified": true,
+   "source": "layer:funerary.geojson",
+   "name": "Rundbau_tumulus"
+  },
+  "marathon-soros": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q17276497",
+   "authority_coord": [
+    23.978326,
+    38.117969
+   ],
+   "authority_distance_m": 24,
+   "verified": true,
+   "source": "layer:funerary.geojson",
+   "name": "Soros (Tumulus of the Athenians)"
+  },
+  "kerameikos": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q630974",
+   "authority_coord": [
+    23.718611111111,
+    37.978333333333
+   ],
+   "authority_distance_m": 61,
+   "verified": true,
+   "source": "layer:funerary.geojson",
+   "name": "Kerameikos cemetery"
+  },
+  "kerameikos-horos": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q630974",
+   "authority_coord": [
+    23.718611111111,
+    37.978333333333
+   ],
+   "authority_distance_m": 97,
+   "verified": true,
+   "source": "layer:funerary.geojson",
+   "name": "Kerameikos horos stones (in situ)"
+  },
+  "menidi-tholos": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:funerary.geojson",
+   "name": "Menidi tholos tomb (Acharnai)"
+  },
+  "eridanos-stream-reconstructed-classical-course-in-target-area": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:hydrology.geojson",
+   "name": "Eridanos stream (reconstructed classical course in target area)"
+  },
+  "eridanos-visible": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:hydrology.geojson",
+   "name": "Eridanos_visible"
+  },
+  "ilissos-river": {
+   "pleiades_id": "190624512",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:hydrology.geojson",
+   "name": "Ilissos"
+  },
+  "kephissos-river": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:hydrology.geojson",
+   "name": "Kephissos"
+  },
+  "piraeus-kantharos": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:infrastructure.geojson",
+   "name": "Kantharos harbour"
+  },
+  "piraeus-zea": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q15940472",
+   "authority_coord": [
+    23.6602,
+    37.9375
+   ],
+   "authority_distance_m": 951,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Zea harbour"
+  },
+  "piraeus-mounichia": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q12880220",
+   "authority_coord": [
+    23.660194444444443,
+    37.9375
+   ],
+   "authority_distance_m": 326,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Mounichia harbour"
+  },
+  "laurion-district": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:infrastructure.geojson",
+   "name": "Laurion mining district"
+  },
+  "laurion-agrileza": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:infrastructure.geojson",
+   "name": "Agrileza washery cluster"
+  },
+  "pentelikon-quarries": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:infrastructure.geojson",
+   "name": "Pentelic quarries"
+  },
+  "sacred-way-attica": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q16737685",
+   "authority_coord": [
+    23.67435,
+    37.99423
+   ],
+   "authority_distance_m": 4263,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Sacred Way (Athens\u2013Eleusis)"
+  },
+  "peisistratid-aqueduct": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:infrastructure.geojson",
+   "name": "Peisistratid aqueduct"
+  },
+  "pagai-port": {
+   "pleiades_id": "570543",
+   "wikidata_qid": "Q935675",
+   "authority_coord": [
+    23.18827778,
+    38.08347222
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Pagai"
+  },
+  "nisaia-harbour": {
+   "pleiades_id": "570508",
+   "wikidata_qid": "Q2537089",
+   "authority_coord": [
+    23.358055555556,
+    37.978888888889
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Nisaia"
+  },
+  "lechaion-harbour": {
+   "pleiades_id": "364712046",
+   "wikidata_qid": "Q57961021",
+   "authority_coord": [
+    22.886525,
+    37.93212694444444
+   ],
+   "authority_distance_m": 809,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Lechaion"
+  },
+  "kenchreai-harbour": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q1738703",
+   "authority_coord": [
+    22.988611111111,
+    37.883333333333
+   ],
+   "authority_distance_m": 425,
+   "verified": true,
+   "source": "layer:infrastructure.geojson",
+   "name": "Kenchreai"
+  },
+  "sacred-way-eleusinian-road-westbound": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:roads.geojson",
+   "name": "Sacred Way / Eleusinian road (westbound)"
+  },
+  "panathenaic-way-target-area": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:roads.geojson",
+   "name": "Panathenaic Way (target area)"
+  },
+  "southeast-temple-agora": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Southeast_Temple_Agora"
+  },
+  "sounion-sanctuary": {
+   "pleiades_id": "580107",
+   "wikidata_qid": "Q21705206",
+   "authority_coord": [
+    24.024555555556,
+    37.65025
+   ],
+   "authority_distance_m": 6,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Sanctuary of Poseidon, Sounion"
+  },
+  "sounion-athena": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Temple of Athena Sounias"
+  },
+  "eleusis-sanctuary": {
+   "pleiades_id": "579910",
+   "wikidata_qid": "Q94299853",
+   "authority_coord": [
+    23.538,
+    38.0411
+   ],
+   "authority_distance_m": 113,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Sanctuary of Demeter, Eleusis"
+  },
+  "brauron-sanctuary": {
+   "pleiades_id": "579879",
+   "wikidata_qid": "Q475497",
+   "authority_coord": [
+    23.9937,
+    37.9262
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Sanctuary of Artemis Brauronia"
+  },
+  "rhamnous-sanctuary": {
+   "pleiades_id": "580034",
+   "wikidata_qid": "Q94946184",
+   "authority_coord": [
+    24.0268,
+    38.2176
+   ],
+   "authority_distance_m": 297,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Sanctuary of Nemesis, Rhamnous"
+  },
+  "amphiareion": {
+   "pleiades_id": "540628",
+   "wikidata_qid": "Q474656",
+   "authority_coord": [
+    23.84555556,
+    38.29138889
+   ],
+   "authority_distance_m": 32,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Amphiareion of Oropos"
+  },
+  "geraneia-heraion": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Heraion / Geraneia heights sanctuary"
+  },
+  "lebadeia-trophonion": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q11931280",
+   "authority_coord": [
+    22.875,
+    38.4354
+   ],
+   "authority_distance_m": 440,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Lebadeia (Oracle of Trophonios)"
+  },
+  "akraiphia-ptoion": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q38280967",
+   "authority_coord": [
+    23.225441,
+    38.448329
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Akraiphia + Ptoion sanctuary"
+  },
+  "isthmia-sanctuary": {
+   "pleiades_id": "107524051",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Sanctuary of Poseidon at Isthmia"
+  },
+  "amarynthos-sanctuary": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Sanctuary of Artemis Amarysia"
+  },
+  "aulis-sanctuary": {
+   "pleiades_id": "741537853",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Aulis (Sanctuary of Artemis)"
+  },
+  "geraistos-sanctuary": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q16571362",
+   "authority_coord": [
+    24.539,
+    37.977
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Geraistos (Sanctuary of Poseidon)"
+  },
+  "parthenon": {
+   "pleiades_id": "21797994",
+   "wikidata_qid": "Q10288",
+   "authority_coord": [
+    23.726601,
+    37.971527
+   ],
+   "authority_distance_m": 17,
+   "verified": true,
+   "source": "layer:sanctuaries.geojson",
+   "name": "Parthenon"
+  },
+  "acropolis-centre": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:settlements.geojson",
+   "name": "Acropolis_centre"
+  },
+  "pnyx": {
+   "pleiades_id": "136008628",
+   "wikidata_qid": "Q1125096",
+   "authority_coord": [
+    23.719444444444,
+    37.971666666667
+   ],
+   "authority_distance_m": 22,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Pnyx"
+  },
+  "nymphs-hill": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:settlements.geojson",
+   "name": "Nymphs_Hill"
+  },
+  "south-stoa-agora": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:settlements.geojson",
+   "name": "South_Stoa_Agora"
+  },
+  "athens-asty": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q1524",
+   "authority_coord": [
+    23.728055555555557,
+    37.98416666666667
+   ],
+   "authority_distance_m": 964,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Athens (asty)"
+  },
+  "piraeus-asty": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q13426467",
+   "authority_coord": [
+    23.64472222222222,
+    37.937222222222225
+   ],
+   "authority_distance_m": 58,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Piraeus"
+  },
+  "eleusis-asty": {
+   "pleiades_id": "579920",
+   "wikidata_qid": "Q11918833",
+   "authority_coord": [
+    23.541498,
+    38.044135
+   ],
+   "authority_distance_m": 271,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Eleusis (town)"
+  },
+  "deme-thorikos": {
+   "pleiades_id": "842459208",
+   "wikidata_qid": "Q353184",
+   "authority_coord": [
+    24.05361111,
+    37.73805556
+   ],
+   "authority_distance_m": 143,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Thorikos"
+  },
+  "megara-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q184864",
+   "authority_coord": [
+    23.3423,
+    37.9949
+   ],
+   "authority_distance_m": 332,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Megara"
+  },
+  "tripodiskos-village": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:settlements.geojson",
+   "name": "Tripodiskos"
+  },
+  "thebes-polis": {
+   "pleiades_id": "116141527",
+   "wikidata_qid": "Q5760",
+   "authority_coord": [
+    23.317777777777778,
+    38.32083333333333
+   ],
+   "authority_distance_m": 352,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Thebes"
+  },
+  "plataia-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q742538",
+   "authority_coord": [
+    23.27388,
+    38.22136
+   ],
+   "authority_distance_m": 535,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Plataia"
+  },
+  "tanagra-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q779310",
+   "authority_coord": [
+    23.53655,
+    38.32738
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Tanagra"
+  },
+  "thespiai-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q12877906",
+   "authority_coord": [
+    23.15,
+    38.30361111
+   ],
+   "authority_distance_m": 730,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Thespiai"
+  },
+  "chaironeia-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q549874",
+   "authority_coord": [
+    22.8475,
+    38.495
+   ],
+   "authority_distance_m": 43,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Chaironeia"
+  },
+  "orchomenos-boeotia": {
+   "pleiades_id": "540987",
+   "wikidata_qid": "Q543895",
+   "authority_coord": [
+    22.981,
+    38.493
+   ],
+   "authority_distance_m": 852,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Orchomenos (Boeotian)"
+  },
+  "haliartos-polis": {
+   "pleiades_id": "540801",
+   "wikidata_qid": "Q359627",
+   "authority_coord": [
+    23.08694444,
+    38.37777778
+   ],
+   "authority_distance_m": 963,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Haliartos"
+  },
+  "kopai-settlement": {
+   "pleiades_id": "540878",
+   "wikidata_qid": "Q5168569",
+   "authority_coord": [
+    23.16666603,
+    38.5
+   ],
+   "authority_distance_m": 0,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Kopai"
+  },
+  "corinth-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q103011",
+   "authority_coord": [
+    22.927222222222223,
+    37.93861111111111
+   ],
+   "authority_distance_m": 5374,
+   "verified": false,
+   "source": "layer:settlements.geojson",
+   "name": "Corinth"
+  },
+  "sikyon-polis": {
+   "pleiades_id": "807215246",
+   "wikidata_qid": "Q368628",
+   "authority_coord": [
+    22.711145,
+    37.984104
+   ],
+   "authority_distance_m": 17,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Sikyon"
+  },
+  "eretria-polis": {
+   "pleiades_id": "189946519",
+   "wikidata_qid": "Q320367",
+   "authority_coord": [
+    23.8022,
+    38.40097
+   ],
+   "authority_distance_m": 915,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Eretria"
+  },
+  "chalkis-polis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q200133",
+   "authority_coord": [
+    23.595,
+    38.4625
+   ],
+   "authority_distance_m": 103,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Chalkis"
+  },
+  "karystos-polis": {
+   "pleiades_id": "163292061",
+   "wikidata_qid": "Q995656",
+   "authority_coord": [
+    24.420275,
+    38.015791666667
+   ],
+   "authority_distance_m": 91,
+   "verified": true,
+   "source": "layer:settlements.geojson",
+   "name": "Karystos"
+  },
+  "styra-polis": {
+   "pleiades_id": "541117",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:settlements.geojson",
+   "name": "Styra"
+  },
+  "acropolis-plateau": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:terrain.geojson",
+   "name": "Acropolis plateau"
+  },
+  "agora-core-ca-5th-c-bce": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:terrain.geojson",
+   "name": "Agora core (ca. 5th c. BCE)"
+  },
+  "kerameikos-dipylon-sacred-gate-zone": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:terrain.geojson",
+   "name": "Kerameikos / Dipylon-Sacred Gate zone"
+  },
+  "areopagus": {
+   "pleiades_id": "276064291",
+   "wikidata_qid": "Q202487",
+   "authority_coord": [
+    23.723611111111,
+    37.972222222222
+   ],
+   "authority_distance_m": 146,
+   "verified": true,
+   "source": "layer:terrain.geojson",
+   "name": "Areopagus"
+  },
+  "pnyx-hill": {
+   "pleiades_id": "136008628",
+   "wikidata_qid": "Q12880338",
+   "authority_coord": [
+    23.71665,
+    37.972604
+   ],
+   "authority_distance_m": 238,
+   "verified": true,
+   "source": "layer:terrain.geojson",
+   "name": "Pnyx hill"
+  },
+  "hill-of-the-nymphs": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q12880338",
+   "authority_coord": [
+    23.71665,
+    37.972604
+   ],
+   "authority_distance_m": 182,
+   "verified": true,
+   "source": "layer:terrain.geojson",
+   "name": "Hill of the Nymphs"
+  },
+  "minoa-islet": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "layer:terrain.geojson",
+   "name": "Minoa"
+  },
+  "akrocorinth-acropolis": {
+   "pleiades_id": null,
+   "wikidata_qid": "Q420810",
+   "authority_coord": [
+    22.870921,
+    37.89142
+   ],
+   "authority_distance_m": 105,
+   "verified": true,
+   "source": "layer:terrain.geojson",
+   "name": "Akrocorinth"
+  },
+  "pompeion": {
+   "pleiades_id": "973421832",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Pompeion"
+  },
+  "demosion-sema": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Demosion Sema"
+  },
+  "athenian-agora": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Athenian Agora"
+  },
+  "academy-of-plato": {
+   "pleiades_id": "479670108",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Academy of Plato"
+  },
+  "lyceum": {
+   "pleiades_id": "122572945",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Lyceum"
+  },
+  "cynosarges": {
+   "pleiades_id": "158698879",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kynosarges"
+  },
+  "bouleuterion": {
+   "pleiades_id": "502723225",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Bouleuterion (New & Old)"
+  },
+  "tholos": {
+   "pleiades_id": "91288718",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tholos (Skias)"
+  },
+  "metroon": {
+   "pleiades_id": "415689443",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Metroon (Mother of Gods)"
+  },
+  "royal-stoa": {
+   "pleiades_id": "675812635",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Stoa Basileios"
+  },
+  "eponymous-heroes": {
+   "pleiades_id": "660025690",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of the Eponymous Heroes"
+  },
+  "stoa-poikile": {
+   "pleiades_id": "143098101",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Stoa Poikile (Painted Stoa)"
+  },
+  "altar-of-twelve-gods": {
+   "pleiades_id": "676120270",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of the Twelve Gods"
+  },
+  "temple-of-hephaestus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Hephaestus (Hephaisteion)"
+  },
+  "prytaneum-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Prytaneion (Athens)"
+  },
+  "odeion-of-pericles": {
+   "pleiades_id": "44151680",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Odeion of Pericles"
+  },
+  "panathenaic-stadium": {
+   "pleiades_id": "433457819",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Panathenaic Stadium"
+  },
+  "monument-of-lysikrates": {
+   "pleiades_id": "813654446",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Lysikrates"
+  },
+  "monument-of-miltiades": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Miltiades (Marathon)"
+  },
+  "olympieion": {
+   "pleiades_id": "144293713",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Olympieion (Temple of Olympian Zeus, Athens)"
+  },
+  "temple-artemis-agrotera": {
+   "pleiades_id": "277534797",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Artemis Agrotera"
+  },
+  "temple-aphrodite-in-gardens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Aphrodite in the Gardens"
+  },
+  "sanctuary-apollo-delphinius": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Apollo Delphinios"
+  },
+  "sanctuary-dionysus-eleuthereus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Dionysos Eleuthereus"
+  },
+  "erechtheion": {
+   "pleiades_id": "418714190",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Erechtheion"
+  },
+  "temple-of-athena-polias": {
+   "pleiades_id": "595976578",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Athena Polias"
+  },
+  "temple-athena-nike": {
+   "pleiades_id": "118337619",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Athena Nike"
+  },
+  "phlya": {
+   "pleiades_id": "580076",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Phlya (deme)"
+  },
+  "athmonia": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Athmonia (deme)"
+  },
+  "lakiadai": {
+   "pleiades_id": "580006",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Lakiadai (deme)"
+  },
+  "lamptrae": {
+   "pleiades_id": "580009",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Lamptrai (deme)"
+  },
+  "myrrhinous": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Myrrhinous (deme)"
+  },
+  "prasiae": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Prasiai (deme)"
+  },
+  "potami": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Potamoi (deme)"
+  },
+  "hymettus": {
+   "pleiades_id": "579955",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Hymettos"
+  },
+  "cithaeron": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kithairon"
+  },
+  "poikilon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Poikilon (Mt)"
+  },
+  "colias-promontory": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Colias Promontory"
+  },
+  "colonus-hippius": {
+   "pleiades_id": "579985",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kolonos Hippios"
+  },
+  "cephissus-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kephissos (Athenian)"
+  },
+  "cephissus-eleusis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kephissos (Eleusinian)"
+  },
+  "phaleron": {
+   "pleiades_id": "580072",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Phaleron"
+  },
+  "salamis-island": {
+   "pleiades_id": "580100",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Salamis (island)"
+  },
+  "psyttaleia": {
+   "pleiades_id": "580094",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Psyttaleia"
+  },
+  "patroclus-island": {
+   "pleiades_id": "580060",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Patroklos (island)"
+  },
+  "oropos": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Oropos (city)"
+  },
+  "nisaia": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Nisaia (port of Megara)"
+  },
+  "pagae": {
+   "pleiades_id": "570543",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Pagai"
+  },
+  "aegosthena": {
+   "pleiades_id": "570051",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Aigosthena"
+  },
+  "eleutherae-boundary": {
+   "pleiades_id": "540756",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Eleutherai"
+  },
+  "marathon-plain": {
+   "pleiades_id": "580035",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Plain of Marathon"
+  },
+  "alcathous-acropolis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Acropolis of Alkathous (Megara)"
+  },
+  "parnes-mountain": {
+   "pleiades_id": "580059",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Mt. Parnes"
+  },
+  "ardettos-hill": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Ardettos Hill"
+  },
+  "agrae": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Agrai (riverside district)"
+  },
+  "kepoi-gardens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kepoi (the Gardens)"
+  },
+  "tripods-street": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Street of the Tripods"
+  },
+  "altar-of-mercy": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Eleos (Mercy)"
+  },
+  "gymnasium-of-ptolemy": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Gymnasium of Ptolemy"
+  },
+  "bouleuterion-of-five-hundred": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Bouleuterion of the Five Hundred"
+  },
+  "stoa-of-twelve-gods-painting": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Stoa of Twelve Gods (painting context)"
+  },
+  "sanctuary-mother-of-gods-metroon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Metroon / Sanctuary of the Mother of the Gods"
+  },
+  "sanctuary-aphrodite-ourania": {
+   "pleiades_id": "435244729",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Aphrodite Ourania"
+  },
+  "sanctuary-serapis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Sarapis"
+  },
+  "sanctuary-of-dioscuri-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Anakeion (Sanctuary of the Dioscuri)"
+  },
+  "altar-ilisian-muses": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of the Ilissian Muses"
+  },
+  "altar-zephyr": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Zephyr"
+  },
+  "altar-of-love": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Eros"
+  },
+  "altar-zeus-meilichius": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Zeus Meilichios (Kephisos crossing)"
+  },
+  "temple-olympian-zeus-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Olympieion (spelling variant)"
+  },
+  "sanctuary-apollo-delphinius-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Apollo Delphinios (Athens)"
+  },
+  "statue-pythian-apollo-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Statue of Apollo Pythios (Athens)"
+  },
+  "precinct-artemis-on-academy-road": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Precinct of Artemis (on Academy road)"
+  },
+  "sanctuary-of-dionysus-eleuthereus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Dionysos Eleuthereus"
+  },
+  "procession-preparation-building": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Procession-preparation building (Pompeion variant)"
+  },
+  "panathenaic-procession-ship": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Panathenaic procession ship-cart"
+  },
+  "sanctuary-demeter-kore": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Demeter and Kore (generic)"
+  },
+  "sanctuary-of-metaneira": {
+   "pleiades_id": "160459928",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Metaneira"
+  },
+  "basileia-of-crocon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Kingdom of Krokon (palace site)"
+  },
+  "palaistra-of-cercyon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Palaistra of Kerkyon"
+  },
+  "rheitoi-streams": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Rheitoi (Twin Streams)"
+  },
+  "skiron-torrent": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Skiron (winter torrent)"
+  },
+  "sanctuary-demeter-phalerum": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Demeter (Phaleron)"
+  },
+  "temple-athena-sciras": {
+   "pleiades_id": "397011004",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Athena Skiras"
+  },
+  "temple-zeus-phalerum": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Zeus (Phaleron)"
+  },
+  "temple-hera-phalerum": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Hera (Phaleron to Athens road)"
+  },
+  "phalerum-to-athens-road": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Phaleron\u2013Athens road"
+  },
+  "sanctuary-aphrodite-euploia-piraeus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Aphrodite Euploia (Piraeus)"
+  },
+  "temple-artemis-munychia": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Artemis Mounychia"
+  },
+  "altar-of-amphiaraion": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Great Altar of the Amphiareion"
+  },
+  "prytaneion-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Prytaneion of Megara"
+  },
+  "megara-agora": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Agora of Megara"
+  },
+  "townhall-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Council-hall / Aisymnion of Megara"
+  },
+  "aesymnium": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Aisymnion of Megara"
+  },
+  "hero-shrine-alcathous": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Hero-shrine of Alkathoos"
+  },
+  "hero-shrine-pandion-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Hero-shrine of Pandion (Megara)"
+  },
+  "sanctuary-apollo-prostaterius": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Apollo Prostaterios (Megara)"
+  },
+  "sanctuary-apollo-latous": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Apollo Lato\u00f6s"
+  },
+  "sanctuary-dionysus-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Dionysos (Megara)"
+  },
+  "temple-aphrodite-praxis-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Aphrodite Praxis (Megara)"
+  },
+  "sanctuary-tyche-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Tyche (Megara)"
+  },
+  "sanctuary-demeter-malophorus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Demeter Malophoros (Megara-Nisaia)"
+  },
+  "sanctuary-demeter-thesmophoros-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Demeter Thesmophoros (Megara)"
+  },
+  "temple-apollo-artemis-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Apollo and Artemis (Megara)"
+  },
+  "temple-muses-zeus-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Muses and Zeus (Megara)"
+  },
+  "temple-athena-alcathous-acropolis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Athena (Alkathoos acropolis)"
+  },
+  "temple-zeus-aphesius": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Zeus Aphesios"
+  },
+  "olympieum-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Olympieion of Megara"
+  },
+  "sanctuary-of-melampus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Melampous (near Aegosthena)"
+  },
+  "temple-of-isis-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Isis (Megara)"
+  },
+  "temple-of-ajax": {
+   "pleiades_id": "588883629",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Ajax (Salamis)"
+  },
+  "statue-of-ajax": {
+   "pleiades_id": "588883629",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Statue of Ajax (Salamis)"
+  },
+  "sanctuary-athena-aeantis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Athena Aiantis (Salamis)"
+  },
+  "sanctuary-athena-nike-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Sanctuary of Athena Nike (Megara)"
+  },
+  "theagenes-fountain": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Fountain of Theagenes (Megara)"
+  },
+  "sithnid-water": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Spring of the Sithnid Nymphs"
+  },
+  "straight-street-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Straight Street (Megara)"
+  },
+  "altar-of-achelous-megara": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Acheloos (Megara)"
+  },
+  "monument-of-nisus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Nisos"
+  },
+  "precinct-lakios": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Precinct of Lakios"
+  },
+  "scironian-road": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Skironian Road"
+  },
+  "eleusis-megara-road": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Eleusis\u2013Megara road"
+  },
+  "pagae-route": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Megara\u2013Pagae road"
+  },
+  "minoa-island": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Minoa (islet off Nisaia)"
+  },
+  "erenea-megaris": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Erenea (Megarid)"
+  },
+  "hilly-megaris-bordering-boeotia": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Megaris hill-country (Boeotia border)"
+  },
+  "molurian-rock": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Molourian Rock (Scironian cliffs)"
+  },
+  "tomb-anthemocritus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Anthemokritos"
+  },
+  "stele-molottus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Stele of Molottos"
+  },
+  "monument-theodorus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Theodoros"
+  },
+  "tomb-of-alope": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Alope"
+  },
+  "tomb-of-hyllus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Hyllos"
+  },
+  "tomb-of-hippolyte": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Hippolyte"
+  },
+  "tomb-of-megareus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Megareus"
+  },
+  "tomb-of-lelex": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Lelex"
+  },
+  "tomb-of-autonoe": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Autonoe"
+  },
+  "tomb-of-alcmena": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Alkmene"
+  },
+  "tomb-of-callipolis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Kallipolis"
+  },
+  "grave-of-orsippus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Grave of Orsippos"
+  },
+  "grave-of-coroebus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Grave of Koroibos"
+  },
+  "grave-of-ion": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Grave of Ion"
+  },
+  "grave-of-tereus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Grave of Tereus"
+  },
+  "monument-cranaus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Kranaos"
+  },
+  "monument-erysichthon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Erysichthon"
+  },
+  "monument-antiope": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Antiope"
+  },
+  "monument-molossus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Monument of Molossos"
+  },
+  "grave-of-athenians-at-marathon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Athenians' Grave at Marathon"
+  },
+  "grave-of-plataeans-and-slaves": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Plataeans' and Slaves' Grave at Marathon"
+  },
+  "tomb-of-pyrgo": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Pyrgo (Megara)"
+  },
+  "tomb-of-iphinoe": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Tomb of Iphinoe (Megara)"
+  },
+  "grave-of-astycratea": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Grave of Astykrateia (Megara)"
+  },
+  "grave-of-manto": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Grave of Manto (Megara)"
+  },
+  "shrine-of-ino-leucothea": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Shrine of Ino Leukothea (Megara)"
+  },
+  "statue-mnesimache": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Statue of Mnesimache (Rhamnous)"
+  },
+  "statue-boy-hair-offering": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Statue of boy offering hair (Rhamnous)"
+  },
+  "unknown-gods-altars": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altars of Unknown Gods (Phaleron)"
+  },
+  "heroes-altars": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altars of Heroes (Phaleron)"
+  },
+  "androgeos-altar": {
+   "pleiades_id": "756525877",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Androgeos"
+  },
+  "athens-piraeus-intermediate-urban-area": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Long Walls corridor (Athens\u2013Piraeus)"
+  },
+  "salamis-harbor": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Salamis harbor"
+  },
+  "megara-city-graves": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Graves in Megara city"
+  },
+  "graves-of-argives-against-thebes": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Graves of the Argives (of the Seven Against Thebes)"
+  },
+  "hearth-of-prodomeis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Hearth of the Prodomeis"
+  },
+  "temple-demeter-kore-iacchus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Demeter / Kore / Iakchos (Athens entry-side Sacred-Way temple)"
+  },
+  "temple-demeter-kore-iacchus-entry": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Entry-gate temple of Demeter / Kore / Iakchos"
+  },
+  "stoa-of-the-twelve-gods-painting": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Stoa with Twelve-Gods painting (spelling variant)"
+  },
+  "stoa-with-twelve-gods-painting": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Stoa with Twelve-Gods painting (spelling variant 2)"
+  },
+  "temple-athena-sounias": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Temple of Athena Sounias (Sounion)"
+  },
+  "altar-of-mercy-athens": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Altar of Eleos (Athens) \u2014 spelling variant"
+  },
+  "boeotia": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Boeotia"
+  },
+  "pentelikon-mountain": {
+   "pleiades_id": "580065",
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "stubs",
+   "name": "Mount Pentelikon"
+  },
+  "heracles": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Herakles"
+  },
+  "demeter": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Demeter"
+  },
+  "kore": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Kore / Persephone"
+  },
+  "leucothea": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Leukothea"
+  },
+  "palaemon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Palaimon"
+  },
+  "theseus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Theseus"
+  },
+  "alcathous": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Alkathous"
+  },
+  "nisus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Nisos"
+  },
+  "procrustes": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Prokroustes"
+  },
+  "skiron": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Skiron"
+  },
+  "theagenes": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Theagenes of Megara"
+  },
+  "miltiades": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Miltiades"
+  },
+  "orsippus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Orsippos of Megara"
+  },
+  "persian-landing-490-bce": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Persian landing, 490 BCE"
+  },
+  "persian-ascent-480-bce": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Persian ascent of Acropolis, 480 BCE"
+  },
+  "battle-of-marathon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Battle of Marathon"
+  },
+  "euippus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Euippos"
+  },
+  "ischepolis": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Ischepolis"
+  },
+  "tereus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Tereus"
+  },
+  "hyllus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Hyllos"
+  },
+  "ion": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Ion"
+  },
+  "kar": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Kar"
+  },
+  "lelex": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Lelex"
+  },
+  "megareus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Megareus"
+  },
+  "alcmena": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Alkmene"
+  },
+  "autonoe": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Autonoe"
+  },
+  "hippolyte": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Hippolyte"
+  },
+  "coroebus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Koroibos"
+  },
+  "manto": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Manto"
+  },
+  "astycratea": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Astykrateia"
+  },
+  "iphinoe": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Iphinoe"
+  },
+  "pyrgo": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Pyrgo"
+  },
+  "athena": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Athena"
+  },
+  "poseidon": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Poseidon"
+  },
+  "zeus-eleutherios": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Zeus Eleutherios"
+  },
+  "earth-great-goddess": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Ge / Gaia (Great Mother)"
+  },
+  "apollo-dionysodotus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Apollo Dionysodotos (Megarid epithet)"
+  },
+  "artemis-selasphoros": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Artemis Selasphoros"
+  },
+  "dionysus-anthios": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Dionysos Anthios"
+  },
+  "ismenid-nymphs": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Ismenid Nymphs"
+  },
+  "apollo-lyceius": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Apollo Lykeios"
+  },
+  "artemis-amarysia": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Artemis Amarysia"
+  },
+  "procrustes-killing-place": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Procrustes' inn (mythic)"
+  },
+  "phytalus-place": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Phytalos' reception of Demeter (site)"
+  },
+  "skiron-place": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Skiron's cliff (mythic)"
+  },
+  "heracles-zeus-apollo-healer": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Healing triad (Heracles / Zeus / Apollo-healer)"
+  },
+  "heroes-and-wives": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Heroes and their wives (Amphiareion altar-division)"
+  },
+  "hestia-hermes-amphiaraus-amphilochus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Hestia, Hermes, Amphiaraos, Amphilochos (altar-set)"
+  },
+  "aphrodite-panacea-iaso-hygeia-athena-healer": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Aphrodite, Panakeia, Iaso, Hygeia, Athena Paionia (altar-set)"
+  },
+  "nymphs-pan-achelous-cephisus": {
+   "pleiades_id": null,
+   "wikidata_qid": null,
+   "authority_coord": null,
+   "authority_distance_m": null,
+   "verified": false,
+   "source": "narrative",
+   "name": "Nymphs, Pan, Acheloos, Kephisos (altar-set)"
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+  "geraistos-sanctuary": [
+    24.539,
+    37.977,
+    "wikidata:Q16571362",
+    8706.0
+  ],
+  "kopai-settlement": [
+    23.166666,
+    38.5,
+    "wikidata:Q5168569",
+    8247.9
+  ],
+  "styra-polis": [
+    24.162178,
+    38.168917,
+    "osm:nominatim",
+    7241.1
+  ],
+  "corinth-polis": [
+    22.927222,
+    37.938611,
+    "wikidata:Q103011",
+    5374.4
+  ],
+  "sacred-way-attica": [
+    23.67435,
+    37.99423,
+    "wikidata:Q16737685",
+    4263.3
+  ],
+  "marathon-battlefield": [
+    23.978333,
+    38.118056,
+    "wikidata:Q31900",
+    2474.2
+  ],
+  "pagai-port": [
+    23.188278,
+    38.083472,
+    "wikidata:Q935675",
+    2351.2
+  ],
+  "nisaia-harbour": [
+    23.358056,
+    37.978889,
+    "wikidata:Q2537089",
+    2008.3
+  ],
+  "tanagra-polis": [
+    23.53655,
+    38.32738,
+    "wikidata:Q779310",
+    1411.0
+  ],
+  "akraiphia-ptoion": [
+    23.225441,
+    38.448329,
+    "wikidata:Q38280967",
+    1281.4
+  ],
+  "amarynthos-sanctuary": [
+    23.908675,
+    38.387206,
+    "osm:nominatim",
+    1226.6
+  ],
+  "aigosthena-fortress": [
+    23.228556,
+    38.147389,
+    "wikidata:Q2827860",
+    1067.7
+  ],
+  "athens-asty": [
+    23.728056,
+    37.984167,
+    "wikidata:Q1524",
+    964.9
+  ],
+  "haliartos-polis": [
+    23.086944,
+    38.377778,
+    "wikidata:Q359627",
+    963.3
+  ],
+  "piraeus-zea": [
+    23.6602,
+    37.9375,
+    "wikidata:Q15940472",
+    951.5
+  ],
+  "eretria-polis": [
+    23.8022,
+    38.40097,
+    "wikidata:Q320367",
+    915.5
+  ],
+  "orchomenos-boeotia": [
+    22.981,
+    38.493,
+    "wikidata:Q543895",
+    852.7
+  ],
+  "lechaion-harbour": [
+    22.886525,
+    37.932127,
+    "wikidata:Q57961021",
+    809.0
+  ],
+  "thespiai-polis": [
+    23.15,
+    38.303611,
+    "wikidata:Q12877906",
+    731.0
+  ],
+  "phyle-fortress": [
+    23.64121,
+    38.144015,
+    "wikidata:Q2089186",
+    578.7
+  ],
+  "gate-north": [
+    23.728715,
+    37.981068,
+    "osm:nominatim",
+    544.7
+  ],
+  "plataia-polis": [
+    23.27388,
+    38.22136,
+    "wikidata:Q742538",
+    535.5
+  ],
+  "gate-melitides": [
+    23.7158,
+    37.9665,
+    "wikidata:Q116334786",
+    445.1
+  ],
+  "lebadeia-trophonion": [
+    22.875,
+    38.4354,
+    "wikidata:Q11931280",
+    440.6
+  ],
+  "kenchreai-harbour": [
+    22.988611,
+    37.883333,
+    "wikidata:Q1738703",
+    425.5
+  ],
+  "thebes-polis": [
+    23.317778,
+    38.320833,
+    "wikidata:Q5760",
+    352.7
+  ],
+  "megara-polis": [
+    23.3423,
+    37.9949,
+    "wikidata:Q184864",
+    332.4
+  ],
+  "piraeus-mounichia": [
+    23.660194,
+    37.9375,
+    "wikidata:Q12880220",
+    326.0
+  ],
+  "rhamnous-sanctuary": [
+    24.0268,
+    38.2176,
+    "wikidata:Q94946184",
+    297.3
+  ],
+  "thorikos-theatre": [
+    24.05375,
+    37.738028,
+    "wikidata:Q46812956",
+    271.4
+  ],
+  "eleusis-asty": [
+    23.541498,
+    38.044135,
+    "wikidata:Q11918833",
+    271.2
+  ],
+  "rhamnous-theatre": [
+    24.02684,
+    38.21942,
+    "wikidata:Q1768553",
+    238.1
+  ]
+}

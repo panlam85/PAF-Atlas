@@ -1,0 +1,80 @@
+[
+  {
+    "feature_id": "themistoklean-wall-circuit",
+    "vertex_index": 4,
+    "status_from": "VERIFICATION_PENDING",
+    "status_to": "INTERPOLATED",
+    "evidence": [
+      "literature-consensus Piraeus Gate location (Round 3 memory)",
+      "Nominatim Ερυσίχθονος/Avanton Th97 @ 37.97464, 23.71623"
+    ],
+    "apply_coord_change": false
+  },
+  {
+    "feature_id": "gate-peiraic",
+    "status_from": "VERIFICATION_PENDING (confidence=medium)",
+    "status_to": "INTERPOLATED",
+    "evidence": [
+      "literature-consensus",
+      "Nominatim Avantōn Th97"
+    ],
+    "apply_coord_change": false
+  },
+  {
+    "feature_id": "gate-diomeian",
+    "status_from": "VERIFICATION_PENDING (confidence=low)",
+    "status_to": "INTERPOLATED",
+    "evidence": [
+      "literature-consensus east sector",
+      "Theocharaki V14 National Garden axis @ 37.97358, 23.73779"
+    ],
+    "apply_coord_change": false
+  },
+  {
+    "feature_id": "themistoklean-wall-circuit",
+    "vertex_index": 6,
+    "flag": "coord-revision-for-R7",
+    "current_coord": [23.7160, 37.9705],
+    "delta_note": "~300 m S of Theocharaki Th108–Th110 Erysichthonos/Poulopoulou run. Revision estimate ~[23.7170, 37.9725].",
+    "requires": "Fig 1 georef"
+  },
+  {
+    "feature_id": "themistoklean-wall-circuit",
+    "vertex_index": 7,
+    "flag": "coord-revision-for-R7",
+    "current_coord": [23.7180, 37.9695],
+    "delta_note": "~700 m W of Theocharaki Erechtheiou/Drakou Th89–Th93 saddle @ 23.72527–23.72610, 37.96526–37.96742. MAJOR discrepancy.",
+    "requires": "Fig 1 georef"
+  },
+  {
+    "feature_id": "themistoklean-wall-circuit",
+    "vertex_index": 12,
+    "flag": "coord-revision-for-R7",
+    "current_coord": [23.7315, 37.9700],
+    "delta_note": "~200 m N of Theocharaki V17 Ath. Diakou @ 37.96823, 23.73116",
+    "requires": "Fig 1 georef"
+  },
+  {
+    "feature_id": "themistoklean-wall-circuit",
+    "vertex_index": 14,
+    "flag": "coord-revision-for-R7",
+    "current_coord": [23.7360, 37.9740],
+    "delta_note": "~170 m W of Theocharaki V14 @ 37.97358, 23.73779",
+    "requires": "Fig 1 georef"
+  },
+  {
+    "feature_id": "themistoklean-wall-circuit",
+    "vertex_index": 17,
+    "flag": "coord-revision-for-R7",
+    "current_coord": [23.7320, 37.9810],
+    "delta_note": "Valerian-vs-Themistoklean course diverges here (Theocharaki §courses). Theocharaki V2 Kolokotroni @ 37.97728, 23.73358 is Valerian; direct comparison not safe without Fig 1.",
+    "requires": "Fig 1 georef"
+  },
+  {
+    "feature_id": "gate-itonian",
+    "flag": "coord-revision-for-R7",
+    "current_coord": [23.7315, 37.9700],
+    "delta_note": "~200 m drift from Theocharaki V17; traditional Itonian location on Phaleron road closer to ~23.7312, 37.9685",
+    "requires": "Fig 1 georef"
+  }
+]

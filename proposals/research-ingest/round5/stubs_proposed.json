@@ -1,0 +1,670 @@
+[
+  {
+    "id": "academy-of-plato",
+    "name": "Academy of Plato",
+    "name_grc": "Ἀκαδημία",
+    "kind": "gymnasium",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-29",
+      "paus-periegesis-1-30"
+    ],
+    "notes": "Gymnasium and grove NW of Athens; Paus. 1.29–1.30. Excavated site in modern Akadimia Platonos district. New source paus-periegesis-1-30 needed (R5.4)."
+  },
+  {
+    "id": "lyceum",
+    "name": "Lyceum",
+    "name_grc": "Λύκειον",
+    "kind": "gymnasium",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-19",
+      "strabo-9-1-24"
+    ],
+    "notes": "Gymnasium east of city, near Ilissos. Paus. 1.19.3. Site excavated Rigillis St. strabo-9-1-24 queued (R5.4)."
+  },
+  {
+    "id": "cynosarges",
+    "name": "Kynosarges",
+    "name_grc": "Κυνόσαργες",
+    "kind": "gymnasium",
+    "confidence": "high",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-19",
+      "hdt-5-63",
+      "hdt-6-116"
+    ],
+    "notes": "Gymnasium/sanctuary of Herakles SE of city beyond Ilissos. Paus. 1.19.3; Hdt. 5.63, 6.116. Exact location disputed (±300 m)."
+  },
+  {
+    "id": "bouleuterion",
+    "name": "Bouleuterion (New & Old)",
+    "name_grc": "Βουλευτήριον",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-3",
+      "ascsa-agora"
+    ],
+    "notes": "Agora west side; Old Bouleuterion c. 500 BCE, New Bouleuterion c. 415–406. Paus. 1.3.5."
+  },
+  {
+    "id": "tholos",
+    "name": "Tholos (Skias)",
+    "name_grc": "Θόλος",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-5",
+      "ascsa-agora"
+    ],
+    "notes": "Round building of the prytaneis, Agora west side, c. 470 BCE. Paus. 1.5.1. New source paus-periegesis-1-5 needed."
+  },
+  {
+    "id": "metroon",
+    "name": "Metroon (Mother of Gods)",
+    "name_grc": "Μητρῷον",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-3",
+      "ascsa-agora"
+    ],
+    "notes": "State archive + sanctuary of Mother of Gods, Agora west side. Paus. 1.3.5."
+  },
+  {
+    "id": "royal-stoa",
+    "name": "Stoa Basileios",
+    "name_grc": "Στοὰ Βασίλειος",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-3",
+      "ascsa-agora"
+    ],
+    "notes": "Royal Stoa, NW corner of Agora; seat of the archon basileus. Paus. 1.3.1."
+  },
+  {
+    "id": "eponymous-heroes",
+    "name": "Monument of the Eponymous Heroes",
+    "name_grc": "Ἐπώνυμοι",
+    "kind": "monument",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-5",
+      "ascsa-agora"
+    ],
+    "notes": "Statue-base monument, Agora W side, post-cleisthenic. Paus. 1.5.1. Shear 1970 Hesperia canonical."
+  },
+  {
+    "id": "stoa-poikile",
+    "name": "Stoa Poikile (Painted Stoa)",
+    "name_grc": "Στοὰ Ποικίλη",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-15",
+      "ascsa-agora"
+    ],
+    "notes": "Painted Stoa, N side of Agora. Paus. 1.15. New source paus-periegesis-1-15 needed (R5.4)."
+  },
+  {
+    "id": "altar-of-twelve-gods",
+    "name": "Altar of the Twelve Gods",
+    "name_grc": "Βωμὸς Δώδεκα Θεῶν",
+    "kind": "altar",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "thuc-6-54",
+      "hdt-6-108"
+    ],
+    "notes": "Central Agora altar, dedicated 522/1 BCE (Thuc. 6.54). Milestone for Athenian distances (Hdt. 6.108). thuc-6-54, hdt-6-108 queued."
+  },
+  {
+    "id": "temple-of-hephaestus",
+    "name": "Temple of Hephaestus (Hephaisteion)",
+    "name_grc": "Ἡφαιστεῖον",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-14",
+      "ascsa-agora"
+    ],
+    "notes": "Temple on Kolonos Agoraios, c. 460–415 BCE. Paus. 1.14.6 (ambiguous ref). paus-periegesis-1-14 queued."
+  },
+  {
+    "id": "prytaneum-athens",
+    "name": "Prytaneion (Athens)",
+    "name_grc": "Πρυτανεῖον",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-18",
+      "thuc-2-15"
+    ],
+    "notes": "Old prytaneion NE of Acropolis; hearth of the city. Paus. 1.18.3; Thuc. 2.15 (synoecism). Location probable (Schmalz 2006) but not pinned ±80 m. thuc-2-15 queued."
+  },
+  {
+    "id": "odeion-of-pericles",
+    "name": "Odeion of Pericles",
+    "name_grc": "Ὠιδεῖον",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-20",
+      "plut-pericles-13"
+    ],
+    "notes": "SE of theatre of Dionysos; built c. 443 BCE (Plut. Per. 13). paus-periegesis-1-20 already registered; plut-pericles-13 queued."
+  },
+  {
+    "id": "panathenaic-stadium",
+    "name": "Panathenaic Stadium",
+    "name_grc": "Παναθηναϊκὸν Στάδιον",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "notes": "Stadium SE of Ilissos; classical earthwork, marble rebuild Lykourgos c. 330 BCE, Herodes Atticus 140 CE."
+  },
+  {
+    "id": "monument-of-lysikrates",
+    "name": "Monument of Lysikrates",
+    "name_grc": "Μνημεῖον Λυσικράτους",
+    "kind": "monument",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-20"
+    ],
+    "notes": "Choregic monument, Tripods St., 334 BCE. Paus. 1.20.1 (implicit in Tripods-St. mention)."
+  },
+  {
+    "id": "monument-of-miltiades",
+    "name": "Monument of Miltiades (Marathon)",
+    "name_grc": "Μνῆμα Μιλτιάδου",
+    "kind": "monument",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-32",
+      "vanderpool-1966-marathon-monument"
+    ],
+    "notes": "Paus. 1.32.4. Marathon plain. Identification uncertain; Vanderpool 1966 discusses."
+  },
+  {
+    "id": "olympieion",
+    "name": "Olympieion (Temple of Olympian Zeus, Athens)",
+    "name_grc": "Ὀλυμπιεῖον",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-18",
+      "thuc-2-15"
+    ],
+    "notes": "Temple + sacred precinct SE of Acropolis, on Ilissos. Peisistratid foundation, completed Hadrian. Thuc. 2.15 (pre-synoecism sanctuary)."
+  },
+  {
+    "id": "temple-artemis-agrotera",
+    "name": "Temple of Artemis Agrotera",
+    "name_grc": "Ἀρτέμιδος Ἀγροτέρας",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-19",
+      "xen-hell-2-4-20"
+    ],
+    "notes": "Ionic temple on Ilissos near Panathenaic stadium. Paus. 1.19.6. xen-hell-2-4-20 queued."
+  },
+  {
+    "id": "temple-aphrodite-in-gardens",
+    "name": "Temple of Aphrodite in the Gardens",
+    "name_grc": "Ἀφροδίτη ἐν Κήποις",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "notes": "Paus. 1.19.2. Location disputed (Ilissos bank, Kepoi gardens)."
+  },
+  {
+    "id": "sanctuary-apollo-delphinius",
+    "name": "Sanctuary of Apollo Delphinios",
+    "name_grc": "Δελφίνιον",
+    "kind": "sanctuary",
+    "confidence": "high",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-19",
+      "plut-theseus-18"
+    ],
+    "notes": "SE of Olympieion, near Ilissos. Paus. 1.19.1. Law-court sanctuary. plut-theseus-18 queued."
+  },
+  {
+    "id": "sanctuary-dionysus-eleuthereus",
+    "name": "Sanctuary of Dionysos Eleuthereus",
+    "name_grc": "Διονύσου Ἐλευθερέως",
+    "kind": "sanctuary",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-20"
+    ],
+    "notes": "Acropolis S slope, adjacent to Theatre of Dionysos. Paus. 1.20.3."
+  },
+  {
+    "id": "parthenon",
+    "name": "Parthenon",
+    "name_grc": "Παρθενών",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-24"
+    ],
+    "notes": "Temple of Athena Parthenos, 447–432 BCE. Paus. 1.24. paus-periegesis-1-24 queued."
+  },
+  {
+    "id": "erechtheion",
+    "name": "Erechtheion",
+    "name_grc": "Ἐρέχθειον",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-26",
+      "paus-periegesis-1-27"
+    ],
+    "notes": "N Acropolis, 421–406 BCE. Paus. 1.26–27. paus-periegesis-1-26 queued."
+  },
+  {
+    "id": "temple-of-athena-polias",
+    "name": "Temple of Athena Polias",
+    "name_grc": "Ἀθηνᾶς Πολιάδος",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-27"
+    ],
+    "notes": "Within the Erechtheion complex, housing the ancient xoanon."
+  },
+  {
+    "id": "temple-athena-nike",
+    "name": "Temple of Athena Nike",
+    "name_grc": "Ἀθηνᾶς Νίκης",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-22"
+    ],
+    "notes": "Acropolis SW bastion, c. 420 BCE. Paus. 1.22.4. paus-periegesis-1-22 queued."
+  },
+  {
+    "id": "propylaia",
+    "name": "Propylaia",
+    "name_grc": "Προπύλαια",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-22"
+    ],
+    "notes": "Monumental gateway to Acropolis, 437–432 BCE. Paus. 1.22.4."
+  },
+  {
+    "id": "phlya",
+    "name": "Phlya (deme)",
+    "name_grc": "Φλύα",
+    "kind": "deme",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-31",
+      "hansen-nielsen-2004"
+    ],
+    "notes": "Inland Attic deme, prob. modern Chalandri area. Paus. 1.31. paus-periegesis-1-31 queued. hansen-nielsen-2004 already registered."
+  },
+  {
+    "id": "athmonia",
+    "name": "Athmonia (deme)",
+    "name_grc": "Ἀθμονία",
+    "kind": "deme",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-31",
+      "hansen-nielsen-2004"
+    ],
+    "notes": "Inland deme, prob. modern Marousi. Paus. 1.31."
+  },
+  {
+    "id": "lakiadai",
+    "name": "Lakiadai (deme)",
+    "name_grc": "Λακιάδαι",
+    "kind": "deme",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "notes": "Deme on Sacred Way between Kerameikos and Kephissos. Paus. 1.37."
+  },
+  {
+    "id": "lamptrae",
+    "name": "Lamptrai (deme)",
+    "name_grc": "Λαμπτραί",
+    "kind": "deme",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "hansen-nielsen-2004"
+    ],
+    "notes": "Coastal+inland Lamptrai, SW Mesogeia. Whitehead 1986 for deme administration."
+  },
+  {
+    "id": "myrrhinous",
+    "name": "Myrrhinous (deme)",
+    "name_grc": "Μυρρινοῦς",
+    "kind": "deme",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-31",
+      "hansen-nielsen-2004"
+    ],
+    "notes": "E Attica deme (modern Merenda). Paus. 1.31."
+  },
+  {
+    "id": "prasiae",
+    "name": "Prasiai (deme)",
+    "name_grc": "Πρασιαί",
+    "kind": "deme",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "E coast deme (modern Porto Raphti). Paus. 1.31."
+  },
+  {
+    "id": "potami",
+    "name": "Potamoi (deme)",
+    "name_grc": "Ποταμοί",
+    "kind": "deme",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "hansen-nielsen-2004"
+    ],
+    "notes": "E Attica, near Porto Raphti."
+  },
+  {
+    "id": "hymettus",
+    "name": "Hymettos",
+    "name_grc": "Ὑμηττός",
+    "kind": "mountain",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-32"
+    ],
+    "notes": "Mountain E of Athens. Paus. 1.32."
+  },
+  {
+    "id": "cithaeron",
+    "name": "Kithairon",
+    "name_grc": "Κιθαιρών",
+    "kind": "mountain",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-38",
+      "hdt-9-19"
+    ],
+    "notes": "Mountain forming Attica-Boeotia boundary. Paus. 1.38. hdt-9-19 queued."
+  },
+  {
+    "id": "poikilon",
+    "name": "Poikilon (Mt)",
+    "name_grc": "Ποικίλον ὄρος",
+    "kind": "mountain",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "notes": "Low ridge near Aigaleo, NW Athens. Paus. 1.37."
+  },
+  {
+    "id": "colias-promontory",
+    "name": "Colias Promontory",
+    "name_grc": "Κωλιάς",
+    "kind": "landscape",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "hdt-8-96"
+    ],
+    "notes": "Cape S of Phaleron. Paus. 1.1.5; Hdt. 8.96. hdt-8-96 queued."
+  },
+  {
+    "id": "colonus-hippius",
+    "name": "Kolonos Hippios",
+    "name_grc": "Κολωνὸς Ἵππιος",
+    "kind": "landscape",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-30",
+      "soph-oc"
+    ],
+    "notes": "Rise NW of Athens, sanctuary of Poseidon Hippios. Paus. 1.30.4; Soph. OC. soph-oc queued."
+  },
+  {
+    "id": "cephissus-athens",
+    "name": "Kephissos (Athenian)",
+    "name_grc": "Κηφισός",
+    "kind": "river",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-37",
+      "hydria-eridanos"
+    ],
+    "notes": "Main river of Athenian plain. Paus. 1.37 (crossed on Sacred Way)."
+  },
+  {
+    "id": "cephissus-eleusis",
+    "name": "Kephissos (Eleusinian)",
+    "name_grc": "Κηφισὸς Ἐλευσίνιος",
+    "kind": "river",
+    "confidence": "high",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-38"
+    ],
+    "notes": "River in Thriasian plain, distinct from Athenian Kephissos. Paus. 1.38."
+  },
+  {
+    "id": "phaleron",
+    "name": "Phaleron",
+    "name_grc": "Φάληρον",
+    "kind": "settlement",
+    "confidence": "high",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "hdt-5-63",
+      "thuc-1-107"
+    ],
+    "notes": "Old harbour of Athens before Themistokles, SE of Piraeus. Paus. 1.1.5. thuc-1-107 queued."
+  },
+  {
+    "id": "salamis-island",
+    "name": "Salamis (island)",
+    "name_grc": "Σαλαμίς",
+    "kind": "island",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-35",
+      "hdt-8-40"
+    ],
+    "notes": "Island opposite Piraeus. Paus. 1.35. hdt-8-40 queued."
+  },
+  {
+    "id": "psyttaleia",
+    "name": "Psyttaleia",
+    "name_grc": "Ψυττάλεια",
+    "kind": "island",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-36",
+      "aesch-persae-447"
+    ],
+    "notes": "Islet between Salamis and Piraeus. Paus. 1.36.2; Aesch. Pers. 447. Id. with Lipsokoutali probable (van der Veer). aesch-persae-447 queued."
+  },
+  {
+    "id": "patroclus-island",
+    "name": "Patroklos (island)",
+    "name_grc": "Πάτροκλος",
+    "kind": "island",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "notes": "Islet off Sounion, garrisoned 260s BCE (Paus. 1.1.1). Modern Gaidouronisi."
+  },
+  {
+    "id": "oropos",
+    "name": "Oropos (city)",
+    "name_grc": "Ὠρωπός",
+    "kind": "settlement",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-34",
+      "thuc-8-60"
+    ],
+    "notes": "Border town; classical harbour town 6 km from Amphiareion."
+  },
+  {
+    "id": "megara-asty",
+    "name": "Megara (asty)",
+    "name_grc": "Μέγαρα",
+    "kind": "settlement",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-39",
+      "paus-periegesis-1-40",
+      "paus-periegesis-1-41",
+      "paus-periegesis-1-42",
+      "paus-periegesis-1-43",
+      "thuc-1-103"
+    ],
+    "notes": "Main city of Megaris. Paus. 1.39–1.43."
+  },
+  {
+    "id": "nisaia",
+    "name": "Nisaia (port of Megara)",
+    "name_grc": "Νίσαια",
+    "kind": "settlement",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-44",
+      "thuc-4-66",
+      "thuc-4-68",
+      "thuc-4-118"
+    ],
+    "notes": "S port of Megara. Paus. 1.44.3; Thuc. 4.66–69."
+  },
+  {
+    "id": "pagae",
+    "name": "Pagai",
+    "name_grc": "Παγαί",
+    "kind": "settlement",
+    "confidence": "high",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-44",
+      "thuc-1-103",
+      "thuc-1-111"
+    ],
+    "notes": "N port of Megara on Corinthian Gulf. Paus. 1.44.4."
+  },
+  {
+    "id": "aegosthena",
+    "name": "Aigosthena",
+    "name_grc": "Αἰγόσθενα",
+    "kind": "fortress",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-44",
+      "xen-hell-5-4"
+    ],
+    "notes": "Megarid fortress on Corinthian Gulf, preserved 4th-c. walls."
+  },
+  {
+    "id": "eleutherae-boundary",
+    "name": "Eleutherai",
+    "name_grc": "Ἐλευθεραί",
+    "kind": "settlement",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-38"
+    ],
+    "notes": "Boundary deme/polis between Attica and Boeotia. (`eleutherai-fortress` is the fort feature; this is the settlement territory.) Flag for possible merge."
+  },
+  {
+    "id": "marathon-plain",
+    "name": "Plain of Marathon",
+    "name_grc": "Μαραθωνίου πεδίον",
+    "kind": "landscape",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-32",
+      "hdt-6-102",
+      "hdt-6-107"
+    ],
+    "notes": "Coastal plain NE Attica; 490 BCE battle site. hdt-6-102/107 queued."
+  },
+  {
+    "id": "alcathous-acropolis",
+    "name": "Acropolis of Alkathous (Megara)",
+    "name_grc": "Καρία",
+    "kind": "settlement",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "notes": "Larger of two Megarian acropoleis. Paus. 1.42."
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "heracles",
+    "name": "Herakles",
+    "name_grc": "Ἡρακλῆς",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-19",
+      "hdt-5-63"
+    ],
+    "notes": "Demigod; cult at Kynosarges."
+  },
+  {
+    "id": "demeter",
+    "name": "Demeter",
+    "name_grc": "Δημήτηρ",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-38"
+    ],
+    "notes": "Goddess; Eleusinian cult."
+  },
+  {
+    "id": "kore",
+    "name": "Kore / Persephone",
+    "name_grc": "Κόρη",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-38"
+    ],
+    "notes": "Eleusinian cult."
+  },
+  {
+    "id": "leucothea",
+    "name": "Leukothea",
+    "name_grc": "Λευκοθέα",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Sea-goddess; Megarid cult."
+  },
+  {
+    "id": "palaemon",
+    "name": "Palaimon",
+    "name_grc": "Παλαίμων",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Child-god; Megarid cult."
+  },
+  {
+    "id": "theseus",
+    "name": "Theseus",
+    "name_grc": "Θησεύς",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "plut-theseus-18"
+    ],
+    "notes": "Attic founder-hero."
+  },
+  {
+    "id": "alcathous",
+    "name": "Alkathous",
+    "name_grc": "Ἀλκάθοος",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41",
+      "paus-periegesis-1-42"
+    ],
+    "notes": "Founder-hero of Megara."
+  },
+  {
+    "id": "nisus",
+    "name": "Nisos",
+    "name_grc": "Νῖσος",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "notes": "Founder-hero of Nisaia."
+  },
+  {
+    "id": "procrustes",
+    "name": "Prokroustes",
+    "name_grc": "Προκρούστης",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-38",
+      "plut-theseus-11"
+    ],
+    "notes": "Bandit slain by Theseus."
+  },
+  {
+    "id": "skiron",
+    "name": "Skiron",
+    "name_grc": "Σκίρων",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-44",
+      "plut-theseus-10"
+    ],
+    "notes": "Bandit; Skironian road namesake."
+  },
+  {
+    "id": "theagenes",
+    "name": "Theagenes of Megara",
+    "name_grc": "Θεαγένης",
+    "kind": "historical_person",
+    "period": "Archaic",
+    "source_ids": [
+      "paus-periegesis-1-40",
+      "paus-periegesis-1-41",
+      "thuc-1-126"
+    ],
+    "notes": "Tyrant of Megara c.600 BCE; fountain-builder."
+  },
+  {
+    "id": "miltiades",
+    "name": "Miltiades",
+    "name_grc": "Μιλτιάδης",
+    "kind": "historical_person",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-32",
+      "hdt-6-103",
+      "hdt-6-136"
+    ],
+    "notes": "Athenian general, Marathon 490 BCE."
+  },
+  {
+    "id": "orsippus",
+    "name": "Orsippos of Megara",
+    "name_grc": "Ὄρσιππος",
+    "kind": "historical_person",
+    "period": "Archaic",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Megarian Olympic victor."
+  },
+  {
+    "id": "persian-landing-490-bce",
+    "name": "Persian landing, 490 BCE",
+    "kind": "event",
+    "period": "490_BCE",
+    "source_ids": [
+      "hdt-6-102",
+      "hdt-6-107"
+    ],
+    "notes": "Darius I expedition — disembarkation at Marathon bay."
+  },
+  {
+    "id": "persian-ascent-480-bce",
+    "name": "Persian ascent of Acropolis, 480 BCE",
+    "kind": "event",
+    "period": "480_BCE",
+    "source_ids": [
+      "hdt-8-52",
+      "hdt-8-53"
+    ],
+    "notes": "Xerxes sack of Athens."
+  },
+  {
+    "id": "battle-of-marathon",
+    "name": "Battle of Marathon",
+    "kind": "event",
+    "period": "490_BCE",
+    "source_ids": [
+      "hdt-6-103",
+      "hdt-6-117"
+    ],
+    "notes": "Battle itself (abstract); the battlefield geometry is `marathon-battlefield`."
+  },
+  {
+    "id": "euippus",
+    "name": "Euippos",
+    "name_grc": "Εὔιππος",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Megarian mythic prince."
+  },
+  {
+    "id": "ischepolis",
+    "name": "Ischepolis",
+    "name_grc": "Ἰσχέπολις",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Megarian mythic prince."
+  },
+  {
+    "id": "tereus",
+    "name": "Tereus",
+    "name_grc": "Τηρεύς",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Tomb at Megara."
+  },
+  {
+    "id": "hyllus",
+    "name": "Hyllos",
+    "name_grc": "Ὕλλος",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Son of Herakles; tomb at Megara."
+  },
+  {
+    "id": "ion",
+    "name": "Ion",
+    "name_grc": "Ἴων",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "Eponymous Ionian ancestor; grave at Potamoi."
+  },
+  {
+    "id": "kar",
+    "name": "Kar",
+    "name_grc": "Κάρ",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "notes": "Mythic Megarian king; tomb on Scironian road."
+  },
+  {
+    "id": "lelex",
+    "name": "Lelex",
+    "name_grc": "Λέλεξ",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Mythic Megarian king."
+  },
+  {
+    "id": "megareus",
+    "name": "Megareus",
+    "name_grc": "Μεγαρεύς",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Eponymous hero of Megara."
+  },
+  {
+    "id": "alcmena",
+    "name": "Alkmene",
+    "name_grc": "Ἀλκμήνη",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Mother of Herakles; tomb at Megara."
+  },
+  {
+    "id": "autonoe",
+    "name": "Autonoe",
+    "name_grc": "Αὐτονόη",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Tomb at Megara."
+  },
+  {
+    "id": "hippolyte",
+    "name": "Hippolyte",
+    "name_grc": "Ἱππολύτη",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "notes": "Amazon queen; tomb at Megara."
+  },
+  {
+    "id": "coroebus",
+    "name": "Koroibos",
+    "name_grc": "Κόροιβος",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "notes": "Megarian hero."
+  },
+  {
+    "id": "manto",
+    "name": "Manto",
+    "name_grc": "Μαντώ",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "notes": "Seeress; tomb at Megara."
+  },
+  {
+    "id": "astycratea",
+    "name": "Astykrateia",
+    "name_grc": "Ἀστυκράτεια",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "notes": "Megarian mythic woman."
+  },
+  {
+    "id": "iphinoe",
+    "name": "Iphinoe",
+    "name_grc": "Ἰφινόη",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "notes": "Mythic Megarian woman."
+  },
+  {
+    "id": "pyrgo",
+    "name": "Pyrgo",
+    "name_grc": "Πυργώ",
+    "kind": "hero",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "notes": "Mythic Megarian woman."
+  }
+]

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "athena",
+    "name": "Athena",
+    "name_grc": "Ἀθηνᾶ",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-24",
+      "hdt-8-40"
+    ],
+    "notes": "Patroness of Athens."
+  },
+  {
+    "id": "poseidon",
+    "name": "Poseidon",
+    "name_grc": "Ποσειδῶν",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "hdt-8-55"
+    ],
+    "notes": "Sea-god; major Attic cults at Sounion + Erechtheion contest with Athena."
+  },
+  {
+    "id": "zeus-eleutherios",
+    "name": "Zeus Eleutherios",
+    "name_grc": "Ζεὺς Ἐλευθέριος",
+    "kind": "deity_epithet",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-3"
+    ],
+    "notes": "Cult at Royal Stoa area after Plataia."
+  },
+  {
+    "id": "earth-great-goddess",
+    "name": "Ge / Gaia (Great Mother)",
+    "name_grc": "Γῆ μεγάλη",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-22"
+    ],
+    "notes": "Paus. 1.22.3 cult near Olympieion."
+  },
+  {
+    "id": "apollo-dionysodotus",
+    "name": "Apollo Dionysodotos (Megarid epithet)",
+    "name_grc": "Ἀπόλλων Διονυσόδοτος",
+    "kind": "deity_epithet",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "Paus. 1.31.4, deme Phlya."
+  },
+  {
+    "id": "artemis-selasphoros",
+    "name": "Artemis Selasphoros",
+    "name_grc": "Ἄρτεμις Σελασφόρος",
+    "kind": "deity_epithet",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "Paus. 1.31.4, deme Phlya."
+  },
+  {
+    "id": "dionysus-anthios",
+    "name": "Dionysos Anthios",
+    "name_grc": "Διόνυσος Ἄνθιος",
+    "kind": "deity_epithet",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "Paus. 1.31.4, deme Phlya."
+  },
+  {
+    "id": "ismenid-nymphs",
+    "name": "Ismenid Nymphs",
+    "name_grc": "Ἰσμηνίδες νύμφαι",
+    "kind": "deity",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "Paus. 1.31.4, deme Phlya."
+  },
+  {
+    "id": "apollo-lyceius",
+    "name": "Apollo Lykeios",
+    "name_grc": "Ἀπόλλων Λύκειος",
+    "kind": "deity_epithet",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "notes": "Cult at Lyceum gymnasium."
+  },
+  {
+    "id": "artemis-amarysia",
+    "name": "Artemis Amarysia",
+    "name_grc": "Ἄρτεμις Ἀμαρυσία",
+    "kind": "deity_epithet",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "notes": "Paus. 1.31.5."
+  },
+  {
+    "id": "procrustes-killing-place",
+    "name": "Procrustes' inn (mythic)",
+    "name_grc": "Προκρούστης",
+    "kind": "mythic_site",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-38"
+    ],
+    "notes": "Paus. 1.38.5 on Sacred Way. Landmark in Theseus cycle; no fixable geometry."
+  },
+  {
+    "id": "phytalus-place",
+    "name": "Phytalos' reception of Demeter (site)",
+    "name_grc": "Φύταλος",
+    "kind": "mythic_site",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "notes": "Paus. 1.37.2. Sacred Way Theseus-purification landmark; no fixable geometry."
+  },
+  {
+    "id": "skiron-place",
+    "name": "Skiron's cliff (mythic)",
+    "name_grc": "Σκίρων",
+    "kind": "mythic_site",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Megara-Corinth coast landmark in Theseus cycle; absorbed into scironian-road stub."
+  },
+  {
+    "id": "corinth",
+    "name": "Corinth",
+    "name_grc": "Κόρινθος",
+    "kind": "polis",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Neighbor polis at the Megara-Corinth boundary (Paus. 1.44.10). Out-of-atlas-scope geography; kept as narrative entity."
+  },
+  {
+    "id": "carystus",
+    "name": "Karystos (Euboea)",
+    "name_grc": "Κάρυστος",
+    "kind": "polis",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "hdt-8-112"
+    ],
+    "notes": "Euboean polis; reference in Paus 1.1 (destination of routes across Saronic)."
+  },
+  {
+    "id": "boeotia",
+    "name": "Boeotia (region)",
+    "name_grc": "Βοιωτία",
+    "kind": "region",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "notes": "Neighbor region; frames Paus. 1.44 'Megaris bordering Boeotia'."
+  },
+  {
+    "id": "tanagra",
+    "name": "Tanagra",
+    "name_grc": "Τάναγρα",
+    "kind": "polis",
+    "period": "Classical",
+    "source_ids": [
+      "thuc-1-107"
+    ],
+    "notes": "Boeotian polis; referenced in battle-of-Tanagra relations."
+  },
+  {
+    "id": "heracles-zeus-apollo-healer",
+    "name": "Healing triad (Heracles / Zeus / Apollo-healer)",
+    "name_grc": "Ἡρακλῆς · Ζεύς · Ἀπόλλων Παιών",
+    "kind": "deity_group",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-34"
+    ],
+    "notes": "Amphiareion altar-division (Paus. 1.34.3). See cultic_splits.json — Pafsa call is KEEP AS GROUP: the altar itself bundles these three as a cultic unit, not as separate altars."
+  },
+  {
+    "id": "heroes-and-wives",
+    "name": "Heroes and their wives (Amphiareion altar-division)",
+    "name_grc": "ἥρωες καὶ γυναῖκες",
+    "kind": "deity_group",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-34"
+    ],
+    "notes": "Amphiareion altar (Paus. 1.34.3). GROUP — generic phrasing, not a specific deity list."
+  },
+  {
+    "id": "hestia-hermes-amphiaraus-amphilochus",
+    "name": "Hestia, Hermes, Amphiaraos, Amphilochos (altar-set)",
+    "name_grc": "Ἑστία · Ἑρμῆς · Ἀμφιάραος · Ἀμφίλοχος",
+    "kind": "deity_group",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-34"
+    ],
+    "notes": "Amphiareion altar 2nd part (Paus. 1.34.3). GROUP — unit altar-assignment."
+  },
+  {
+    "id": "aphrodite-panacea-iaso-hygeia-athena-healer",
+    "name": "Aphrodite, Panakeia, Iaso, Hygeia, Athena Paionia (altar-set)",
+    "name_grc": "Ἀφροδίτη · Πανάκεια · Ἰασώ · Ὑγίεια · Ἀθηνᾶ Παιωνία",
+    "kind": "deity_group",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-34"
+    ],
+    "notes": "Amphiareion altar 3rd part (Paus. 1.34.3). GROUP — unit altar-assignment of healing deities."
+  },
+  {
+    "id": "nymphs-pan-achelous-cephisus",
+    "name": "Nymphs, Pan, Acheloos, Kephisos (altar-set)",
+    "name_grc": "νύμφαι · Πάν · Ἀχελῷος · Κηφισός",
+    "kind": "deity_group",
+    "period": "mythic",
+    "source_ids": [
+      "paus-periegesis-1-34"
+    ],
+    "notes": "Amphiareion altar 4th part (Paus. 1.34.3). GROUP — water+landscape deities."
+  }
+]

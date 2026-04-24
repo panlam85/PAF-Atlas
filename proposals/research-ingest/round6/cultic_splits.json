@@ -1,0 +1,55 @@
+{
+  "keep-as-group": [
+    {
+      "object_id": "heracles-zeus-apollo-healer",
+      "rationale": "Pausanias explicitly assigns these three to a single section of the Amphiareion great altar (Paus. 1.34.3). Splitting would destroy the cultic unity the inscription itself records. Resolve to NE 'heracles-zeus-apollo-healer' (deity_group)."
+    },
+    {
+      "object_id": "hestia-hermes-amphiaraus-amphilochus",
+      "rationale": "Same altar, section 2. Group."
+    },
+    {
+      "object_id": "aphrodite-panacea-iaso-hygeia-athena-healer",
+      "rationale": "Same altar, section 3. Group (healing sub-assembly). Notable that Paus. 1.34.3 bundles Hygeia with Aphrodite — defensible as a Pausanian cultic fact, even if later Asklepieia treat them as separable."
+    },
+    {
+      "object_id": "nymphs-pan-achelous-cephisus",
+      "rationale": "Same altar, section 4. Group (landscape/water cluster)."
+    },
+    {
+      "object_id": "heroes-and-wives",
+      "rationale": "Paus uses generic phrase 'heroes and their wives' — not splittable; deity_group NE absorbs it."
+    }
+  ],
+  "drop": [],
+  "already-singleton": [
+    {
+      "object_id": "apollo-lyceius",
+      "resolves_to": "apollo-lyceius (NE)"
+    },
+    {
+      "object_id": "artemis-amarysia",
+      "resolves_to": "artemis-amarysia (NE)"
+    },
+    {
+      "object_id": "altar-of-amphiaraion",
+      "resolves_to": "altar-of-amphiaraion (stub)"
+    },
+    {
+      "object_id": "rheiti-streams",
+      "resolves_to": "rheitoi-streams (stub)"
+    },
+    {
+      "object_id": "molurian-rock",
+      "resolves_to": "molurian-rock (stub)"
+    },
+    {
+      "object_id": "tripods-road",
+      "resolves_to": "tripods-street (stub)"
+    },
+    {
+      "object_id": "tripod-temples",
+      "resolves_to": "tripods-street (stub; conflated — choragic monuments rather than separate temples)"
+    }
+  ]
+}

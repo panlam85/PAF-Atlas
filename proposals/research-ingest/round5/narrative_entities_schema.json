@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://periklean-athens.local/schema/narrative_entity.json",
+  "title": "Attica Narrative Entity (deity / hero / event / historical person)",
+  "description": "Lightweight schema for entities referenced by relations.json that are NOT loci (no geometry). Use when an entity is a cultic dedicand, mythic figure, historical agent, or named event; NOT when it is a place that could eventually be drawn.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name_grc": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "deity",
+        "hero",
+        "event",
+        "abstract",
+        "historical_person"
+      ]
+    },
+    "period": {
+      "type": "string",
+      "description": "Free-text period label (Archaic, Classical, mythic, 490_BCE, etc.)"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
