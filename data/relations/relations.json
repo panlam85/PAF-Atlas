@@ -1021,7 +1021,7 @@
   },
   {
     "id": "pentelikon-has-quarries",
-    "subject_id": "pentelikon-quarries",
+    "subject_id": "pentelikon-mountain",
     "predicate": "contains",
     "object_id": "pentelikon-quarries",
     "pausanias_ref": "1.32.1",
@@ -1031,10 +1031,7 @@
     ],
     "geometry_status": "polygon_needed",
     "note": "Topographic/economic layer relevant to classical building stone.",
-    "provenance_phase": "2c",
-    "_unresolved": [
-      "pentelikon"
-    ]
+    "provenance_phase": "2c"
   },
   {
     "id": "marathon-equal-distance-athens-carystus-s1",

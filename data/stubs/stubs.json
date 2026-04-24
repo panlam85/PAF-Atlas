@@ -2273,5 +2273,25 @@
     "source_ids": [
       "paus-periegesis-1-44"
     ]
+  },
+  {
+    "id": "pentelikon-mountain",
+    "name": "Mount Pentelikon",
+    "name_grc": "Πεντελικόν",
+    "kind": "mountain",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-32"
+    ],
+    "region": "Attica",
+    "part_of": null,
+    "period": "Classical",
+    "coords": [
+      23.88,
+      38.095
+    ],
+    "precision_m": 300,
+    "notes": "Mountain N of Athens, Attic range sourcing Pentelic marble. Paus. 1.32.1 lists it with Parnes and Hymettos as the three great Attic peaks ('Πεντελῆσι'). Summit 1109 m. The quarry feature `pentelikon-quarries` lies on the N slope; this stub refers to the mountain proper, not the quarry zone."
   }
 ]
