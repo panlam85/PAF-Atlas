@@ -1,27 +1,5 @@
 [
   {
-    "id": "dipylon-gate",
-    "name": "Dipylon Gate",
-    "kind": "gate",
-    "confidence": "high",
-    "evidence_level": "identified",
-    "source_ids": ["mincult-kerameikos", "paus-periegesis-1-2", "kerameikos-general"],
-    "region": "athens-asty",
-    "part_of": "themistoklean-wall-circuit",
-    "period": "Classical"
-  },
-  {
-    "id": "sacred-gate",
-    "name": "Sacred Gate",
-    "kind": "gate",
-    "confidence": "high",
-    "evidence_level": "identified",
-    "source_ids": ["mincult-kerameikos", "kerameikos-general", "sacred-gate-summary"],
-    "region": "athens-asty",
-    "part_of": "themistoklean-wall-circuit",
-    "period": "Classical"
-  },
-  {
     "id": "pompeion",
     "name": "Pompeion",
     "kind": "building",

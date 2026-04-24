@@ -19,7 +19,7 @@
   },
   {
     "id": "themistoclean-wall-divides-kerameikos",
-    "subject_id": "themistoclean-wall",
+    "subject_id": "themistoklean-wall-circuit",
     "predicate": "divides",
     "object_id": "kerameikos",
     "period": "Classical",
@@ -197,7 +197,7 @@
     "id": "inner-kerameikos-inside-wall",
     "subject_id": "inner-kerameikos",
     "predicate": "inside",
-    "object_id": "themistoclean-wall",
+    "object_id": "themistoklean-wall-circuit",
     "period": "Classical",
     "confidence": "high",
     "source_ids": [
@@ -214,7 +214,7 @@
     "id": "outer-kerameikos-outside-wall",
     "subject_id": "outer-kerameikos",
     "predicate": "outside",
-    "object_id": "themistoclean-wall",
+    "object_id": "themistoklean-wall-circuit",
     "period": "Classical",
     "confidence": "high",
     "source_ids": [

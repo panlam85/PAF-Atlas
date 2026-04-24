@@ -27,79 +27,299 @@
     {
       "type": "Feature",
       "properties": {
-        "name": "Themistoklean wall (western and northwestern sector, schematic)",
+        "id": "themistoklean-wall-circuit",
+        "name": "Themistoklean city wall (asty circuit, preliminary reconstruction)",
         "kind": "wall",
-        "confidence": "low",
-        "provenance": "generalized from Theocharaki 2011 map plus textual description; working topographic guide, not trench-level line",
-        "wall_phase": "Themistoklean / western-northwestern sector",
-        "precision_note": "Schematic working line derived from published archaeological reconstruction, not trench-accurate in every segment.",
-        "id": "themistoklean-wall-western-and-northwestern-sector-schematic",
-        "source_ids": [
-          "theocharaki-2011"
-        ],
+        "wall_phase": "Themistoklean_479_BCE",
         "period": "Periklean_5C_BCE",
-        "evidence_level": "attested"
+        "confidence": "medium",
+        "evidence_level": "located",
+        "precision_note": "Preliminary polyline. Anchored on excavated points at Dipylon / Sacred Gate / Kerameikos (±25 m). Interstitial vertices are literature-derived interpolations pending direct extraction from Theocharaki 2011 GIS data and QGIS rubber-sheet of Goette Fig 2. East sector vertices carry ±500 m bands per Theocharaki's own uncertainty statement.",
+        "provenance": "Preliminary: vertex scaffold derived from published gate-position consensus; authoritative geometry pending Theocharaki 2011 PDF text extraction and QGIS digitizing session.",
+        "source_ids": [
+          "theocharaki-2011",
+          "theocharaki-costaki-2022",
+          "goette-2012"
+        ],
+        "region": "urban_Athens",
+        "vertex_status": [
+          "ANCHOR",
+          "INTERPOLATED",
+          "ANCHOR",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "INTERPOLATED",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "VERIFICATION_PENDING",
+          "INTERPOLATED",
+          "ANCHOR"
+        ]
       },
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            23.7194,
-            37.97885
-          ],
-          [
-            23.7199,
-            37.97815
-          ],
-          [
-            23.7192,
-            37.9777
-          ],
-          [
-            23.7182,
-            37.977
-          ],
-          [
-            23.7178,
-            37.9761
-          ],
-          [
-            23.7176,
-            37.9749
-          ],
-          [
-            23.7174,
-            37.9739
-          ],
-          [
-            23.7178,
-            37.9728
-          ],
-          [
-            23.7182,
-            37.9718
-          ],
-          [
-            23.719,
-            37.9709
-          ],
-          [
-            23.7206,
-            37.9705
-          ],
-          [
-            23.7221,
-            37.97055
-          ],
-          [
-            23.7238,
-            37.971
-          ],
-          [
-            23.7246,
-            37.97155
-          ]
+          [23.7188, 37.9781],
+          [23.7184, 37.9780],
+          [23.7183, 37.9779],
+          [23.7170, 37.9760],
+          [23.7155, 37.9740],
+          [23.7145, 37.9720],
+          [23.7160, 37.9705],
+          [23.7180, 37.9695],
+          [23.7210, 37.9680],
+          [23.7240, 37.9680],
+          [23.7270, 37.9685],
+          [23.7290, 37.9695],
+          [23.7315, 37.9700],
+          [23.7340, 37.9715],
+          [23.7360, 37.9740],
+          [23.7355, 37.9765],
+          [23.7345, 37.9790],
+          [23.7320, 37.9810],
+          [23.7280, 37.9820],
+          [23.7250, 37.9815],
+          [23.7225, 37.9810],
+          [23.7210, 37.9800],
+          [23.7198, 37.9789],
+          [23.7188, 37.9781]
         ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dipylon-gate",
+        "name": "Dipylon Gate",
+        "kind": "gate",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mincult-kerameikos",
+          "paus-periegesis-1-2",
+          "kerameikos-general"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Double gate (Dipylon = two gates). Excavated in Kerameikos. ±25 m. Anchor vertex V01/V25 of wall circuit."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7188, 37.9781]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sacred-gate",
+        "name": "Sacred Gate",
+        "kind": "gate",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "mincult-kerameikos",
+          "kerameikos-general",
+          "sacred-gate-summary"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Hiera Pyle. Excavated in Kerameikos. ±25 m. Anchor vertex V03 of wall circuit."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7183, 37.9779]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-peiraic",
+        "name": "Piraeus Gate",
+        "kind": "gate",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Peiraic Gate on Piraeus road, NW slope of Pnyx. ±200 m. VERIFICATION_PENDING — literature consensus only."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7155, 37.9740]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-melitides",
+        "name": "Melitides Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Melitides Gate south of Pnyx. Location disputed in literature. ±300 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7160, 37.9705]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-hippades",
+        "name": "Knights Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Hippades Gate, south sector. Location conjectural. ±400 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7270, 37.9685]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-itonian",
+        "name": "Itonian Gate",
+        "kind": "gate",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Itonian Gate, SE corner toward Phaleron road. ±250 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7315, 37.9700]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-diomeian",
+        "name": "Diomeian Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Diomeian Gate, east sector toward Kynosarges/Diomeia deme. ±500 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7360, 37.9740]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-diocharous",
+        "name": "Diochares Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Diocharous Gate, NE toward Lyceum. ±500 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7345, 37.9790]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-acharnian",
+        "name": "Acharnian Gate",
+        "kind": "gate",
+        "confidence": "medium",
+        "evidence_level": "located",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "Acharnian Gate, north, main N artery toward Acharnai. ±250 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7280, 37.9820]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gate-north",
+        "name": "North Gate",
+        "kind": "gate",
+        "confidence": "low",
+        "evidence_level": "attested",
+        "source_ids": [
+          "theocharaki-2011",
+          "mincult-kerameikos"
+        ],
+        "region": "urban_Athens",
+        "part_of": "themistoklean-wall-circuit",
+        "period": "Classical",
+        "notes": "North Gate (Plataean Gate, conjectural). Canonical-set status debated. ±400 m. VERIFICATION_PENDING."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7225, 37.9810]
       }
     },
     {
