@@ -1228,26 +1228,6 @@
     "predicate_detail": "{subject} on route, before {object}"
   },
   {
-    "id": "rheiti-boundary-eleusis-athens",
-    "subject_id": "rheitoi-streams",
-    "predicate": "between",
-    "object_id": "eleusinian-land|athenian-land",
-    "pausanias_ref": "1.38.1",
-    "confidence": "high",
-    "source_ids": [
-      "paus-topostext-book1"
-    ],
-    "note": "Critical hydrology/border relation near Eleusis.",
-    "provenance_phase": "2b",
-    "geometry_status_cluster": "Sacred Way / Eleusis / Rheiti",
-    "_unresolved": [
-      "rheiti-streams",
-      "eleusinian-land",
-      "athenian-land"
-    ],
-    "predicate_detail": "{subject} on boundary between {object}"
-  },
-  {
     "id": "pentelikon-parnes-hymettus-attic-mountains-s1",
     "subject_id": "attica-generally",
     "predicate": "contains",
@@ -1326,10 +1306,31 @@
     ]
   },
   {
-    "id": "marathon-equal-distance-athens-carystus",
+    "id": "marathon-equal-distance-athens-carystus-s1",
     "subject_id": "marathon-battlefield",
     "predicate": "between",
-    "object_id": "athens-asty|carystus",
+    "object_id": "athens-asty",
+    "pausanias_ref": "1.32.2",
+    "confidence": "medium",
+    "source_ids": [
+      "paus-periegesis-1-32"
+    ],
+    "geometry_status": "gazetteer_point",
+    "note": "Use as route/topographic statement, not literal GIS measurement unless checked.",
+    "provenance_phase": "2c",
+    "_unresolved": [
+      "marathon",
+      "athens",
+      "carystus"
+    ],
+    "predicate_detail": "{subject} equidistant from {object}",
+    "implementation_note": "split from marathon-equal-distance-athens-carystus"
+  },
+  {
+    "id": "marathon-equal-distance-athens-carystus-s2",
+    "subject_id": "marathon-battlefield",
+    "predicate": "between",
+    "object_id": "carystus",
     "pausanias_ref": "1.32.2",
     "confidence": "medium",
     "source_ids": [
@@ -2716,8 +2717,28 @@
     "predicate_detail": "{subject} on top of {object}"
   },
   {
-    "id": "athena-nike-and-athena-aeantis-on-alcathous-acropolis",
-    "subject_id": "sanctuary-athena-nike-megara|sanctuary-athena-aeantis",
+    "id": "athena-nike-and-athena-aeantis-on-alcathous-acropolis-s1",
+    "subject_id": "sanctuary-athena-nike-megara",
+    "predicate": "located_in",
+    "object_id": "acropolis-centre",
+    "pausanias_ref": "1.42.4",
+    "confidence": "high",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "geometry_status": "missing",
+    "note": "Additional Athena sanctuaries on same acropolis.",
+    "provenance_phase": "2e",
+    "_unresolved": [
+      "sanctuary-athena-nike-megara|sanctuary-athena-aeantis",
+      "alcathous-acropolis"
+    ],
+    "predicate_detail": "{subject} located on {object}",
+    "implementation_note": "split from athena-nike-and-athena-aeantis-on-alcathous-acropolis"
+  },
+  {
+    "id": "athena-nike-and-athena-aeantis-on-alcathous-acropolis-s2",
+    "subject_id": "sanctuary-athena-aeantis",
     "predicate": "located_in",
     "object_id": "acropolis-centre",
     "pausanias_ref": "1.42.4",
@@ -2851,10 +2872,30 @@
     ]
   },
   {
-    "id": "aesymnium-between-city-graves-and-alcathous-shrine",
+    "id": "aesymnium-between-city-graves-and-alcathous-shrine-s1",
     "subject_id": "aesymnium",
     "predicate": "between",
-    "object_id": "megara-city-graves|hero-shrine-alcathous",
+    "object_id": "megara-city-graves",
+    "pausanias_ref": "1.43.3-1.43.4",
+    "confidence": "high",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "geometry_status": "missing",
+    "note": "Aesymnium was also tomb/council-chamber; relation uses Pausanias sequence.",
+    "provenance_phase": "2e",
+    "_unresolved": [
+      "aesymnium",
+      "megara-city-graves",
+      "hero-shrine-alcathous"
+    ],
+    "implementation_note": "split from aesymnium-between-city-graves-and-alcathous-shrine"
+  },
+  {
+    "id": "aesymnium-between-city-graves-and-alcathous-shrine-s2",
+    "subject_id": "aesymnium",
+    "predicate": "between",
+    "object_id": "hero-shrine-alcathous",
     "pausanias_ref": "1.43.3-1.43.4",
     "confidence": "high",
     "source_ids": [
@@ -2870,10 +2911,30 @@
     ]
   },
   {
-    "id": "pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine",
+    "id": "pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine-s1",
     "subject_id": "tomb-of-pyrgo|tomb-of-iphinoe",
     "predicate": "between",
-    "object_id": "aesymnium|hero-shrine-alcathous",
+    "object_id": "aesymnium",
+    "pausanias_ref": "1.43.4",
+    "confidence": "high",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "geometry_status": "missing",
+    "note": "Explicit between relation.",
+    "provenance_phase": "2e",
+    "_unresolved": [
+      "tomb-of-pyrgo|tomb-of-iphinoe",
+      "aesymnium",
+      "hero-shrine-alcathous"
+    ],
+    "implementation_note": "split from pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine"
+  },
+  {
+    "id": "pyrgo-iphinoe-tombs-between-aesymnium-and-alcathous-shrine-s2",
+    "subject_id": "tomb-of-pyrgo|tomb-of-iphinoe",
+    "predicate": "between",
+    "object_id": "hero-shrine-alcathous",
     "pausanias_ref": "1.43.4",
     "confidence": "high",
     "source_ids": [
@@ -2889,8 +2950,28 @@
     ]
   },
   {
-    "id": "astycratea-manto-graves-beside-dionysus-entrance",
-    "subject_id": "grave-of-astycratea|grave-of-manto",
+    "id": "astycratea-manto-graves-beside-dionysus-entrance-s1",
+    "subject_id": "grave-of-astycratea",
+    "predicate": "adjacent_to",
+    "object_id": "sanctuary-dionysus-megara",
+    "pausanias_ref": "1.43.5",
+    "confidence": "high",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "geometry_status": "missing",
+    "note": "Excellent micro-topological relation.",
+    "provenance_phase": "2e",
+    "_unresolved": [
+      "grave-of-astycratea|grave-of-manto",
+      "sanctuary-dionysus-megara"
+    ],
+    "predicate_detail": "{subject} beside entrance to {object}",
+    "implementation_note": "split from astycratea-manto-graves-beside-dionysus-entrance"
+  },
+  {
+    "id": "astycratea-manto-graves-beside-dionysus-entrance-s2",
+    "subject_id": "grave-of-manto",
     "predicate": "adjacent_to",
     "object_id": "sanctuary-dionysus-megara",
     "pausanias_ref": "1.43.5",
@@ -3113,8 +3194,27 @@
     ]
   },
   {
-    "id": "pagae-and-aegosthena-in-hilly-megaris-bordering-boeotia",
-    "subject_id": "pagae|aegosthena",
+    "id": "pagae-and-aegosthena-in-hilly-megaris-bordering-boeotia-s1",
+    "subject_id": "pagae",
+    "predicate": "located_in",
+    "object_id": "hilly-megaris-bordering-boeotia",
+    "pausanias_ref": "1.44.4",
+    "confidence": "high",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "geometry_status": "polygon_needed",
+    "note": "Regional topography.",
+    "provenance_phase": "2e",
+    "_unresolved": [
+      "pagae|aegosthena",
+      "hilly-megaris-bordering-boeotia"
+    ],
+    "implementation_note": "split from pagae-and-aegosthena-in-hilly-megaris-bordering-boeotia"
+  },
+  {
+    "id": "pagae-and-aegosthena-in-hilly-megaris-bordering-boeotia-s2",
+    "subject_id": "aegosthena",
     "predicate": "located_in",
     "object_id": "hilly-megaris-bordering-boeotia",
     "pausanias_ref": "1.44.4",
