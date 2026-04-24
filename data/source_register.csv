@@ -1,6 +1,7 @@
 source_id,source_name,citation,url,type,notes
 acropolisathens-org,Acropolis Athens overview,Acropolis Athens website,https://acropolisathens.org/,web,Cross-check Acropolis and south slope relation. | license=check terms
 acropolisofathens-facts,AcropolisofAthens facts,Acropolis of Athens facts and site layout,https://www.acropolisofathens.gr/facts-info/facts,web,Cross-check Propylaea/Athena Nike construction and layout. | license=check terms
+aesch-persae-447,Aeschylus Persae 447,"Aeschylus, Persae 447",,ancient_text,Psyttaleia in the Persae. Perseus URN TBD.
 agora-ancient-greece-org,Ancient-Greece.org Agora overview,Agora of Athens Archaeological Site,https://ancient-greece.org/archaeology/agora/,web,Secondary overview for Agora monument placement. | license=check terms
 alcock-2002,Alcock 2002 Archaeologies of the Greek Past,"Alcock, S.E. (2002). Archaeologies of the Greek Past. Cambridge UP.",https://books.google.com/books?id=c5rx9yXv674C,book,
 alexander-2006,Alexander 2006 Ancient City of Athens,"Alexander, C.J. (2006). The Ancient City of Athens.",https://www.jstor.org/stable/25068317,journal,
@@ -17,6 +18,20 @@ efada-tomb-of-kar,EFADA Tomb of Kar / Scironian Odos,"Ephorate of Antiquities of
 ekroth-2003-iphigeneia,Ekroth 2003 Inventing Iphigeneia,"Ekroth, G. (2003). Inventing Iphigeneia? On Euripides and the Cultic Construction of Brauron. Kernos 16:59-118.",https://doi.org/10.4000/kernos.811,journal,
 goette-2000-sounion-deme,Goette 2000 Ho axiologos demos Sounion,"Goette, H. R. (2000). Ho axiologos demos Sounion: Landeskundliche Studien in Südost-Attika. Rahden: Leidorf.",,book,
 goette-2012,Goette 2012 Archaeological Guide,"Goette, H.R. (2012). Athens, Attica and the Megarid: An Archaeological Guide. Routledge.",https://api.taylorfrancis.com/content/books/mono/download?identifierName=doi&identifierValue=10.4324/9780203458815&type=googlepdf,book,
+hansen-nielsen-2004,Hansen & Nielsen 2004 Inventory,"Hansen, M.H. & Nielsen, T.H. (2004). An Inventory of Archaic and Classical Poleis. Oxford UP.",,reference,Standard poleis inventory. DOI not issued; ISBN 9780198140993.
+hdt-5-63,Herodotos 5.63,"Herodotos, Histories 5.63",,ancient_text,Kynosarges; Peisistratids. Perseus URN TBD.
+hdt-6-102,Herodotos 6.102,"Herodotos, Histories 6.102",,ancient_text,Persian landing at Marathon. Perseus URN TBD.
+hdt-6-103,Herodotos 6.103,"Herodotos, Histories 6.103",,ancient_text,Miltiades. Perseus URN TBD.
+hdt-6-107,Herodotos 6.107,"Herodotos, Histories 6.107",,ancient_text,Hippias at Marathon. Perseus URN TBD.
+hdt-6-108,Herodotos 6.108,"Herodotos, Histories 6.108",,ancient_text,Altar of Twelve Gods as distance milestone. Perseus URN TBD.
+hdt-6-116,Herodotos 6.116,"Herodotos, Histories 6.116",,ancient_text,Kynosarges post-Marathon. Perseus URN TBD.
+hdt-6-117,Herodotos 6.117,"Herodotos, Histories 6.117",,ancient_text,Marathon dead count. Perseus URN TBD.
+hdt-6-136,Herodotos 6.136,"Herodotos, Histories 6.136",,ancient_text,Miltiades trial. Perseus URN TBD.
+hdt-8-40,Herodotos 8.40,"Herodotos, Histories 8.40",,ancient_text,Greek fleet at Salamis. Perseus URN TBD.
+hdt-8-52,Herodotos 8.52,"Herodotos, Histories 8.52",,ancient_text,Persians on Acropolis. Perseus URN TBD.
+hdt-8-53,Herodotos 8.53,"Herodotos, Histories 8.53",,ancient_text,Persian ascent. Perseus URN TBD.
+hdt-8-96,Herodotos 8.96,"Herodotos, Histories 8.96",,ancient_text,Colias promontory; Salamis aftermath. Perseus URN TBD.
+hdt-9-19,Herodotos 9.19,"Herodotos, Histories 9.19",,ancient_text,Greeks cross Kithairon. Perseus URN TBD.
 hydria-eridanos,Hydria Eridanos,"Hydria Virtual Museum, Eridanos River",https://hydriaproject.info/en/case-studies/the-river-eridanos-of-ancient-athens/setting,web,"Hydrology summary: Kifissos, Ilissos, Eridanos. | license=check terms"
 iep-cynosarges,Internet Encyclopedia of Philosophy: Cynosarges,"IEP, Cynosarges",https://iep.utm.edu/cynosarg/,web,Cross-checks Cynosarges south bank of Ilissos and near city wall. | license=check terms
 iep-lyceum,Internet Encyclopedia of Philosophy: Lyceum,"IEP, The Lyceum",https://iep.utm.edu/page/lyceum/,web,"Cross-checks Lyceum location outside/east of walls, Ilissos boundary. | license=check terms"
@@ -40,15 +55,22 @@ nevett-2011,Nevett 2011 Female Topography,"Nevett, L.C. (2011). Towards a Female
 ober-1985-fortress-attica,Ober 1985 Fortress Attica,"Ober, J. (1985). Fortress Attica: Defense of the Athenian Land Frontier 404-322 BC. Leiden: Brill.",https://doi.org/10.1163/9789004296534,book,
 papadimitriou-1963-brauron,Papadimitriou 1963 Sanctuary of Artemis at Brauron,"Papadimitriou, J. (1963). The Sanctuary of Artemis at Brauron. Scientific American 208(6):110-120.",,journal,
 paus-periegesis-1-1,Pausanias Book 1 Chapter 1,"Pausanias, Description of Greece 1.1, Periegesis",https://www.periegesis.org/en/reports.php?reportid=1,web,"Sounion, Laurium, Piraeus, Munychia, Phalerum, Colias. | license=public domain translation / site terms"
+paus-periegesis-1-14,Pausanias Book 1 Chapter 14,"Pausanias, Description of Greece 1.14",https://www.periegesis.org/en/reports.php?reportid=14,ancient_text,Hephaisteion; Agora SW.
+paus-periegesis-1-15,Pausanias Book 1 Chapter 15,"Pausanias, Description of Greece 1.15",https://www.periegesis.org/en/reports.php?reportid=15,ancient_text,Stoa Poikile paintings.
 paus-periegesis-1-17,Pausanias Book 1 Chapter 17,"Pausanias, Description of Greece 1.17, Periegesis",https://www.periegesis.org/en/reports.php?reportid=17,web,Agora altars and Ptolemy gymnasium. | license=public domain translation / site terms
 paus-periegesis-1-18,Pausanias Book 1 Chapter 18,"Pausanias, Description of Greece 1.18, Periegesis",https://www.periegesis.org/en/reports.php?reportid=18,web,"Dioscuri, Aglaurus, north/east Acropolis slope. | license=public domain translation / site terms"
 paus-periegesis-1-19,Pausanias Book 1 Chapter 19,"Pausanias, Description of Greece 1.19, Periegesis",https://www.periegesis.org/en/reports.php?reportid=19,web,Olympieion/Delphinion/Lyceum/Ilissos cluster. | license=public domain translation / site terms
 paus-periegesis-1-2,Pausanias Book 1 Chapter 2,"Pausanias, Description of Greece 1.2, Periegesis",https://www.periegesis.org/en/reports.php?reportid=2,web,Entry into Athens and Kerameikos approach. | license=public domain translation / site terms
 paus-periegesis-1-20,Pausanias Book 1 Chapter 20,"Pausanias, Description of Greece 1.20, Periegesis",https://www.periegesis.org/en/reports.php?reportid=20,web,"Tripods Street, Dionysus theatre/sanctuary sequence. | license=public domain translation / site terms"
+paus-periegesis-1-22,Pausanias Book 1 Chapter 22,"Pausanias, Description of Greece 1.22",https://www.periegesis.org/en/reports.php?reportid=22,ancient_text,"Propylaia, Nike temple."
+paus-periegesis-1-24,Pausanias Book 1 Chapter 24,"Pausanias, Description of Greece 1.24",https://www.periegesis.org/en/reports.php?reportid=24,ancient_text,"Parthenon, Athena Parthenos."
+paus-periegesis-1-26,Pausanias Book 1 Chapter 26,"Pausanias, Description of Greece 1.26",https://www.periegesis.org/en/reports.php?reportid=26,ancient_text,Erechtheion exterior.
 paus-periegesis-1-27,Pausanias Book 1 Chapter 27,"Pausanias, Description of Greece 1.27, Periegesis",https://www.periegesis.org/en/reports.php?reportid=27,web,"Athena Polias, sacred olive, Pandrosus. | license=public domain translation / site terms"
 paus-periegesis-1-28,Pausanias Book 1 Chapter 28,"Pausanias, Description of Greece 1.28, Periegesis",https://www.periegesis.org/en/reports.php?reportid=28,web,"Acropolis walls, descent below Propylaia, Apollo cave/spring/Pan. | license=public domain translation / site terms"
 paus-periegesis-1-29,Pausanias Book 1 Chapter 29,"Pausanias, Description of Greece 1.29, Periegesis",https://www.periegesis.org/en/reports.php?reportid=29,web,"Areopagus/Panathenaic ship, Academy road, public graves. | license=public domain translation / site terms"
 paus-periegesis-1-3,Pausanias Book 1 Chapter 3,"Pausanias, Description of Greece 1.3, Periegesis",https://www.periegesis.org/en/reports.php?reportid=3,web,"Kerameikos/Agora: Royal Stoa, Zeus Eleutherios, Bouleuterion cluster. | license=public domain translation / site terms"
+paus-periegesis-1-30,Pausanias Book 1 Chapter 30,"Pausanias, Description of Greece 1.30",https://www.periegesis.org/en/reports.php?reportid=30,ancient_text,"Academy, Kolonos Hippios."
+paus-periegesis-1-31,Pausanias Book 1 Chapter 31,"Pausanias, Description of Greece 1.31",https://www.periegesis.org/en/reports.php?reportid=31,ancient_text,Attic demes.
 paus-periegesis-1-32,Pausanias Book 1 Chapter 32,"Pausanias, Description of Greece 1.32, Periegesis",https://www.periegesis.org/en/reports.php?reportid=32,web,Mountains and Marathon. | license=public domain translation / site terms
 paus-periegesis-1-33,Pausanias Book 1 Chapter 33,"Pausanias, Description of Greece 1.33, Periegesis",https://www.periegesis.org/en/reports.php?reportid=33,web,Brauron and Rhamnous. | license=public domain translation / site terms
 paus-periegesis-1-34,Pausanias Book 1 Chapter 34,"Pausanias, Description of Greece 1.34, Periegesis",https://www.periegesis.org/en/reports.php?reportid=34,web,Oropus and Amphiaraion. | license=public domain translation / site terms
@@ -62,6 +84,7 @@ paus-periegesis-1-41,Pausanias Book 1 Chapter 41,"Pausanias, Description of Gree
 paus-periegesis-1-42,Pausanias Book 1 Chapter 42,"Pausanias, Description of Greece 1.42, Periegesis",https://www.periegesis.org/en/reports.php?reportid=42,web,Alcathous acropolis. | license=public domain translation / site terms
 paus-periegesis-1-43,Pausanias Book 1 Chapter 43,"Pausanias, Description of Greece 1.43, Periegesis",https://www.periegesis.org/en/reports.php?reportid=43,web,"Megara prytaneion, Aesymnium, Dionysus/Aphrodite/Tyche cluster. | license=public domain translation / site terms"
 paus-periegesis-1-44,Pausanias Book 1 Chapter 44,"Pausanias, Description of Greece 1.44, Periegesis",https://www.periegesis.org/en/reports.php?reportid=44,web,"Megara to Corinth / Scironian road. | license=public domain translation / site terms | Megara agora, Straight street, Nisaea, Pagae, Aegosthena, Scironian continuation. | license=public domain translation / site terms"
+paus-periegesis-1-5,Pausanias Book 1 Chapter 5,"Pausanias, Description of Greece 1.5",https://www.periegesis.org/en/reports.php?reportid=5,ancient_text,Eponymous Heroes; Tholos environs.
 paus-symmachus-1-40,Pausanias Symmachus PDF Chapter 40,"Pausanias Description of Greece, Symmachus PDF",https://pausanias.symmachus.org/pausanias.pdf,web,Machine-readable PDF mirror; use only as cross-check. | license=check terms
 paus-topostext-book1,Pausanias Description of Greece Book 1 via ToposText,"Pausanias, Description of Greece, Book 1 Attica, trans. W.H.S. Jones, ToposText",https://topostext.org/work/213,web,"Primary itinerary source. Use as route/order evidence, not exact surveyed geometry. | license=public domain translation / ToposText terms"
 paus-uvic-book1,Pausanias Book 1 via UVic Myths on Maps,"Pausanias, Description of Greece, Book 1, UVic Myths on Maps",https://myths.uvic.ca/PAUS1-1.html,web,Useful structured text and place index. | license=public domain translation / site terms
@@ -71,15 +94,31 @@ petrakos-1996-marathon,Petrakos 1996 Marathon,"Petrakos, V. Ch. (1996). Marathon
 petrakos-1997-oropos,Petrakos 1997 Ho demos tou Oropou,"Petrakos, V. Ch. (1997). Ho demos tou Oropou. Athens: Archaeological Society.",,book,
 petrakos-1999-rhamnous,Petrakos 1999 Ho demos tou Rhamnountos,"Petrakos, V. Ch. (1999). Ho demos tou Rhamnountos (2 vols). Athens: Archaeological Society.",,book,
 piccoli-2018,Piccoli 2018 Visualizing Cityscapes,"Piccoli, C. (2018). Visualizing Cityscapes of Classical Antiquity. Leiden University (PhD).",https://scholarlypublications.universiteitleiden.nl/access/item:2952438/download,thesis,
+plut-pericles-13,Plutarch Pericles 13,"Plutarch, Life of Pericles 13",,ancient_text,Odeion; Periclean building programme. Perseus URN TBD.
+plut-theseus-10,Plutarch Theseus 10,"Plutarch, Life of Theseus 10",,ancient_text,Theseus kills Skiron. Perseus URN TBD.
+plut-theseus-11,Plutarch Theseus 11,"Plutarch, Life of Theseus 11",,ancient_text,Theseus kills Prokroustes. Perseus URN TBD.
+plut-theseus-18,Plutarch Theseus 18,"Plutarch, Life of Theseus 18",,ancient_text,Delphinion / Cretan tribute. Perseus URN TBD.
 pnyx-case-study-pdf,Pnyx case study PDF,Pnyx location and elevation case study,https://web.astronomicalheritage.org/images/astronomicalheritage.org/thematic-study/ch09cs1.pdf,web,
-rhodes-1995,Rhodes 1995 Architecture and Meaning,"Rhodes, R.F. (1995). Architecture and Meaning on the Athenian Acropolis. Cambridge UP.",https://books.google.com/books?id=EXwSypNDFlUC,book,
 rhamnous-modern-overview,Rhamnous modern overview,"Hellenic Heritage, Rhamnous: Between Nemesis and Themis",https://www.hh.gr/en/destinations/rhamnous/,web,Modern public cross-check for Rhamnous site and sanctuary. | license=check terms
+rhodes-1995,Rhodes 1995 Architecture and Meaning,"Rhodes, R.F. (1995). Architecture and Meaning on the Athenian Acropolis. Cambridge UP.",https://books.google.com/books?id=EXwSypNDFlUC,book,
 sacred-gate-summary,Sacred Gate summary,Sacred Gate public summary,https://en.wikipedia.org/wiki/Sacred_Gate,web,Use only as secondary pointer; prefer Knigge/publication for scholarly source. | license=CC BY-SA
 smith-2022,Smith 2022 Ancient Greek Landscapes GIS,"Smith, N. (2022). Towards a Study of Ancient Greek Landscapes: GIS Approaches. (chapter)",https://www.taylorfrancis.com/chapters/edit/10.1201/9780367810467-17,chapter,
+soph-oc,Sophocles Oidipous Kolonos,"Sophocles, Oidipous at Kolonos",,ancient_text,Kolonos Hippios grove. Perseus URN TBD.
+strabo-9-1-24,Strabo 9.1.24,"Strabo, Geography 9.1.24",,ancient_text,"Lyceum, Kynosarges. Perseus URN TBD."
 talbert-2023,Talbert et al. 2023 Atlas of Classical History,"Talbert, R. et al. (2023). Atlas of Classical History.",https://books.google.com/books?id=MCOjEAAAQBAJ,book,
 theocharaki-2011,Theocharaki 2011 Hesperia,"Theocharaki, A.M. (2011). The Ancient Circuit Wall of Athens. Hesperia 80(1).",https://www.ascsa.edu.gr/uploads/media/hesperia/hesp.80.1.0071.pdf,journal,
 theocharaki-costaki-2022,Theocharaki & Costaki 2022 Mapping Ancient Athens,"Theocharaki, A.M. & Costaki, L. (2022). Mapping Ancient Athens: A Digital Map. Athens.",https://books.google.com/books?id=F8SdEAAAQBAJ,book,
 theoi-paus-1c,Theoi Pausanias 1.30-44,"Pausanias, Description of Greece 1.30-44, Theoi Classical Texts",https://www.theoi.com/Text/Pausanias1C.html,web,"Cross-check text for Oropus, Eleusis, Megara. | license=public domain translation / site terms"
+thuc-1-103,Thucydides 1.103,"Thucydides, History 1.103",,ancient_text,Megarian alliance with Athens; Pegai. Perseus URN TBD.
+thuc-1-107,Thucydides 1.107,"Thucydides, History 1.107",,ancient_text,Long Walls to Phaleron. Perseus URN TBD.
+thuc-1-111,Thucydides 1.111,"Thucydides, History 1.111",,ancient_text,Megara campaign. Perseus URN TBD.
+thuc-1-126,Thucydides 1.126,"Thucydides, History 1.126",,ancient_text,Kylonian conspiracy; Theagenes. Perseus URN TBD.
+thuc-2-15,Thucydides 2.15,"Thucydides, History 2.15",,ancient_text,Synoecism of Attica; Prytaneion. Perseus URN TBD.
+thuc-4-118,Thucydides 4.118,"Thucydides, History 4.118",,ancient_text,Nisaia truce. Perseus URN TBD.
+thuc-4-66,Thucydides 4.66,"Thucydides, History 4.66",,ancient_text,Nisaia / Megarian stasis. Perseus URN TBD.
+thuc-4-68,Thucydides 4.68,"Thucydides, History 4.68",,ancient_text,Nisaia siege. Perseus URN TBD.
+thuc-6-54,Thucydides 6.54,"Thucydides, History 6.54",,ancient_text,Peisistratids; Altar of the Twelve Gods. Perseus URN TBD.
+thuc-8-60,Thucydides 8.60,"Thucydides, History 8.60",,ancient_text,Oropos seized by Boeotians. Perseus URN TBD.
 topos-acropolis,ToposText Acropolis,ToposText entry: Acropolis,https://topostext.org/search?q=Acropolis,web,
 topos-eridanos,ToposText Eridanos,ToposText entry: Eridanos,https://topostext.org/search?q=Eridanos,web,
 topos-kerameis,ToposText Kerameis,ToposText entry: Kerameis,https://topostext.org/search?q=Kerameis,web,
@@ -96,4 +135,6 @@ vici-amphiaraion,Vici: Amphiareion of Oropos,Vici.org Amphiareion of Oropos,http
 vici-amphiaraion-altar,Vici: Altar of the Temple of Amphiaraos,Vici.org Altar of the Temple of Amphiaraos,https://vici.org/vici/26040/,web,Coordinate and altar relation reference. | license=metadata public domain / annotations CC BY-SA 3.0 per Vici
 whitley-1994-tomb-cult,Whitley 1994 Monuments before Marathon,"Whitley, J. (1994). The Monuments That Stood before Marathon: Tomb Cult and Hero Cult in Archaic Attica. AJA 98(2):213-230.",https://orca.cardiff.ac.uk/id/eprint/55239/,journal,
 working-package-notes,Existing working package source notes,Prior internal reconstruction notes from working package,local package,local,
+xen-hell-2-4-20,Xenophon Hellenika 2.4.20,"Xenophon, Hellenika 2.4.20",,ancient_text,Thrasyboulos; Artemis Agrotera. Perseus URN TBD.
+xen-hell-5-4,Xenophon Hellenika 5.4,"Xenophon, Hellenika 5.4",,ancient_text,Aigosthena / Boeotian War. Perseus URN TBD.
 young-1956-south-attica,Young 1956 Studies in South Attica,"Young, J. H. (1956). Studies in South Attica: Country Estates at Sounion. Hesperia 25(2):122-146.",https://www.jstor.org/stable/i207993,journal,
