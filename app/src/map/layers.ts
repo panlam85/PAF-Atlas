@@ -392,12 +392,38 @@ export function ensureDraftsLayer(map: Map, data: FeatureCollection) {
   }
 }
 
+/**
+ * ensureHighlightLayers — creates six overlay layers that render selection and
+ * tour-anchor highlights across every thematic source.
+ *
+ * Why six? MapLibre layers are bound to exactly one source.  A circle layer
+ * silently ignores LineString/Polygon features; a line layer silently ignores
+ * Point features.  To handle all geometry types we create:
+ *
+ *   selected-feature-points   — circle outline on all Point sources
+ *   selected-feature-lines    — line stroke on all LineString sources
+ *   selected-feature-polygons — line stroke (ring) on all Polygon sources
+ *   highlighted-anchor-points / -lines / -polygons  (same, different paint)
+ *
+ * Each layer starts with filter ["==", ["get", "id"], ""] so nothing renders
+ * until setSelectedFeatureFilter / setHighlightedAnchorFilter are called.
+ *
+ * Because a single source (e.g. "terrain") may contain both Point and Polygon
+ * features, it appears in BOTH POINT_SOURCES and POLYGON_SOURCES.  MapLibre
+ * creates one layer per source, so we use a "virtual" merged source approach:
+ * we cannot merge sources at runtime, so instead we add one layer PER source
+ * for each geometry class.  The layer ID is suffixed with the source name.
+ */
 function ensureHighlightLayers(map: Map) {
-  if (!map.getLayer(selectedFeatureLayerId)) {
-    map.addLayer(
-      {
-        id: selectedFeatureLayerId,
-        source: "settlements",
+  const idFilter: unknown[] = ["==", ["get", "id"], ""];
+
+  // ---- Selection ring: point sources (circle) ----
+  for (const src of POINT_SOURCES) {
+    const layerId = `${SELECTED_POINTS_LAYER}-${src}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        source: src,
         type: "circle",
         paint: {
           "circle-radius": 10,
@@ -405,17 +431,53 @@ function ensureHighlightLayers(map: Map) {
           "circle-stroke-color": "#ffe8a3",
           "circle-stroke-width": 3
         },
-        filter: ["==", ["get", "id"], ""]
-      } as never,
-      SETTLEMENTS_LAYER
-    );
+        filter: idFilter
+      } as never);
+    }
   }
 
-  if (!map.getLayer(highlightedAnchorLayerId)) {
-    map.addLayer(
-      {
-        id: highlightedAnchorLayerId,
-        source: "settlements",
+  // ---- Selection ring: line sources ----
+  for (const src of LINE_SOURCES) {
+    const layerId = `${SELECTED_LINES_LAYER}-${src}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        source: src,
+        type: "line",
+        paint: {
+          "line-color": "#ffe8a3",
+          "line-width": 4,
+          "line-gap-width": 2
+        },
+        filter: idFilter
+      } as never);
+    }
+  }
+
+  // ---- Selection ring: polygon sources (outline via line layer) ----
+  for (const src of POLYGON_SOURCES) {
+    const layerId = `${SELECTED_POLYGONS_LAYER}-${src}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        source: src,
+        type: "line",
+        paint: {
+          "line-color": "#ffe8a3",
+          "line-width": 3
+        },
+        filter: idFilter
+      } as never);
+    }
+  }
+
+  // ---- Tour anchor: point sources (filled circle) ----
+  for (const src of POINT_SOURCES) {
+    const layerId = `${ANCHOR_POINTS_LAYER}-${src}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        source: src,
         type: "circle",
         paint: {
           "circle-radius": 8,
@@ -423,9 +485,43 @@ function ensureHighlightLayers(map: Map) {
           "circle-stroke-color": "#684114",
           "circle-stroke-width": 2
         },
-        filter: ["==", ["get", "id"], ""]
-      } as never
-    );
+        filter: idFilter
+      } as never);
+    }
+  }
+
+  // ---- Tour anchor: line sources ----
+  for (const src of LINE_SOURCES) {
+    const layerId = `${ANCHOR_LINES_LAYER}-${src}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        source: src,
+        type: "line",
+        paint: {
+          "line-color": "#ffe8a3",
+          "line-width": 5
+        },
+        filter: idFilter
+      } as never);
+    }
+  }
+
+  // ---- Tour anchor: polygon sources ----
+  for (const src of POLYGON_SOURCES) {
+    const layerId = `${ANCHOR_POLYGONS_LAYER}-${src}`;
+    if (!map.getLayer(layerId)) {
+      map.addLayer({
+        id: layerId,
+        source: src,
+        type: "line",
+        paint: {
+          "line-color": "#ffe8a3",
+          "line-width": 4
+        },
+        filter: idFilter
+      } as never);
+    }
   }
 }
 
@@ -485,17 +581,35 @@ export function syncSourcesAndLayers(map: Map, layers: LayersByKey, visibility: 
 }
 
 export function setSelectedFeatureFilter(map: Map, featureId: string | null) {
-  if (!map.getLayer(selectedFeatureLayerId)) {
-    return;
+  const filterExpr: unknown[] = ["==", ["get", "id"], featureId ?? ""];
+  for (const src of POINT_SOURCES) {
+    const layerId = `${SELECTED_POINTS_LAYER}-${src}`;
+    if (map.getLayer(layerId)) map.setFilter(layerId, filterExpr as never);
   }
-  map.setFilter(selectedFeatureLayerId, ["==", ["get", "id"], featureId ?? ""]);
+  for (const src of LINE_SOURCES) {
+    const layerId = `${SELECTED_LINES_LAYER}-${src}`;
+    if (map.getLayer(layerId)) map.setFilter(layerId, filterExpr as never);
+  }
+  for (const src of POLYGON_SOURCES) {
+    const layerId = `${SELECTED_POLYGONS_LAYER}-${src}`;
+    if (map.getLayer(layerId)) map.setFilter(layerId, filterExpr as never);
+  }
 }
 
 export function setHighlightedAnchorFilter(map: Map, anchorId: string | null) {
-  if (!map.getLayer(highlightedAnchorLayerId)) {
-    return;
+  const filterExpr: unknown[] = ["==", ["get", "id"], anchorId ?? ""];
+  for (const src of POINT_SOURCES) {
+    const layerId = `${ANCHOR_POINTS_LAYER}-${src}`;
+    if (map.getLayer(layerId)) map.setFilter(layerId, filterExpr as never);
   }
-  map.setFilter(highlightedAnchorLayerId, ["==", ["get", "id"], anchorId ?? ""]);
+  for (const src of LINE_SOURCES) {
+    const layerId = `${ANCHOR_LINES_LAYER}-${src}`;
+    if (map.getLayer(layerId)) map.setFilter(layerId, filterExpr as never);
+  }
+  for (const src of POLYGON_SOURCES) {
+    const layerId = `${ANCHOR_POLYGONS_LAYER}-${src}`;
+    if (map.getLayer(layerId)) map.setFilter(layerId, filterExpr as never);
+  }
 }
 
 // Apply a region filter expression across all toggled thematic layers
