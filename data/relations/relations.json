@@ -752,7 +752,7 @@
   },
   {
     "id": "fallen-athenians-road-to-academy",
-    "subject_id": "public-war-graves",
+    "subject_id": "demosion-sema",
     "predicate": "route_to",
     "object_id": "academy-of-plato",
     "pausanias_ref": "1.29.4",
@@ -946,7 +946,7 @@
   },
   {
     "id": "myrrhinus-xoanon-colaenis",
-    "subject_id": "myrrhinus",
+    "subject_id": "myrrhinous",
     "predicate": "contains",
     "object_id": "xoanon-colaenis",
     "pausanias_ref": "1.31.4",
@@ -1076,7 +1076,7 @@
     "id": "skiron-near-winter-torrent",
     "subject_id": "skiron-place",
     "predicate": "near",
-    "object_id": "skiron-winter-torrent",
+    "object_id": "skiron-torrent",
     "pausanias_ref": "1.36.4",
     "confidence": "high",
     "source_ids": [
@@ -1093,7 +1093,7 @@
     "id": "lakios-precinct-lakiadai-past-themistocles-grave",
     "subject_id": "precinct-lakios",
     "predicate": "near",
-    "object_id": "lakiadai-deme",
+    "object_id": "lakiadai",
     "pausanias_ref": "1.37.2",
     "confidence": "medium",
     "source_ids": [
@@ -1195,7 +1195,7 @@
     "id": "theodorus-monument-before-cephisus-crossing",
     "subject_id": "monument-theodorus",
     "predicate": "route_to",
-    "object_id": "cephisus-river",
+    "object_id": "cephissus-athens",
     "pausanias_ref": "1.37.3",
     "confidence": "high",
     "source_ids": [
@@ -1211,7 +1211,7 @@
   },
   {
     "id": "poikilon-mountain-before-athens-in-galatai-story",
-    "subject_id": "poikilon-mountain",
+    "subject_id": "poikilon",
     "predicate": "route_to",
     "object_id": "athens-asty",
     "pausanias_ref": "1.37.7",
@@ -1229,7 +1229,7 @@
   },
   {
     "id": "rheiti-boundary-eleusis-athens",
-    "subject_id": "rheiti-streams",
+    "subject_id": "rheitoi-streams",
     "predicate": "between",
     "object_id": "eleusinian-land|athenian-land",
     "pausanias_ref": "1.38.1",
@@ -1249,7 +1249,7 @@
   },
   {
     "id": "pentelikon-parnes-hymettus-attic-mountains-s1",
-    "subject_id": "attica-mountains",
+    "subject_id": "attica-generally",
     "predicate": "contains",
     "object_id": "pentelikon-quarries",
     "pausanias_ref": "1.32.1",
@@ -1270,9 +1270,9 @@
   },
   {
     "id": "pentelikon-parnes-hymettus-attic-mountains-s2",
-    "subject_id": "attica-mountains",
+    "subject_id": "attica-generally",
     "predicate": "contains",
-    "object_id": "parnes",
+    "object_id": "parnes-mountain",
     "pausanias_ref": "1.32.1",
     "confidence": "high",
     "source_ids": [
@@ -1290,7 +1290,7 @@
   },
   {
     "id": "pentelikon-parnes-hymettus-attic-mountains-s3",
-    "subject_id": "attica-mountains",
+    "subject_id": "attica-generally",
     "predicate": "contains",
     "object_id": "hymettus",
     "pausanias_ref": "1.32.1",
@@ -1542,7 +1542,7 @@
     "id": "rhamnous-on-road-by-sea-to-oropus",
     "subject_id": "rhamnous-fort",
     "predicate": "route_to",
-    "object_id": "coastal-road-marathon-oropus",
+    "object_id": "marathon-to-oropus-coastal-road",
     "pausanias_ref": "1.33.2",
     "confidence": "high",
     "source_ids": [
@@ -1559,7 +1559,7 @@
   },
   {
     "id": "salamis-opposite-eleusis",
-    "subject_id": "salamis",
+    "subject_id": "salamis-island",
     "predicate": "opposite_of",
     "object_id": "eleusis-asty",
     "pausanias_ref": "1.35.2",
@@ -1578,9 +1578,9 @@
   },
   {
     "id": "salamis-extends-toward-megaris",
-    "subject_id": "salamis",
+    "subject_id": "salamis-island",
     "predicate": "leads_to",
-    "object_id": "megaris",
+    "object_id": "megara-asty",
     "pausanias_ref": "1.35.2",
     "confidence": "medium",
     "source_ids": [
@@ -1597,7 +1597,7 @@
   },
   {
     "id": "salamis-contains-agora-remains-temple-ajax-s1",
-    "subject_id": "salamis",
+    "subject_id": "salamis-island",
     "predicate": "contains",
     "object_id": "agora-remains",
     "pausanias_ref": "1.35.3",
@@ -1618,7 +1618,7 @@
   },
   {
     "id": "salamis-contains-agora-remains-temple-ajax-s2",
-    "subject_id": "salamis",
+    "subject_id": "salamis-island",
     "predicate": "contains",
     "object_id": "temple-of-ajax",
     "pausanias_ref": "1.35.3",
@@ -1638,7 +1638,7 @@
   },
   {
     "id": "salamis-contains-agora-remains-temple-ajax-s3",
-    "subject_id": "salamis",
+    "subject_id": "salamis-island",
     "predicate": "contains",
     "object_id": "statue-of-ajax",
     "pausanias_ref": "1.35.3",
@@ -1660,7 +1660,7 @@
     "id": "telamon-stone-near-salamis-harbor",
     "subject_id": "telamon-stone",
     "predicate": "near",
-    "object_id": "salamis-harbor",
+    "object_id": "salamis-island",
     "pausanias_ref": "1.35.3",
     "confidence": "medium",
     "source_ids": [
@@ -1678,7 +1678,7 @@
     "id": "psyttaleia-before-salamis",
     "subject_id": "psyttaleia",
     "predicate": "near",
-    "object_id": "salamis",
+    "object_id": "salamis-island",
     "pausanias_ref": "1.36.2",
     "confidence": "high",
     "source_ids": [
@@ -1697,7 +1697,7 @@
     "id": "monument-theodorus-before-cephisus",
     "subject_id": "monument-theodorus",
     "predicate": "route_to",
-    "object_id": "cephisus-river-sacred-way",
+    "object_id": "cephissus-athens",
     "pausanias_ref": "1.37.3",
     "confidence": "high",
     "source_ids": [
@@ -1715,7 +1715,7 @@
   },
   {
     "id": "statues-by-cephisus-sacred-way-s1",
-    "subject_id": "cephisus-river-sacred-way",
+    "subject_id": "cephissus-athens",
     "predicate": "adjacent_to",
     "object_id": "statue-mnesimache",
     "pausanias_ref": "1.37.3",
@@ -1736,7 +1736,7 @@
   },
   {
     "id": "statues-by-cephisus-sacred-way-s2",
-    "subject_id": "cephisus-river-sacred-way",
+    "subject_id": "cephissus-athens",
     "predicate": "adjacent_to",
     "object_id": "statue-boy-hair-offering",
     "pausanias_ref": "1.37.3",
@@ -1758,7 +1758,7 @@
     "id": "zeus-meilichius-across-cephisus",
     "subject_id": "altar-zeus-meilichius",
     "predicate": "across",
-    "object_id": "cephisus-river-sacred-way",
+    "object_id": "cephissus-athens",
     "pausanias_ref": "1.37.4",
     "confidence": "high",
     "source_ids": [
@@ -1774,7 +1774,7 @@
   },
   {
     "id": "rheiti-seawater-streams",
-    "subject_id": "rheiti-streams",
+    "subject_id": "rheitoi-streams",
     "predicate": "adjacent_to",
     "object_id": "seawater-currents",
     "pausanias_ref": "1.38.1",
@@ -1795,7 +1795,7 @@
     "id": "crocon-basileia-other-side-rheiti",
     "subject_id": "basileia-of-crocon",
     "predicate": "across",
-    "object_id": "rheiti-streams",
+    "object_id": "rheitoi-streams",
     "pausanias_ref": "1.38.2",
     "confidence": "high",
     "source_ids": [
@@ -1812,7 +1812,7 @@
   },
   {
     "id": "eleusinian-cephisus-at-eleusis",
-    "subject_id": "cephisus-river-eleusis",
+    "subject_id": "cephissus-eleusis",
     "predicate": "passes_through",
     "object_id": "eleusis-asty",
     "pausanias_ref": "1.38.5",
@@ -1833,7 +1833,7 @@
     "id": "erineon-beside-eleusinian-cephisus",
     "subject_id": "erineon",
     "predicate": "adjacent_to",
-    "object_id": "cephisus-river-eleusis",
+    "object_id": "cephissus-eleusis",
     "pausanias_ref": "1.38.5",
     "confidence": "high",
     "source_ids": [
@@ -1852,7 +1852,7 @@
     "id": "procrustes-near-eleusinian-cephisus",
     "subject_id": "procrustes-killing-place",
     "predicate": "near",
-    "object_id": "cephisus-river-eleusis",
+    "object_id": "cephissus-eleusis",
     "pausanias_ref": "1.38.5",
     "confidence": "medium",
     "source_ids": [
@@ -1926,7 +1926,7 @@
     "id": "eleutherae-boundary-attica-boeotia",
     "subject_id": "eleutherai-fortress",
     "predicate": "between",
-    "object_id": "boeotia|attica",
+    "object_id": "boeotia|attica-generally",
     "pausanias_ref": "1.38.8",
     "confidence": "high",
     "source_ids": [
@@ -1984,7 +1984,7 @@
     "id": "oropus-between-attica-and-tanagra",
     "subject_id": "amphiareion",
     "predicate": "between",
-    "object_id": "attica|tanagra",
+    "object_id": "attica-generally|tanagra",
     "pausanias_ref": "1.34.1",
     "confidence": "high",
     "source_ids": [
@@ -2166,7 +2166,7 @@
     "id": "road-eleusis-to-megara-s2",
     "subject_id": "eleusis-megara-road",
     "predicate": "route_to",
-    "object_id": "megara",
+    "object_id": "megara-asty",
     "pausanias_ref": "1.39.1",
     "confidence": "high",
     "source_ids": [
@@ -2287,7 +2287,7 @@
   },
   {
     "id": "megaris-next-to-eleusis",
-    "subject_id": "megaris",
+    "subject_id": "megara-asty",
     "predicate": "adjacent_to",
     "object_id": "eleusis-asty",
     "pausanias_ref": "1.39.4",
@@ -2313,7 +2313,7 @@
     "id": "scironian-road-from-megara-to-corinth-s1",
     "subject_id": "scironian-road",
     "predicate": "route_to",
-    "object_id": "megara",
+    "object_id": "megara-asty",
     "pausanias_ref": "1.44.6",
     "confidence": "high",
     "source_ids": [
@@ -2395,7 +2395,7 @@
     "id": "theagenes-fountain-in-megara-city",
     "subject_id": "theagenes-fountain",
     "predicate": "located_in",
-    "object_id": "megara-city",
+    "object_id": "megara-asty",
     "pausanias_ref": "1.40.1",
     "confidence": "high",
     "source_ids": [
@@ -2472,7 +2472,7 @@
     "id": "altar-achelous-at-rhus-place",
     "subject_id": "altar-of-achelous-megara",
     "predicate": "located_in",
-    "object_id": "rhus-place",
+    "object_id": "rhus-stream",
     "pausanias_ref": "1.41.2",
     "confidence": "high",
     "source_ids": [
@@ -2511,7 +2511,7 @@
     "id": "tomb-hyllus-hard-by-rhus",
     "subject_id": "tomb-of-hyllus",
     "predicate": "near",
-    "object_id": "rhus-place",
+    "object_id": "rhus-stream",
     "pausanias_ref": "1.41.2",
     "confidence": "high",
     "source_ids": [
@@ -2623,7 +2623,7 @@
     "id": "alcathous-acropolis-in-megara",
     "subject_id": "acropolis-centre",
     "predicate": "located_in",
-    "object_id": "megara-city",
+    "object_id": "megara-asty",
     "pausanias_ref": "1.42.1",
     "confidence": "high",
     "source_ids": [
@@ -3020,9 +3020,9 @@
   },
   {
     "id": "nisaea-port-down-from-megara",
-    "subject_id": "nisaea-port",
+    "subject_id": "nisaia",
     "predicate": "below",
-    "object_id": "megara-city",
+    "object_id": "megara-asty",
     "pausanias_ref": "1.44.3",
     "confidence": "high",
     "source_ids": [
@@ -3041,7 +3041,7 @@
     "id": "demeter-malophorus-at-nisaea-port",
     "subject_id": "sanctuary-demeter-malophorus",
     "predicate": "located_in",
-    "object_id": "nisaea-port",
+    "object_id": "nisaia",
     "pausanias_ref": "1.44.3",
     "confidence": "high",
     "source_ids": [
@@ -3058,9 +3058,9 @@
   },
   {
     "id": "nisaea-acropolis-at-port",
-    "subject_id": "nisaea-acropolis",
+    "subject_id": "nisaia",
     "predicate": "located_in",
-    "object_id": "nisaea-port",
+    "object_id": "nisaia",
     "pausanias_ref": "1.44.3",
     "confidence": "high",
     "source_ids": [
@@ -3079,7 +3079,7 @@
     "id": "lelex-tomb-below-nisaea-acropolis-near-sea",
     "subject_id": "tomb-of-lelex",
     "predicate": "below",
-    "object_id": "nisaea-acropolis",
+    "object_id": "nisaia",
     "pausanias_ref": "1.44.3",
     "confidence": "high",
     "source_ids": [
@@ -3098,7 +3098,7 @@
     "id": "minoa-island-parallel-to-nisaea",
     "subject_id": "minoa-island",
     "predicate": "parallel_to",
-    "object_id": "nisaea-port",
+    "object_id": "nisaia",
     "pausanias_ref": "1.44.3",
     "confidence": "high",
     "source_ids": [
@@ -3169,7 +3169,7 @@
   },
   {
     "id": "erenea-contains-tomb-autonoe",
-    "subject_id": "erenea",
+    "subject_id": "erenea-megaris",
     "predicate": "contains",
     "object_id": "tomb-of-autonoe",
     "pausanias_ref": "1.44.5",
@@ -4068,7 +4068,7 @@
   },
   {
     "id": "public-war-graves-along-road-to-academy",
-    "subject_id": "public-war-graves-athens",
+    "subject_id": "public-war-graves",
     "predicate": "route_to",
     "object_id": "academy-of-plato",
     "pausanias_ref": "1.29.4",
@@ -4090,7 +4090,7 @@
   },
   {
     "id": "marathon-dead-exception-graves-on-battlefield",
-    "subject_id": "marathon-dead",
+    "subject_id": "public-war-graves",
     "predicate": "located_in",
     "object_id": "marathon-battlefield",
     "pausanias_ref": "1.29.4",
