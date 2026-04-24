@@ -1,0 +1,1584 @@
+{
+  "_metadata": {
+    "round": "Pafsa R11 — coord_audit_2",
+    "date": "2026-04-24",
+    "method": "ID-first. Features with wikidata_qid OR pleiades_id. WD Special:EntityData P625; Pleiades /places/{id}/json reprPoint. Haversine m. Buckets: OK <500, MINOR 500-5000, MAJOR >5000, UNVERIFIABLE no authority.",
+    "total": 60,
+    "summary": {
+      "OK": 49,
+      "MINOR": 11,
+      "MAJOR": 0,
+      "UNVERIFIABLE": 0
+    }
+  },
+  "features": [
+    {
+      "id": "marathon-battlefield",
+      "layer": "battlefields.geojson",
+      "name": "Battle of Marathon (490 BCE)",
+      "wikidata_qid": "Q31900",
+      "pleiades_id": null,
+      "stored": [
+        23.96,
+        38.135
+      ],
+      "authority": [
+        23.978333333333,
+        38.118055555556
+      ],
+      "authority_source": "wikidata:Q31900",
+      "distance_m": 2474,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.978333333333,
+        "lat": 38.118055555556
+      },
+      "pl_result": null
+    },
+    {
+      "id": "areopagus",
+      "layer": "confidence_zones.geojson",
+      "name": "Areopagus",
+      "wikidata_qid": "Q202487",
+      "pleiades_id": "276064291",
+      "stored": [
+        23.725116666666665,
+        37.972791666666666
+      ],
+      "authority": [
+        23.723611111111,
+        37.972222222222
+      ],
+      "authority_source": "wikidata:Q202487",
+      "distance_m": 146,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.723611111111,
+        "lat": 37.972222222222
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.72148,
+        "lat": 37.973737
+      }
+    },
+    {
+      "id": "pnyx-hill",
+      "layer": "confidence_zones.geojson",
+      "name": "Pnyx hill",
+      "wikidata_qid": "Q12880338",
+      "pleiades_id": "136008628",
+      "stored": [
+        23.71925,
+        37.971983333333334
+      ],
+      "authority": [
+        23.71665,
+        37.972604
+      ],
+      "authority_source": "wikidata:Q12880338",
+      "distance_m": 238,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.71665,
+        "lat": 37.972604
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.7208578,
+        "lat": 37.9715081
+      }
+    },
+    {
+      "id": "hill-of-the-nymphs",
+      "layer": "confidence_zones.geojson",
+      "name": "Hill of the Nymphs",
+      "wikidata_qid": "Q12880338",
+      "pleiades_id": null,
+      "stored": [
+        23.71823,
+        37.97367
+      ],
+      "authority": [
+        23.71665,
+        37.972604
+      ],
+      "authority_source": "wikidata:Q12880338",
+      "distance_m": 182,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.71665,
+        "lat": 37.972604
+      },
+      "pl_result": null
+    },
+    {
+      "id": "rhamnous-theatre",
+      "layer": "culture.geojson",
+      "name": "Theatre of Rhamnous",
+      "wikidata_qid": "Q1768553",
+      "pleiades_id": null,
+      "stored": [
+        24.0262,
+        38.2178
+      ],
+      "authority": [
+        24.02684,
+        38.21942
+      ],
+      "authority_source": "wikidata:Q1768553",
+      "distance_m": 189,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.02684,
+        "lat": 38.21942
+      },
+      "pl_result": null
+    },
+    {
+      "id": "thorikos-theatre",
+      "layer": "culture.geojson",
+      "name": "Theatre of Thorikos",
+      "wikidata_qid": "Q46812956",
+      "pleiades_id": "375191030",
+      "stored": [
+        24.0507,
+        37.7384
+      ],
+      "authority": [
+        24.05375,
+        37.738028
+      ],
+      "authority_source": "wikidata:Q46812956",
+      "distance_m": 271,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.05375,
+        "lat": 37.738028
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 24.053703436293468,
+        "lat": 37.737995792312404
+      }
+    },
+    {
+      "id": "dionysus-theatre",
+      "layer": "culture.geojson",
+      "name": "Theatre of Dionysus",
+      "wikidata_qid": "Q1227044",
+      "pleiades_id": "649966335",
+      "stored": [
+        23.7277,
+        37.9703
+      ],
+      "authority": [
+        23.727777,
+        37.970404
+      ],
+      "authority_source": "wikidata:Q1227044",
+      "distance_m": 13,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.727777,
+        "lat": 37.970404
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.727742247380426,
+        "lat": 37.97043043138649
+      }
+    },
+    {
+      "id": "odeon-perikles",
+      "layer": "culture.geojson",
+      "name": "Odeon of Pericles",
+      "wikidata_qid": "Q2704249",
+      "pleiades_id": "154745711",
+      "stored": [
+        23.7278,
+        37.97
+      ],
+      "authority": [
+        23.728611,
+        37.970556
+      ],
+      "authority_source": "wikidata:Q2704249",
+      "distance_m": 94,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.728611,
+        "lat": 37.970556
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.72460690429869,
+        "lat": 37.970816016568804
+      }
+    },
+    {
+      "id": "propylaia",
+      "layer": "defense.geojson",
+      "name": "Propylaia",
+      "wikidata_qid": "Q3407649",
+      "pleiades_id": null,
+      "stored": [
+        23.72522,
+        37.97176
+      ],
+      "authority": [
+        23.72511111111111,
+        37.971694444444445
+      ],
+      "authority_source": "wikidata:Q3407649",
+      "distance_m": 12,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.72511111111111,
+        "lat": 37.971694444444445
+      },
+      "pl_result": null
+    },
+    {
+      "id": "dipylon-gate",
+      "layer": "defense.geojson",
+      "name": "Dipylon Gate",
+      "wikidata_qid": "Q3708916",
+      "pleiades_id": "799093248",
+      "stored": [
+        23.7188,
+        37.9781
+      ],
+      "authority": [
+        23.719,
+        37.9786
+      ],
+      "authority_source": "wikidata:Q3708916",
+      "distance_m": 58,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.719,
+        "lat": 37.9786
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.7202,
+        "lat": 37.9699
+      }
+    },
+    {
+      "id": "sacred-gate",
+      "layer": "defense.geojson",
+      "name": "Sacred Gate",
+      "wikidata_qid": "Q16571242",
+      "pleiades_id": "717754998",
+      "stored": [
+        23.7183,
+        37.9779
+      ],
+      "authority": [
+        23.71856,
+        37.97806
+      ],
+      "authority_source": "wikidata:Q16571242",
+      "distance_m": 29,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.71856,
+        "lat": 37.97806
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.71856,
+        "lat": 37.97806
+      }
+    },
+    {
+      "id": "gate-melitides",
+      "layer": "defense.geojson",
+      "name": "Melitides Gate",
+      "wikidata_qid": "Q116334786",
+      "pleiades_id": null,
+      "stored": [
+        23.716,
+        37.9705
+      ],
+      "authority": [
+        23.7158,
+        37.9665
+      ],
+      "authority_source": "wikidata:Q116334786",
+      "distance_m": 445,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.7158,
+        "lat": 37.9665
+      },
+      "pl_result": null
+    },
+    {
+      "id": "rhamnous-fort",
+      "layer": "defense.geojson",
+      "name": "Fortress-deme of Rhamnous",
+      "wikidata_qid": "Q1768553",
+      "pleiades_id": "580097",
+      "stored": [
+        24.0258,
+        38.2181
+      ],
+      "authority": [
+        24.02684,
+        38.21942
+      ],
+      "authority_source": "wikidata:Q1768553",
+      "distance_m": 173,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.02684,
+        "lat": 38.21942
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 24.02691475199216,
+        "lat": 38.219285538920836
+      }
+    },
+    {
+      "id": "eleutherai-fortress",
+      "layer": "defense.geojson",
+      "name": "Fortress of Eleutherai",
+      "wikidata_qid": "Q1328318",
+      "pleiades_id": "540756",
+      "stored": [
+        23.3749,
+        38.1797
+      ],
+      "authority": [
+        23.376001,
+        38.179396
+      ],
+      "authority_source": "wikidata:Q1328318",
+      "distance_m": 102,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.376001,
+        "lat": 38.179396
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.37562158824775,
+        "lat": 38.17944455630571
+      }
+    },
+    {
+      "id": "phyle-fortress",
+      "layer": "defense.geojson",
+      "name": "Fortress of Phyle",
+      "wikidata_qid": "Q2089186",
+      "pleiades_id": "580079",
+      "stored": [
+        23.637,
+        38.14
+      ],
+      "authority": [
+        23.64121,
+        38.144015
+      ],
+      "authority_source": "wikidata:Q2089186",
+      "distance_m": 579,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.64121,
+        "lat": 38.144015
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.636922266197377,
+        "lat": 38.139956657108044
+      }
+    },
+    {
+      "id": "aigosthena-fortress",
+      "layer": "defense.geojson",
+      "name": "Aigosthena",
+      "wikidata_qid": "Q2827860",
+      "pleiades_id": "570051",
+      "stored": [
+        23.228556,
+        38.147389
+      ],
+      "authority": [
+        23.22855556,
+        38.14738889
+      ],
+      "authority_source": "wikidata:Q2827860",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.22855556,
+        "lat": 38.14738889
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.227960821673065,
+        "lat": 38.147432883610335
+      }
+    },
+    {
+      "id": "kerameikos-centre",
+      "layer": "funerary.geojson",
+      "name": "Kerameikos_centre",
+      "wikidata_qid": "Q630974",
+      "pleiades_id": null,
+      "stored": [
+        23.7188,
+        37.9781
+      ],
+      "authority": [
+        23.718611111111,
+        37.978333333333
+      ],
+      "authority_source": "wikidata:Q630974",
+      "distance_m": 31,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.718611111111,
+        "lat": 37.978333333333
+      },
+      "pl_result": null
+    },
+    {
+      "id": "rundbau-tumulus",
+      "layer": "funerary.geojson",
+      "name": "Rundbau_tumulus",
+      "wikidata_qid": "Q630974",
+      "pleiades_id": null,
+      "stored": [
+        23.71806,
+        37.97853
+      ],
+      "authority": [
+        23.718611111111,
+        37.978333333333
+      ],
+      "authority_source": "wikidata:Q630974",
+      "distance_m": 53,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.718611111111,
+        "lat": 37.978333333333
+      },
+      "pl_result": null
+    },
+    {
+      "id": "marathon-soros",
+      "layer": "funerary.geojson",
+      "name": "Soros (Tumulus of the Athenians)",
+      "wikidata_qid": "Q17276497",
+      "pleiades_id": null,
+      "stored": [
+        23.9785,
+        38.1178
+      ],
+      "authority": [
+        23.978326,
+        38.117969
+      ],
+      "authority_source": "wikidata:Q17276497",
+      "distance_m": 24,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.978326,
+        "lat": 38.117969
+      },
+      "pl_result": null
+    },
+    {
+      "id": "kerameikos",
+      "layer": "funerary.geojson",
+      "name": "Kerameikos cemetery",
+      "wikidata_qid": "Q630974",
+      "pleiades_id": null,
+      "stored": [
+        23.718,
+        37.9786
+      ],
+      "authority": [
+        23.718611111111,
+        37.978333333333
+      ],
+      "authority_source": "wikidata:Q630974",
+      "distance_m": 61,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.718611111111,
+        "lat": 37.978333333333
+      },
+      "pl_result": null
+    },
+    {
+      "id": "kerameikos-horos",
+      "layer": "funerary.geojson",
+      "name": "Kerameikos horos stones (in situ)",
+      "wikidata_qid": "Q630974",
+      "pleiades_id": null,
+      "stored": [
+        23.7175,
+        37.9783
+      ],
+      "authority": [
+        23.718611111111,
+        37.978333333333
+      ],
+      "authority_source": "wikidata:Q630974",
+      "distance_m": 97,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.718611111111,
+        "lat": 37.978333333333
+      },
+      "pl_result": null
+    },
+    {
+      "id": "piraeus-zea",
+      "layer": "infrastructure.geojson",
+      "name": "Zea harbour",
+      "wikidata_qid": "Q15940472",
+      "pleiades_id": null,
+      "stored": [
+        23.6503,
+        37.934
+      ],
+      "authority": [
+        23.6602,
+        37.9375
+      ],
+      "authority_source": "wikidata:Q15940472",
+      "distance_m": 951,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.6602,
+        "lat": 37.9375
+      },
+      "pl_result": null
+    },
+    {
+      "id": "piraeus-mounichia",
+      "layer": "infrastructure.geojson",
+      "name": "Mounichia harbour",
+      "wikidata_qid": "Q12880220",
+      "pleiades_id": null,
+      "stored": [
+        23.657,
+        37.936
+      ],
+      "authority": [
+        23.660194444444443,
+        37.9375
+      ],
+      "authority_source": "wikidata:Q12880220",
+      "distance_m": 326,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.660194444444443,
+        "lat": 37.9375
+      },
+      "pl_result": null
+    },
+    {
+      "id": "sacred-way-attica",
+      "layer": "infrastructure.geojson",
+      "name": "Sacred Way (Athens–Eleusis)",
+      "wikidata_qid": "Q16737685",
+      "pleiades_id": null,
+      "stored": [
+        23.63,
+        38.01
+      ],
+      "authority": [
+        23.67435,
+        37.99423
+      ],
+      "authority_source": "wikidata:Q16737685",
+      "distance_m": 4263,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.67435,
+        "lat": 37.99423
+      },
+      "pl_result": null
+    },
+    {
+      "id": "pagai-port",
+      "layer": "infrastructure.geojson",
+      "name": "Pagai",
+      "wikidata_qid": "Q935675",
+      "pleiades_id": "570543",
+      "stored": [
+        23.188278,
+        38.083472
+      ],
+      "authority": [
+        23.18827778,
+        38.08347222
+      ],
+      "authority_source": "wikidata:Q935675",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.18827778,
+        "lat": 38.08347222
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.197116,
+        "lat": 38.084923
+      }
+    },
+    {
+      "id": "nisaia-harbour",
+      "layer": "infrastructure.geojson",
+      "name": "Nisaia",
+      "wikidata_qid": "Q2537089",
+      "pleiades_id": "570508",
+      "stored": [
+        23.358056,
+        37.978889
+      ],
+      "authority": [
+        23.358055555556,
+        37.978888888889
+      ],
+      "authority_source": "wikidata:Q2537089",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.358055555556,
+        "lat": 37.978888888889
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.36367838737138,
+        "lat": 37.9764453260742
+      }
+    },
+    {
+      "id": "lechaion-harbour",
+      "layer": "infrastructure.geojson",
+      "name": "Lechaion",
+      "wikidata_qid": "Q57961021",
+      "pleiades_id": "364712046",
+      "stored": [
+        22.895,
+        37.935
+      ],
+      "authority": [
+        22.886525,
+        37.93212694444444
+      ],
+      "authority_source": "wikidata:Q57961021",
+      "distance_m": 809,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.886525,
+        "lat": 37.93212694444444
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 22.887387994109538,
+        "lat": 37.93366022293152
+      }
+    },
+    {
+      "id": "kenchreai-harbour",
+      "layer": "infrastructure.geojson",
+      "name": "Kenchreai",
+      "wikidata_qid": "Q1738703",
+      "pleiades_id": null,
+      "stored": [
+        22.99,
+        37.887
+      ],
+      "authority": [
+        22.988611111111,
+        37.883333333333
+      ],
+      "authority_source": "wikidata:Q1738703",
+      "distance_m": 426,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.988611111111,
+        "lat": 37.883333333333
+      },
+      "pl_result": null
+    },
+    {
+      "id": "sounion-sanctuary",
+      "layer": "sanctuaries.geojson",
+      "name": "Sanctuary of Poseidon, Sounion",
+      "wikidata_qid": "Q21705206",
+      "pleiades_id": "580107",
+      "stored": [
+        24.0246,
+        37.6502
+      ],
+      "authority": [
+        24.024555555556,
+        37.65025
+      ],
+      "authority_source": "wikidata:Q21705206",
+      "distance_m": 7,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.024555555556,
+        "lat": 37.65025
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 24.026288178390114,
+        "lat": 37.652094007813986
+      }
+    },
+    {
+      "id": "eleusis-sanctuary",
+      "layer": "sanctuaries.geojson",
+      "name": "Sanctuary of Demeter, Eleusis",
+      "wikidata_qid": "Q94299853",
+      "pleiades_id": "579910",
+      "stored": [
+        23.5388,
+        38.0419
+      ],
+      "authority": [
+        23.538,
+        38.0411
+      ],
+      "authority_source": "wikidata:Q94299853",
+      "distance_m": 113,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.538,
+        "lat": 38.0411
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.53759132113631,
+        "lat": 38.041448453048936
+      }
+    },
+    {
+      "id": "brauron-sanctuary",
+      "layer": "sanctuaries.geojson",
+      "name": "Sanctuary of Artemis Brauronia",
+      "wikidata_qid": "Q475497",
+      "pleiades_id": "579879",
+      "stored": [
+        23.9937,
+        37.9262
+      ],
+      "authority": [
+        23.9937,
+        37.9262
+      ],
+      "authority_source": "wikidata:Q475497",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.9937,
+        "lat": 37.9262
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.99371274265728,
+        "lat": 37.92615475869865
+      }
+    },
+    {
+      "id": "rhamnous-sanctuary",
+      "layer": "sanctuaries.geojson",
+      "name": "Sanctuary of Nemesis, Rhamnous",
+      "wikidata_qid": "Q94946184",
+      "pleiades_id": "580034",
+      "stored": [
+        24.0253,
+        38.22
+      ],
+      "authority": [
+        24.0268,
+        38.2176
+      ],
+      "authority_source": "wikidata:Q94946184",
+      "distance_m": 297,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.0268,
+        "lat": 38.2176
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 24.0272724,
+        "lat": 38.21748385
+      }
+    },
+    {
+      "id": "amphiareion",
+      "layer": "sanctuaries.geojson",
+      "name": "Amphiareion of Oropos",
+      "wikidata_qid": "Q474656",
+      "pleiades_id": "540628",
+      "stored": [
+        23.8456,
+        38.2911
+      ],
+      "authority": [
+        23.84555556,
+        38.29138889
+      ],
+      "authority_source": "wikidata:Q474656",
+      "distance_m": 32,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.84555556,
+        "lat": 38.29138889
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.845639996035622,
+        "lat": 38.29100502569067
+      }
+    },
+    {
+      "id": "lebadeia-trophonion",
+      "layer": "sanctuaries.geojson",
+      "name": "Lebadeia (Oracle of Trophonios)",
+      "wikidata_qid": "Q11931280",
+      "pleiades_id": null,
+      "stored": [
+        22.88,
+        38.436
+      ],
+      "authority": [
+        22.875,
+        38.4354
+      ],
+      "authority_source": "wikidata:Q11931280",
+      "distance_m": 441,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.875,
+        "lat": 38.4354
+      },
+      "pl_result": null
+    },
+    {
+      "id": "akraiphia-ptoion",
+      "layer": "sanctuaries.geojson",
+      "name": "Akraiphia + Ptoion sanctuary",
+      "wikidata_qid": "Q38280967",
+      "pleiades_id": null,
+      "stored": [
+        23.225441,
+        38.448329
+      ],
+      "authority": [
+        23.225441,
+        38.448329
+      ],
+      "authority_source": "wikidata:Q38280967",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.225441,
+        "lat": 38.448329
+      },
+      "pl_result": null
+    },
+    {
+      "id": "geraistos-sanctuary",
+      "layer": "sanctuaries.geojson",
+      "name": "Geraistos (Sanctuary of Poseidon)",
+      "wikidata_qid": "Q16571362",
+      "pleiades_id": null,
+      "stored": [
+        24.539,
+        37.977
+      ],
+      "authority": [
+        24.539,
+        37.977
+      ],
+      "authority_source": "wikidata:Q16571362",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.539,
+        "lat": 37.977
+      },
+      "pl_result": null
+    },
+    {
+      "id": "parthenon",
+      "layer": "sanctuaries.geojson",
+      "name": "Parthenon",
+      "wikidata_qid": "Q10288",
+      "pleiades_id": "21797994",
+      "stored": [
+        23.7268,
+        37.9715
+      ],
+      "authority": [
+        23.726601,
+        37.971527
+      ],
+      "authority_source": "wikidata:Q10288",
+      "distance_m": 18,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.726601,
+        "lat": 37.971527
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.72665,
+        "lat": 37.97163
+      }
+    },
+    {
+      "id": "pnyx",
+      "layer": "settlements.geojson",
+      "name": "Pnyx",
+      "wikidata_qid": "Q1125096",
+      "pleiades_id": "136008628",
+      "stored": [
+        23.7193,
+        37.9715
+      ],
+      "authority": [
+        23.719444444444,
+        37.971666666667
+      ],
+      "authority_source": "wikidata:Q1125096",
+      "distance_m": 22,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.719444444444,
+        "lat": 37.971666666667
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.7208578,
+        "lat": 37.9715081
+      }
+    },
+    {
+      "id": "athens-asty",
+      "layer": "settlements.geojson",
+      "name": "Athens (asty)",
+      "wikidata_qid": "Q1524",
+      "pleiades_id": null,
+      "stored": [
+        23.7275,
+        37.9755
+      ],
+      "authority": [
+        23.728055555555557,
+        37.98416666666667
+      ],
+      "authority_source": "wikidata:Q1524",
+      "distance_m": 965,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.728055555555557,
+        "lat": 37.98416666666667
+      },
+      "pl_result": null
+    },
+    {
+      "id": "piraeus-asty",
+      "layer": "settlements.geojson",
+      "name": "Piraeus",
+      "wikidata_qid": "Q13426467",
+      "pleiades_id": null,
+      "stored": [
+        23.645,
+        37.9377
+      ],
+      "authority": [
+        23.64472222222222,
+        37.937222222222225
+      ],
+      "authority_source": "wikidata:Q13426467",
+      "distance_m": 58,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.64472222222222,
+        "lat": 37.937222222222225
+      },
+      "pl_result": null
+    },
+    {
+      "id": "eleusis-asty",
+      "layer": "settlements.geojson",
+      "name": "Eleusis (town)",
+      "wikidata_qid": "Q11918833",
+      "pleiades_id": "579920",
+      "stored": [
+        23.54,
+        38.042
+      ],
+      "authority": [
+        23.541498,
+        38.044135
+      ],
+      "authority_source": "wikidata:Q11918833",
+      "distance_m": 271,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.541498,
+        "lat": 38.044135
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.537401,
+        "lat": 38.041101
+      }
+    },
+    {
+      "id": "deme-thorikos",
+      "layer": "settlements.geojson",
+      "name": "Thorikos",
+      "wikidata_qid": "Q353184",
+      "pleiades_id": "842459208",
+      "stored": [
+        24.0525,
+        37.739
+      ],
+      "authority": [
+        24.05361111,
+        37.73805556
+      ],
+      "authority_source": "wikidata:Q353184",
+      "distance_m": 143,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.05361111,
+        "lat": 37.73805556
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 24.04930880201887,
+        "lat": 37.7374002716967
+      }
+    },
+    {
+      "id": "megara-polis",
+      "layer": "settlements.geojson",
+      "name": "Megara",
+      "wikidata_qid": "Q184864",
+      "pleiades_id": null,
+      "stored": [
+        23.345,
+        37.997
+      ],
+      "authority": [
+        23.3423,
+        37.9949
+      ],
+      "authority_source": "wikidata:Q184864",
+      "distance_m": 332,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.3423,
+        "lat": 37.9949
+      },
+      "pl_result": null
+    },
+    {
+      "id": "thebes-polis",
+      "layer": "settlements.geojson",
+      "name": "Thebes",
+      "wikidata_qid": "Q5760",
+      "pleiades_id": "116141527",
+      "stored": [
+        23.318,
+        38.324
+      ],
+      "authority": [
+        23.317777777777778,
+        38.32083333333333
+      ],
+      "authority_source": "wikidata:Q5760",
+      "distance_m": 353,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.317777777777778,
+        "lat": 38.32083333333333
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.3224642,
+        "lat": 38.31647645
+      }
+    },
+    {
+      "id": "plataia-polis",
+      "layer": "settlements.geojson",
+      "name": "Plataia",
+      "wikidata_qid": "Q742538",
+      "pleiades_id": null,
+      "stored": [
+        23.268,
+        38.22
+      ],
+      "authority": [
+        23.27388,
+        38.22136
+      ],
+      "authority_source": "wikidata:Q742538",
+      "distance_m": 535,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.27388,
+        "lat": 38.22136
+      },
+      "pl_result": null
+    },
+    {
+      "id": "tanagra-polis",
+      "layer": "settlements.geojson",
+      "name": "Tanagra",
+      "wikidata_qid": "Q779310",
+      "pleiades_id": null,
+      "stored": [
+        23.53655,
+        38.32738
+      ],
+      "authority": [
+        23.53655,
+        38.32738
+      ],
+      "authority_source": "wikidata:Q779310",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.53655,
+        "lat": 38.32738
+      },
+      "pl_result": null
+    },
+    {
+      "id": "thespiai-polis",
+      "layer": "settlements.geojson",
+      "name": "Thespiai",
+      "wikidata_qid": "Q12877906",
+      "pleiades_id": null,
+      "stored": [
+        23.157,
+        38.3
+      ],
+      "authority": [
+        23.15,
+        38.30361111
+      ],
+      "authority_source": "wikidata:Q12877906",
+      "distance_m": 731,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.15,
+        "lat": 38.30361111
+      },
+      "pl_result": null
+    },
+    {
+      "id": "chaironeia-polis",
+      "layer": "settlements.geojson",
+      "name": "Chaironeia",
+      "wikidata_qid": "Q549874",
+      "pleiades_id": null,
+      "stored": [
+        22.847,
+        38.495
+      ],
+      "authority": [
+        22.8475,
+        38.495
+      ],
+      "authority_source": "wikidata:Q549874",
+      "distance_m": 44,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.8475,
+        "lat": 38.495
+      },
+      "pl_result": null
+    },
+    {
+      "id": "orchomenos-boeotia",
+      "layer": "settlements.geojson",
+      "name": "Orchomenos (Boeotian)",
+      "wikidata_qid": "Q543895",
+      "pleiades_id": "540987",
+      "stored": [
+        22.977,
+        38.5
+      ],
+      "authority": [
+        22.981,
+        38.493
+      ],
+      "authority_source": "wikidata:Q543895",
+      "distance_m": 853,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.981,
+        "lat": 38.493
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 22.974702,
+        "lat": 38.493319
+      }
+    },
+    {
+      "id": "haliartos-polis",
+      "layer": "settlements.geojson",
+      "name": "Haliartos",
+      "wikidata_qid": "Q359627",
+      "pleiades_id": "540801",
+      "stored": [
+        23.077,
+        38.374
+      ],
+      "authority": [
+        23.08694444,
+        38.37777778
+      ],
+      "authority_source": "wikidata:Q359627",
+      "distance_m": 963,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.08694444,
+        "lat": 38.37777778
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.086604202409887,
+        "lat": 38.37832290643053
+      }
+    },
+    {
+      "id": "kopai-settlement",
+      "layer": "settlements.geojson",
+      "name": "Kopai",
+      "wikidata_qid": "Q5168569",
+      "pleiades_id": "540878",
+      "stored": [
+        23.166666,
+        38.5
+      ],
+      "authority": [
+        23.16666603,
+        38.5
+      ],
+      "authority_source": "wikidata:Q5168569",
+      "distance_m": 0,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.16666603,
+        "lat": 38.5
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.163285,
+        "lat": 38.501525
+      }
+    },
+    {
+      "id": "sikyon-polis",
+      "layer": "settlements.geojson",
+      "name": "Sikyon",
+      "wikidata_qid": "Q368628",
+      "pleiades_id": "807215246",
+      "stored": [
+        22.711,
+        37.984
+      ],
+      "authority": [
+        22.711145,
+        37.984104
+      ],
+      "authority_source": "wikidata:Q368628",
+      "distance_m": 17,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.711145,
+        "lat": 37.984104
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 22.70940570520207,
+        "lat": 37.98449164804185
+      }
+    },
+    {
+      "id": "eretria-polis",
+      "layer": "settlements.geojson",
+      "name": "Eretria",
+      "wikidata_qid": "Q320367",
+      "pleiades_id": "189946519",
+      "stored": [
+        23.792,
+        38.399
+      ],
+      "authority": [
+        23.8022,
+        38.40097
+      ],
+      "authority_source": "wikidata:Q320367",
+      "distance_m": 915,
+      "verdict": "MINOR",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.8022,
+        "lat": 38.40097
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.790156044320693,
+        "lat": 38.39825109390327
+      }
+    },
+    {
+      "id": "chalkis-polis",
+      "layer": "settlements.geojson",
+      "name": "Chalkis",
+      "wikidata_qid": "Q200133",
+      "pleiades_id": null,
+      "stored": [
+        23.596,
+        38.462
+      ],
+      "authority": [
+        23.595,
+        38.4625
+      ],
+      "authority_source": "wikidata:Q200133",
+      "distance_m": 103,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.595,
+        "lat": 38.4625
+      },
+      "pl_result": null
+    },
+    {
+      "id": "karystos-polis",
+      "layer": "settlements.geojson",
+      "name": "Karystos",
+      "wikidata_qid": "Q995656",
+      "pleiades_id": "163292061",
+      "stored": [
+        24.42,
+        38.015
+      ],
+      "authority": [
+        24.420275,
+        38.015791666667
+      ],
+      "authority_source": "wikidata:Q995656",
+      "distance_m": 91,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 24.420275,
+        "lat": 38.015791666667
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 24.4469025,
+        "lat": 38.0377
+      }
+    },
+    {
+      "id": "styra-polis",
+      "layer": "settlements.geojson",
+      "name": "Styra",
+      "wikidata_qid": null,
+      "pleiades_id": "541117",
+      "stored": [
+        24.2618,
+        38.1458
+      ],
+      "authority": [
+        24.2617647,
+        38.1458429
+      ],
+      "authority_source": "pleiades:541117",
+      "distance_m": 6,
+      "verdict": "OK",
+      "wd_result": null,
+      "pl_result": {
+        "ok": true,
+        "lon": 24.2617647,
+        "lat": 38.1458429
+      }
+    },
+    {
+      "id": "areopagus",
+      "layer": "terrain.geojson",
+      "name": "Areopagus",
+      "wikidata_qid": "Q202487",
+      "pleiades_id": "276064291",
+      "stored": [
+        23.725116666666665,
+        37.972791666666666
+      ],
+      "authority": [
+        23.723611111111,
+        37.972222222222
+      ],
+      "authority_source": "wikidata:Q202487",
+      "distance_m": 146,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.723611111111,
+        "lat": 37.972222222222
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.72148,
+        "lat": 37.973737
+      }
+    },
+    {
+      "id": "pnyx-hill",
+      "layer": "terrain.geojson",
+      "name": "Pnyx hill",
+      "wikidata_qid": "Q12880338",
+      "pleiades_id": "136008628",
+      "stored": [
+        23.71925,
+        37.971983333333334
+      ],
+      "authority": [
+        23.71665,
+        37.972604
+      ],
+      "authority_source": "wikidata:Q12880338",
+      "distance_m": 238,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.71665,
+        "lat": 37.972604
+      },
+      "pl_result": {
+        "ok": true,
+        "lon": 23.7208578,
+        "lat": 37.9715081
+      }
+    },
+    {
+      "id": "hill-of-the-nymphs",
+      "layer": "terrain.geojson",
+      "name": "Hill of the Nymphs",
+      "wikidata_qid": "Q12880338",
+      "pleiades_id": null,
+      "stored": [
+        23.71823,
+        37.97367
+      ],
+      "authority": [
+        23.71665,
+        37.972604
+      ],
+      "authority_source": "wikidata:Q12880338",
+      "distance_m": 182,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 23.71665,
+        "lat": 37.972604
+      },
+      "pl_result": null
+    },
+    {
+      "id": "akrocorinth-acropolis",
+      "layer": "terrain.geojson",
+      "name": "Akrocorinth",
+      "wikidata_qid": "Q420810",
+      "pleiades_id": null,
+      "stored": [
+        22.872,
+        37.891
+      ],
+      "authority": [
+        22.870921,
+        37.89142
+      ],
+      "authority_source": "wikidata:Q420810",
+      "distance_m": 106,
+      "verdict": "OK",
+      "wd_result": {
+        "ok": true,
+        "lon": 22.870921,
+        "lat": 37.89142
+      },
+      "pl_result": null
+    }
+  ]
+}
