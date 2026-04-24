@@ -42,11 +42,17 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd }: EditToolba
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
         return;
       }
+      // During 2-point affine map-click picking, the RasterOverlay2Point modal
+      // owns keyboard interaction. Let it handle Esc/E so the one-shot callback
+      // ref in App.tsx is not abandoned while the picker is still mounted.
+      const current = useEditStore.getState().mode;
+      if (current === "pick_control_point") {
+        return;
+      }
       if (e.key === "Escape") {
         setMode("view");
       }
       if (e.key === "e" || e.key === "E") {
-        const current = useEditStore.getState().mode;
         setMode(current === "view" ? "add_point" : "view");
       }
     }

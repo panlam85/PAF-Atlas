@@ -91,7 +91,7 @@ export default function RasterOverlayUploader({ onResult, onCancel }: Props) {
           dataUrl: resultDataUrl,
           widthPx: canvas.width,
           heightPx: canvas.height,
-          oversized: approxBytes > fileSize && fileSize > 3.5 * 1024 * 1024
+          oversized: approxBytes > 3.5 * 1024 * 1024
         });
         setPhase("done");
       } catch (err: unknown) {
