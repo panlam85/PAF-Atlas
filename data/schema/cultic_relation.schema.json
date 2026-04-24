@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://periklean-athens.local/schema/cultic_relation.json",
+  "title": "Attica Cultic Relation",
+  "description": "A cultic or dedicatory association between a place (feature or stub) and a narrative entity (deity, hero, etc.). Distinct from spatial relations — use for dedications, cult links, and naming relationships, not topographic description.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "subject_id",
+    "predicate",
+    "object_id",
+    "confidence",
+    "source_ids"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "subject_id": {
+      "type": "string",
+      "$comment": "Must resolve to a feature (data/layers/*.geojson) or stub (data/stubs/stubs.json). Never a narrative entity."
+    },
+    "predicate": {
+      "type": "string",
+      "enum": [
+        "sacred_to",
+        "dedicated_to",
+        "cult_of",
+        "named_from"
+      ],
+      "$comment": "Closed 4-value cultic predicate set (Ruling C). sacred_to = the place is sacred to the entity; dedicated_to = the structure is dedicated to the entity; cult_of = a cult of the entity is practised here; named_from = the place name derives from the entity."
+    },
+    "object_id": {
+      "type": "string",
+      "$comment": "Must resolve to a narrative entity (data/narrative_entities.json). Hard constraint — a deity cannot be a feature."
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low", "working"]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "period": {
+      "type": "string",
+      "description": "Free-text period label (Archaic, Classical, mythic, etc.)"
+    },
+    "date_range_bce": {
+      "type": "object",
+      "properties": {
+        "start": { "type": "integer" },
+        "end": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "citation_note": {
+      "type": "string"
+    }
+  }
+}
