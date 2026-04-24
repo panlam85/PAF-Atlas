@@ -19,7 +19,7 @@
  */
 
 import { useEffect, useRef, useCallback } from "react";
-import type { Map, MapMouseEvent } from "maplibre-gl";
+import maplibregl, { type Map, type MapMouseEvent } from "maplibre-gl";
 import type { FeatureCollection } from "geojson";
 import type { EditMode, LineTargetLayer, PolygonTargetLayer } from "./useEditStore";
 
@@ -28,6 +28,32 @@ const DRAW_LINE_LAYER = "draw-line-layer";
 const DRAW_VERTEX_LAYER = "draw-vertex-layer";
 const DRAW_FILL_LAYER = "draw-fill-layer";
 const SNAP_DISTANCE_PX = 15;
+
+// ---- Snap utilities -------------------------------------------------------
+
+/**
+ * Return the nearest point on a line segment [a, b] to point p.
+ * All coords are screen pixels [x, y].
+ */
+function nearestPointOnSegment(
+  px: number, py: number,
+  ax: number, ay: number,
+  bx: number, by: number
+): [number, number] {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  if (len2 === 0) return [ax, ay];
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2));
+  return [ax + t * dx, ay + t * dy];
+}
+
+/**
+ * Compute pixel distance between two screen points.
+ */
+function screenDist(ax: number, ay: number, bx: number, by: number): number {
+  return Math.sqrt((ax - bx) ** 2 + (ay - by) ** 2);
+}
 
 // Shoelace formula — returns positive area if CCW, negative if CW
 function signedArea(ring: [number, number][]): number {
@@ -51,27 +77,38 @@ type Props = {
   editMode: EditMode;
   onLineFinished: (coords: [number, number][], targetLayer: LineTargetLayer) => void;
   onPolygonFinished: (ring: [number, number][], targetLayer: PolygonTargetLayer) => void;
+  /** When true, mousemove snaps cursor to nearest vertex or segment within SNAP_DISTANCE_PX. */
+  snapEnabled?: boolean;
 };
 
-export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonFinished }: Props) {
+export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonFinished, snapEnabled = false }: Props) {
   const verticesRef = useRef<[number, number][]>([]);
   const isDrawing = editMode === "draw_line" || editMode === "draw_polygon";
   const editModeRef = useRef<EditMode>(editMode);
+  const snapEnabledRef = useRef(snapEnabled);
+  // snappedLngLat holds the current snapped position (null = no snap active)
+  const snappedLngLatRef = useRef<[number, number] | null>(null);
+  // MapLibre marker used as the snap crosshair indicator
+  const snapMarkerRef = useRef<maplibregl.Marker | null>(null);
 
-  // Keep ref current so stable event handlers read latest mode
-  useEffect(() => {
-    editModeRef.current = editMode;
-  }, [editMode]);
+  // Keep refs current so stable event handlers read latest values
+  useEffect(() => { editModeRef.current = editMode; }, [editMode]);
+  useEffect(() => { snapEnabledRef.current = snapEnabled; }, [snapEnabled]);
 
   const finishOnLineFinishedRef = useRef(onLineFinished);
   const finishOnPolygonFinishedRef = useRef(onPolygonFinished);
   useEffect(() => { finishOnLineFinishedRef.current = onLineFinished; }, [onLineFinished]);
   useEffect(() => { finishOnPolygonFinishedRef.current = onPolygonFinished; }, [onPolygonFinished]);
 
-  // Reset vertices when mode exits drawing
+  // Reset vertices + snap indicator when mode exits drawing
   useEffect(() => {
     if (!isDrawing) {
       verticesRef.current = [];
+      snappedLngLatRef.current = null;
+      if (snapMarkerRef.current) {
+        snapMarkerRef.current.remove();
+        snapMarkerRef.current = null;
+      }
       updateDraw(map);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -180,6 +217,124 @@ export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonF
     }
   }
 
+  /**
+   * Compute the best snap position for the current cursor screen point.
+   * Scans all rendered features within the viewport:
+   *   1. Vertex snap (nearest vertex within SNAP_DISTANCE_PX)
+   *   2. Segment snap (nearest point on a segment within SNAP_DISTANCE_PX)
+   * Returns null if no snap candidate is close enough.
+   */
+  function computeSnap(m: Map, screenX: number, screenY: number): [number, number] | null {
+    const features = m.queryRenderedFeatures(undefined, {});
+    let bestDist = SNAP_DISTANCE_PX;
+    let bestLngLat: [number, number] | null = null;
+
+    for (const f of features) {
+      const geom = f.geometry;
+      if (!geom) continue;
+
+      let ringsList: [number, number][][] = [];
+      if (geom.type === "LineString") {
+        ringsList = [geom.coordinates as [number, number][]];
+      } else if (geom.type === "MultiLineString") {
+        ringsList = geom.coordinates as [number, number][][];
+      } else if (geom.type === "Polygon") {
+        ringsList = geom.coordinates as [number, number][][];
+      } else if (geom.type === "MultiPolygon") {
+        for (const poly of geom.coordinates) {
+          ringsList.push(...(poly as [number, number][][]));
+        }
+      } else if (geom.type === "Point") {
+        const pt = geom.coordinates as [number, number];
+        const screen = m.project(pt);
+        const d = screenDist(screenX, screenY, screen.x, screen.y);
+        if (d < bestDist) { bestDist = d; bestLngLat = pt; }
+        continue;
+      } else if (geom.type === "MultiPoint") {
+        for (const pt of geom.coordinates as [number, number][]) {
+          const screen = m.project(pt);
+          const d = screenDist(screenX, screenY, screen.x, screen.y);
+          if (d < bestDist) { bestDist = d; bestLngLat = pt; }
+        }
+        continue;
+      }
+
+      for (const ring of ringsList) {
+        for (let i = 0; i < ring.length; i++) {
+          const coord = ring[i];
+          if (!coord) continue;
+          // Vertex snap
+          const screen = m.project(coord);
+          const d = screenDist(screenX, screenY, screen.x, screen.y);
+          if (d < bestDist) { bestDist = d; bestLngLat = coord; }
+
+          // Segment snap (to midpoint of segment)
+          const nextCoord = ring[i + 1];
+          if (!nextCoord) continue;
+          const sA = m.project(coord);
+          const sB = m.project(nextCoord);
+          const [sx, sy] = nearestPointOnSegment(screenX, screenY, sA.x, sA.y, sB.x, sB.y);
+          const segDist = screenDist(screenX, screenY, sx, sy);
+          if (segDist < bestDist) {
+            bestDist = segDist;
+            // Unproject the screen snap point back to lnglat
+            const unprojected = m.unproject([sx, sy]);
+            bestLngLat = [unprojected.lng, unprojected.lat];
+          }
+        }
+      }
+    }
+
+    return bestLngLat;
+  }
+
+  function updateSnapMarker(m: Map, lngLat: [number, number] | null) {
+    if (lngLat === null) {
+      if (snapMarkerRef.current) {
+        snapMarkerRef.current.remove();
+        snapMarkerRef.current = null;
+      }
+      snappedLngLatRef.current = null;
+      return;
+    }
+
+    snappedLngLatRef.current = lngLat;
+
+    if (!snapMarkerRef.current) {
+      // Build a small crosshair element: white circle with 2px cyan outline
+      const el = document.createElement("div");
+      el.style.cssText = [
+        "width:14px",
+        "height:14px",
+        "border-radius:50%",
+        "background:rgba(255,255,255,0.9)",
+        "border:2px solid #06b6d4",
+        "box-shadow:0 0 0 1px rgba(0,0,0,0.4)",
+        "pointer-events:none"
+      ].join(";");
+
+      snapMarkerRef.current = new maplibregl.Marker({ element: el, anchor: "center" })
+        .setLngLat(lngLat)
+        .addTo(m);
+    } else {
+      snapMarkerRef.current.setLngLat(lngLat);
+    }
+  }
+
+  const handleMouseMove = useCallback(
+    (e: MapMouseEvent) => {
+      const mode = editModeRef.current;
+      if (!snapEnabledRef.current) return;
+      if (mode !== "draw_line" && mode !== "draw_polygon") return;
+      if (!map) return;
+
+      const snapped = computeSnap(map, e.point.x, e.point.y);
+      updateSnapMarker(map, snapped);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [map]
+  );
+
   const handleClick = useCallback(
     (e: MapMouseEvent & { originalEvent: MouseEvent }) => {
       const mode = editModeRef.current;
@@ -189,7 +344,11 @@ export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonF
       // dblclick fires two single clicks first — we finish on the first of the pair
       // so use the dblclick event instead (registered separately below)
 
-      const { lng, lat } = e.lngLat;
+      // Use snapped position if snap is enabled and we have a snap candidate
+      const raw = e.lngLat;
+      const snapped = snapEnabledRef.current ? snappedLngLatRef.current : null;
+      const lng = snapped ? snapped[0] : raw.lng;
+      const lat = snapped ? snapped[1] : raw.lat;
       const verts = verticesRef.current;
 
       // Polygon: snap close if near first vertex
@@ -255,14 +414,21 @@ export default function DrawingLayer({ map, editMode, onLineFinished, onPolygonF
 
     map.on("click", handleClick);
     map.on("dblclick", handleDblClick);
+    map.on("mousemove", handleMouseMove);
     window.addEventListener("keydown", handleKeydown);
 
     return () => {
       map.off("click", handleClick);
       map.off("dblclick", handleDblClick);
+      map.off("mousemove", handleMouseMove);
       window.removeEventListener("keydown", handleKeydown);
+      // Remove snap marker on cleanup
+      if (snapMarkerRef.current) {
+        snapMarkerRef.current.remove();
+        snapMarkerRef.current = null;
+      }
     };
-  }, [map, handleClick, handleDblClick, handleKeydown]);
+  }, [map, handleClick, handleDblClick, handleKeydown, handleMouseMove]);
 
   return null;
 }

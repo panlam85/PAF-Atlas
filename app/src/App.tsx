@@ -80,6 +80,10 @@ export default function App() {
   const [lineDraftId, setLineDraftId] = useState<string | null>(null);
   const [polygonDraftId, setPolygonDraftId] = useState<string | null>(null);
 
+  // Snap toggle — enabled during draw_line / draw_polygon modes
+  const [snapEnabled, setSnapEnabled] = useState(false);
+  const handleSnapToggle = useCallback(() => setSnapEnabled((v) => !v), []);
+
   // Stubs loaded for relations editor autocomplete
   const [stubs, setStubs] = useState<Stub[]>([]);
 
@@ -445,6 +449,8 @@ export default function App() {
         <EditToolbar
           onMapPickStart={handleMapPickStart}
           onMapPickEnd={handleMapPickEnd}
+          snapEnabled={snapEnabled}
+          onSnapToggle={handleSnapToggle}
         />
         {/* Toggle reference panel */}
         <button
@@ -486,6 +492,7 @@ export default function App() {
             editMode={editMode}
             onLineFinished={handleLineFinished}
             onPolygonFinished={handlePolygonFinished}
+            snapEnabled={snapEnabled}
           />
 
           <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />

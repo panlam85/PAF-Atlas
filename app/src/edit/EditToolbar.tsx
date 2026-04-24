@@ -22,9 +22,13 @@ type EditToolbarProps = {
   onMapPickStart: (cb: (lnglat: [number, number]) => void) => void;
   /** Deregisters the map-click callback. */
   onMapPickEnd: () => void;
+  /** Whether vertex/segment snapping is enabled during draw modes. */
+  snapEnabled?: boolean;
+  /** Toggle snap on/off. */
+  onSnapToggle?: () => void;
 };
 
-export default function EditToolbar({ onMapPickStart, onMapPickEnd }: EditToolbarProps) {
+export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled = false, onSnapToggle }: EditToolbarProps) {
   const mode = useEditStore((s) => s.mode);
   const setMode = useEditStore((s) => s.setMode);
   const pendingDrafts = useEditStore((s) => s.pendingDrafts);
@@ -55,6 +59,9 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd }: EditToolba
       }
       if (e.key === "e" || e.key === "E") {
         setMode(current === "view" ? "add_point" : "view");
+      }
+      if ((e.key === "s" || e.key === "S") && (current === "draw_line" || current === "draw_polygon")) {
+        onSnapToggle?.();
       }
     }
     window.addEventListener("keydown", handleKey);
@@ -166,6 +173,16 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd }: EditToolba
         </div>
 
         <div className="edit-toolbar-actions">
+          {(mode === "draw_line" || mode === "draw_polygon") && onSnapToggle && (
+            <button
+              className={`edit-btn edit-btn--snap${snapEnabled ? " edit-btn--active" : ""}`}
+              onClick={onSnapToggle}
+              title={`Snapping ${snapEnabled ? "ON" : "OFF"} — press S to toggle`}
+              aria-pressed={snapEnabled}
+            >
+              ⊕ Snap {snapEnabled ? "on" : "off"}
+            </button>
+          )}
           <button
             className={`edit-btn edit-btn--badge${draftsOpen ? " edit-btn--active" : ""}`}
             onClick={() => setDraftsOpen((o) => !o)}
