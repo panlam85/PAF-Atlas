@@ -1,0 +1,106 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Eridanos_visible",
+    "kind": "river",
+    "confidence": "high",
+    "id": "eridanos-visible",
+    "source_ids": [
+      "topos-eridanos"
+    ],
+    "period": "Periklean_5C_BCE",
+    "evidence_level": "identified",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "updated_by": {
+        "slug": "pafsa",
+        "role": "content_agent",
+        "display_name": "Pafsa"
+      },
+      "updated_at": "2026-04-24T00:00:00Z",
+      "version": 2,
+      "source_of_record": "manual",
+      "changeset_id": "pafsa-r11-stream-b-2026-04-24"
+    },
+    "notes": "Visible Eridanos channel through Kerameikos archaeological site (17 verts, ~207 m). OSM ways 217230510+217230509+62955576 (waterway=stream, name=Ηριδανός), concatenated SE->NW. Above-ground exposure across Kerameikos cemetery; outside this reach the Eridanos is culverted under the Stoa Poikile, Agora, and modern Plaka. Authority: OSM + Knigge 1991 (Kerameikos guide).",
+    "name_grc": "Ἠριδανός"
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        23.718973,
+        37.977874
+      ],
+      [
+        23.718913,
+        37.977928
+      ],
+      [
+        23.718735,
+        37.978064
+      ],
+      [
+        23.718684,
+        37.978089
+      ],
+      [
+        23.718658,
+        37.978101
+      ],
+      [
+        23.718569,
+        37.97814
+      ],
+      [
+        23.718466,
+        37.978182
+      ],
+      [
+        23.718288,
+        37.978264
+      ],
+      [
+        23.717844,
+        37.978477
+      ],
+      [
+        23.717725,
+        37.978545
+      ],
+      [
+        23.717655,
+        37.978597
+      ],
+      [
+        23.717576,
+        37.978661
+      ],
+      [
+        23.717526,
+        37.978709
+      ],
+      [
+        23.717469,
+        37.978773
+      ],
+      [
+        23.717408,
+        37.978854
+      ],
+      [
+        23.717319,
+        37.979031
+      ],
+      [
+        23.717285,
+        37.979096
+      ]
+    ]
+  }
+}
