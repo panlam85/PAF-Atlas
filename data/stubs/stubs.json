@@ -710,5 +710,1622 @@
       "paus-periegesis-1-42"
     ],
     "notes": "Larger of two Megarian acropoleis. Paus. 1.42."
+  },
+  {
+    "id": "parnes-mountain",
+    "name": "Mt. Parnes",
+    "kind": "mountain",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-32",
+      "strabo-9-1-24"
+    ],
+    "region": "Diakria",
+    "period": "Classical",
+    "notes": "Paus. 1.32.1 names Parnes among Attic mountains. Modern: Mt. Parnitha, highest of Attica (1,413 m). Phyle fortress sits on SE spur."
+  },
+  {
+    "id": "ardettos-hill",
+    "name": "Ardettos Hill",
+    "kind": "hill",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.19.6 ἐς τὸ γυμνάσιον τὸ Ἀρδέττου... Small hill E of Ilissos above stadium; site of heliastic oath. Modern: Ardettos knoll above Panathenaic Stadium."
+  },
+  {
+    "id": "agrae",
+    "name": "Agrai (riverside district)",
+    "kind": "quarter",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-19",
+      "paus-periegesis-1-22"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.19.6 ἐν Ἄγραις. SE extramural district along Ilissos; temple-artemis-agrotera and temple-aphrodite-in-gardens located here (already stubs)."
+  },
+  {
+    "id": "kepoi-gardens",
+    "name": "Kepoi (the Gardens)",
+    "kind": "sanctuary_district",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "part_of": "agrae",
+    "notes": "Paus. 1.19.2 ἐν κήποις. District of the temple-aphrodite-in-gardens. Absorbs into agrae precinct."
+  },
+  {
+    "id": "tripods-street",
+    "name": "Street of the Tripods",
+    "kind": "street",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-20"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.20.1 τριπόδων. Choragic monuments lined street running E from Theater of Dionysos around Acropolis. monument-of-lysikrates sits here."
+  },
+  {
+    "id": "altar-of-mercy",
+    "name": "Altar of Eleos (Mercy)",
+    "kind": "altar",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-17"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.17.1 Ἐλέους βωμός. Placed in Agora by Paus.; exact structure not identified — possibly altar 12-gods, possibly distinct."
+  },
+  {
+    "id": "gymnasium-of-ptolemy",
+    "name": "Gymnasium of Ptolemy",
+    "kind": "gymnasium",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-17"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.17.2 Πτολεμαίου γυμνάσιον. Hellenistic gymnasium near Agora; location disputed (Theseion area vs E Agora)."
+  },
+  {
+    "id": "bouleuterion-of-five-hundred",
+    "name": "Bouleuterion of the Five Hundred",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-3"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "part_of": "athenian-agora",
+    "notes": "Agora W side; duplicate semantic of existing stub 'bouleuterion'. Keep as explicit spelling variant here for relation-ref resolution; Jacobs may alias to 'bouleuterion'."
+  },
+  {
+    "id": "stoa-of-twelve-gods-painting",
+    "name": "Stoa of Twelve Gods (painting context)",
+    "kind": "civic_building",
+    "confidence": "low",
+    "evidence_level": "conjectural",
+    "source_ids": [
+      "paus-periegesis-1-3"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.3.3 describes painting in/near the Zeus Eleutherios stoa (Royal Stoa area). Semantic near-dup of altar-of-twelve-gods + royal-stoa. Retain because relation refs to 'stoa-with-twelve-gods-painting' specifically."
+  },
+  {
+    "id": "sanctuary-mother-of-gods-metroon",
+    "name": "Metroon / Sanctuary of the Mother of the Gods",
+    "kind": "civic_building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-3"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "part_of": "athenian-agora",
+    "notes": "Agora W side, merged with old bouleuterion. Paus. 1.3.5. Alias of existing 'metroon' stub."
+  },
+  {
+    "id": "sanctuary-aphrodite-ourania",
+    "name": "Sanctuary of Aphrodite Ourania",
+    "kind": "sanctuary",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-14"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.14.7 Ἀφροδίτης Οὐρανίας. NW Agora, excavated altar."
+  },
+  {
+    "id": "sanctuary-serapis",
+    "name": "Sanctuary of Sarapis",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-18"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.18.4. Between Agora and Olympieion, N slope of Acropolis area."
+  },
+  {
+    "id": "sanctuary-of-dioscuri-athens",
+    "name": "Anakeion (Sanctuary of the Dioscuri)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-18"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.18.1. N slope of Acropolis. Excavated fragments; full location debated."
+  },
+  {
+    "id": "altar-ilisian-muses",
+    "name": "Altar of the Ilissian Muses",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "part_of": "ilissos-river",
+    "notes": "Paus. 1.19.5 on the Ilissos. Exact spot not fixed."
+  },
+  {
+    "id": "altar-zephyr",
+    "name": "Altar of Zephyr",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.37.2 on Sacred Way. Specific spot unfixed."
+  },
+  {
+    "id": "altar-of-love",
+    "name": "Altar of Eros",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-30"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "part_of": "academy-of-plato",
+    "notes": "Paus. 1.30.1 at entrance of the Academy."
+  },
+  {
+    "id": "altar-zeus-meilichius",
+    "name": "Altar of Zeus Meilichios (Kephisos crossing)",
+    "kind": "altar",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.37.4 on Sacred Way near cephissus-athens crossing."
+  },
+  {
+    "id": "temple-olympian-zeus-athens",
+    "name": "Olympieion (spelling variant)",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-18"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Alias candidate for existing 'olympieion' stub. Retained for relation-ref resolution; Jacobs may alias."
+  },
+  {
+    "id": "sanctuary-apollo-delphinius-athens",
+    "name": "Sanctuary of Apollo Delphinios (Athens)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.19.1. Spelling variant for resolution; matches existing 'sanctuary-apollo-delphinius'."
+  },
+  {
+    "id": "statue-pythian-apollo-athens",
+    "name": "Statue of Apollo Pythios (Athens)",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.19.1. Sub-feature of sanctuary-apollo-delphinius precinct."
+  },
+  {
+    "id": "precinct-artemis-on-academy-road",
+    "name": "Precinct of Artemis (on Academy road)",
+    "kind": "sanctuary",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-29"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.29.2 on the road from Dipylon to Academy."
+  },
+  {
+    "id": "sanctuary-of-dionysus-eleuthereus",
+    "name": "Sanctuary of Dionysos Eleuthereus",
+    "kind": "sanctuary",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-20"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "S slope of Acropolis; theater + temple. Alias of existing 'sanctuary-dionysus-eleuthereus' stub (spelling)."
+  },
+  {
+    "id": "procession-preparation-building",
+    "name": "Procession-preparation building (Pompeion variant)",
+    "kind": "building",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-2",
+      "mincult-kerameikos"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "part_of": "kerameikos",
+    "notes": "Alias candidate for existing 'pompeion' stub. Retained for resolution; Jacobs may alias."
+  },
+  {
+    "id": "panathenaic-procession-ship",
+    "name": "Panathenaic procession ship-cart",
+    "kind": "ritual_object",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-29"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Wheeled cart in the form of a ship used in Panathenaia; not a fixed geographic feature. Flag for potential drop."
+  },
+  {
+    "id": "sanctuary-demeter-kore",
+    "name": "Sanctuary of Demeter and Kore (generic)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-37",
+      "paus-periegesis-1-38"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Spelling variant for the Eleusis complex in relation refs. Alias candidate to 'eleusis-sanctuary'."
+  },
+  {
+    "id": "sanctuary-of-metaneira",
+    "name": "Sanctuary of Metaneira",
+    "kind": "sanctuary",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Paus. 1.39.1. Along Sacred Way near Eleusis. Exact location unconfirmed."
+  },
+  {
+    "id": "basileia-of-crocon",
+    "name": "Kingdom of Krokon (palace site)",
+    "kind": "settlement",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-38"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Paus. 1.38.2. Hero-ancestor site on Sacred Way."
+  },
+  {
+    "id": "palaistra-of-cercyon",
+    "name": "Palaistra of Kerkyon",
+    "kind": "landmark",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Paus. 1.39.3. Mythic wrestling-site on Sacred Way; traditional site E of Eleusis."
+  },
+  {
+    "id": "rheitoi-streams",
+    "name": "Rheitoi (Twin Streams)",
+    "kind": "river",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-38",
+      "thuc-2-15"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Paus. 1.38.1 ῥειτοί. Salt-water streams crossed by Sacred Way between Athens and Eleusis, at modern Skaramangas."
+  },
+  {
+    "id": "skiron-torrent",
+    "name": "Skiron (winter torrent)",
+    "kind": "river",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-36"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Paus. 1.36.4 χειμάρρους ὃν καλοῦσι Σκίρωνα. Seasonal torrent near start of Sacred Way."
+  },
+  {
+    "id": "sanctuary-demeter-phalerum",
+    "name": "Sanctuary of Demeter (Phaleron)",
+    "kind": "sanctuary",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "part_of": "phaleron",
+    "notes": "Paus. 1.1.4. At Phaleron, tradition of first disembarkation."
+  },
+  {
+    "id": "temple-athena-sciras",
+    "name": "Temple of Athena Skiras",
+    "kind": "temple",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "paus-periegesis-1-36"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "part_of": "phaleron",
+    "notes": "Paus. 1.1.4 (Phaleron) + 1.36.4 (Skiron connection). Athena Skiras cult; site at Phaleron tied to Theseus-return tradition."
+  },
+  {
+    "id": "temple-zeus-phalerum",
+    "name": "Temple of Zeus (Phaleron)",
+    "kind": "temple",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "part_of": "phaleron",
+    "notes": "Paus. 1.1.4."
+  },
+  {
+    "id": "temple-hera-phalerum",
+    "name": "Temple of Hera (Phaleron to Athens road)",
+    "kind": "temple",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "notes": "Paus. 1.1.5. On road Phaleron→Athens."
+  },
+  {
+    "id": "phalerum-to-athens-road",
+    "name": "Phaleron–Athens road",
+    "kind": "road",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.1.4–1.2.1. ~5 km SE corridor, follows approximately modern Syngrou Avenue."
+  },
+  {
+    "id": "sanctuary-aphrodite-euploia-piraeus",
+    "name": "Sanctuary of Aphrodite Euploia (Piraeus)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Piraeus",
+    "period": "Classical",
+    "part_of": "piraeus-asty",
+    "notes": "Paus. 1.1.3. Harbor-protector cult on Piraeus Akte peninsula."
+  },
+  {
+    "id": "temple-artemis-munychia",
+    "name": "Temple of Artemis Mounychia",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "xen-hell-2-4-20"
+    ],
+    "region": "Piraeus",
+    "period": "Classical",
+    "part_of": "piraeus-asty",
+    "notes": "On Mounychia hill (mod. Kastella). Xen. Hell. 2.4.11 places the decisive 403 BCE action here."
+  },
+  {
+    "id": "altar-of-amphiaraion",
+    "name": "Great Altar of the Amphiareion",
+    "kind": "altar",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-34",
+      "vici-amphiaraion-altar"
+    ],
+    "region": "Oropos",
+    "period": "Classical",
+    "part_of": "amphiareion",
+    "notes": "Paus. 1.34.3 describes altar divided into five parts. Preserved at sanctuary."
+  },
+  {
+    "id": "prytaneion-megara",
+    "name": "Prytaneion of Megara",
+    "kind": "civic_building",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43. In the agora of Megara. Alcathous and successor tombs here."
+  },
+  {
+    "id": "megara-agora",
+    "name": "Agora of Megara",
+    "kind": "civic_space",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.2. Central agora of Megara-asty."
+  },
+  {
+    "id": "townhall-megara",
+    "name": "Council-hall / Aisymnion of Megara",
+    "kind": "civic_building",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.3. Variant label 'aesymnium'."
+  },
+  {
+    "id": "aesymnium",
+    "name": "Aisymnion of Megara",
+    "kind": "civic_building",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.43.3. Tomb of Aisymnos + council-hall variant."
+  },
+  {
+    "id": "hero-shrine-alcathous",
+    "name": "Hero-shrine of Alkathoos",
+    "kind": "shrine",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.43.4. On acropolis of Megara (alcathous-acropolis)."
+  },
+  {
+    "id": "hero-shrine-pandion-megara",
+    "name": "Hero-shrine of Pandion (Megara)",
+    "kind": "shrine",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.41.6. On alcathous-acropolis."
+  },
+  {
+    "id": "sanctuary-apollo-prostaterius",
+    "name": "Sanctuary of Apollo Prostaterios (Megara)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.2. On road to Pagae."
+  },
+  {
+    "id": "sanctuary-apollo-latous",
+    "name": "Sanctuary of Apollo Latoös",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.10. Megara-Corinth border road."
+  },
+  {
+    "id": "sanctuary-dionysus-megara",
+    "name": "Sanctuary of Dionysos (Megara)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.5."
+  },
+  {
+    "id": "temple-aphrodite-praxis-megara",
+    "name": "Temple of Aphrodite Praxis (Megara)",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.6."
+  },
+  {
+    "id": "sanctuary-tyche-megara",
+    "name": "Sanctuary of Tyche (Megara)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.6."
+  },
+  {
+    "id": "sanctuary-demeter-malophorus",
+    "name": "Sanctuary of Demeter Malophoros (Megara-Nisaia)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.3. On slope toward Nisaia."
+  },
+  {
+    "id": "sanctuary-demeter-thesmophoros-megara",
+    "name": "Sanctuary of Demeter Thesmophoros (Megara)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.42.6. In Megara city."
+  },
+  {
+    "id": "temple-apollo-artemis-megara",
+    "name": "Temple of Apollo and Artemis (Megara)",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.44.2."
+  },
+  {
+    "id": "temple-muses-zeus-megara",
+    "name": "Temple of Muses and Zeus (Megara)",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.6."
+  },
+  {
+    "id": "temple-athena-alcathous-acropolis",
+    "name": "Temple of Athena (Alkathoos acropolis)",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.42.4. On Megara's NE acropolis (alcathous-acropolis)."
+  },
+  {
+    "id": "temple-zeus-aphesius",
+    "name": "Temple of Zeus Aphesios",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.9. On mountain Geraneia segment of Megara-Corinth road."
+  },
+  {
+    "id": "olympieum-megara",
+    "name": "Olympieion of Megara",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-40"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.40.4. In Megara city."
+  },
+  {
+    "id": "sanctuary-of-melampus",
+    "name": "Sanctuary of Melampous (near Aegosthena)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.5. Between Pagae and Aegosthena."
+  },
+  {
+    "id": "temple-of-isis-megara",
+    "name": "Temple of Isis (Megara)",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.41.3. Late addition in Megara; Egyptian cult."
+  },
+  {
+    "id": "temple-of-ajax",
+    "name": "Temple of Ajax (Salamis)",
+    "kind": "temple",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-35"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.35.3. Salamis town. aka sanctuary-athena-aeantis."
+  },
+  {
+    "id": "statue-of-ajax",
+    "name": "Statue of Ajax (Salamis)",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-35"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.35.3. Inside Ajax temple."
+  },
+  {
+    "id": "sanctuary-athena-aeantis",
+    "name": "Sanctuary of Athena Aiantis (Salamis)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-35"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.35.3. Alternate name for Salamis Ajax complex."
+  },
+  {
+    "id": "sanctuary-athena-nike-megara",
+    "name": "Sanctuary of Athena Nike (Megara)",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.42.4. On alcathous-acropolis."
+  },
+  {
+    "id": "theagenes-fountain",
+    "name": "Fountain of Theagenes (Megara)",
+    "kind": "fountain",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-40"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.40.1. In Megara city; preserved remains at Krene Theagenous, mod. coords known."
+  },
+  {
+    "id": "sithnid-water",
+    "name": "Spring of the Sithnid Nymphs",
+    "kind": "spring",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-40"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.40.1. Source of Theagenes fountain."
+  },
+  {
+    "id": "straight-street-megara",
+    "name": "Straight Street (Megara)",
+    "kind": "street",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43.3."
+  },
+  {
+    "id": "altar-of-achelous-megara",
+    "name": "Altar of Acheloos (Megara)",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.41.1."
+  },
+  {
+    "id": "monument-of-nisus",
+    "name": "Monument of Nisos",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-19"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.19.6, 1.39.5. Variant placement: Paus distinguishes Nisos tomb at Athens vs Nisaia name."
+  },
+  {
+    "id": "precinct-lakios",
+    "name": "Precinct of Lakios",
+    "kind": "sanctuary",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.37.2. On Sacred Way at Lakiadai deme."
+  },
+  {
+    "id": "scironian-road",
+    "name": "Skironian Road",
+    "kind": "road",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.6–10. Coast road Megara→Corinth along Geraneia."
+  },
+  {
+    "id": "eleusis-megara-road",
+    "name": "Eleusis–Megara road",
+    "kind": "road",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.39–1.40. Coastal Thriasia→Megaris."
+  },
+  {
+    "id": "pagae-route",
+    "name": "Megara–Pagae road",
+    "kind": "road",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.4. Interior Megarid road to NW."
+  },
+  {
+    "id": "minoa-island",
+    "name": "Minoa (islet off Nisaia)",
+    "kind": "island",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "thuc-4-66"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Thuc. 4.66–68. Small islet linked to Nisaia by causeway; Thucydidean fortification."
+  },
+  {
+    "id": "erenea-megaris",
+    "name": "Erenea (Megarid)",
+    "kind": "settlement",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.4. Coastal village between Megara and Aegosthena."
+  },
+  {
+    "id": "hilly-megaris-bordering-boeotia",
+    "name": "Megaris hill-country (Boeotia border)",
+    "kind": "landscape",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.4. N Megaris uplands toward Kithairon."
+  },
+  {
+    "id": "molurian-rock",
+    "name": "Molourian Rock (Scironian cliffs)",
+    "kind": "landmark",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "notes": "Paus. 1.44.7. Coastal cliff between Megara and Corinth."
+  },
+  {
+    "id": "tomb-anthemocritus",
+    "name": "Tomb of Anthemokritos",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-36"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.36.3. On Sacred Way, near start from Athens."
+  },
+  {
+    "id": "stele-molottus",
+    "name": "Stele of Molottos",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.37.1."
+  },
+  {
+    "id": "monument-theodorus",
+    "name": "Monument of Theodoros",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-37"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.37.1."
+  },
+  {
+    "id": "tomb-of-alope",
+    "name": "Tomb of Alope",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.39.3. Near Eleusis."
+  },
+  {
+    "id": "tomb-of-hyllus",
+    "name": "Tomb of Hyllos",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.44.10. On Scironian Road (Megaris)."
+  },
+  {
+    "id": "tomb-of-hippolyte",
+    "name": "Tomb of Hippolyte",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.41.7. Outside Megara."
+  },
+  {
+    "id": "tomb-of-megareus",
+    "name": "Tomb of Megareus",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.41.3."
+  },
+  {
+    "id": "tomb-of-lelex",
+    "name": "Tomb of Lelex",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.44.3. Megara-Nisaia road."
+  },
+  {
+    "id": "tomb-of-autonoe",
+    "name": "Tomb of Autonoe",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.44.5."
+  },
+  {
+    "id": "tomb-of-alcmena",
+    "name": "Tomb of Alkmene",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.41.1. In Megara."
+  },
+  {
+    "id": "tomb-of-callipolis",
+    "name": "Tomb of Kallipolis",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.42.7."
+  },
+  {
+    "id": "grave-of-orsippus",
+    "name": "Grave of Orsippos",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.44.1. Megara; Olympic victor stele preserved."
+  },
+  {
+    "id": "grave-of-coroebus",
+    "name": "Grave of Koroibos",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.43.8. Megara."
+  },
+  {
+    "id": "grave-of-ion",
+    "name": "Grave of Ion",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.31.3. At Potamos deme."
+  },
+  {
+    "id": "grave-of-tereus",
+    "name": "Grave of Tereus",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-41"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.41.8. Megara."
+  },
+  {
+    "id": "monument-cranaus",
+    "name": "Monument of Kranaos",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.31.3. Lamptrai."
+  },
+  {
+    "id": "monument-erysichthon",
+    "name": "Monument of Erysichthon",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-31"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.31.2. On road to Prasiai."
+  },
+  {
+    "id": "monument-antiope",
+    "name": "Monument of Antiope",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-2"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.2.1. Between Peiraeus and Athens."
+  },
+  {
+    "id": "monument-molossus",
+    "name": "Monument of Molossos",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.1.5. Between Phaleron and Athens."
+  },
+  {
+    "id": "grave-of-athenians-at-marathon",
+    "name": "Athenians' Grave at Marathon",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-32"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.32.3. The Soros — already modelled as marathon-soros in funerary layer; retained for relation-ref resolution."
+  },
+  {
+    "id": "grave-of-plataeans-and-slaves",
+    "name": "Plataeans' and Slaves' Grave at Marathon",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-32"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.32.3. Secondary tumulus, location identified by Marinatos 1970 at Vrana valley but disputed."
+  },
+  {
+    "id": "tomb-of-pyrgo",
+    "name": "Tomb of Pyrgo (Megara)",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.43.4."
+  },
+  {
+    "id": "tomb-of-iphinoe",
+    "name": "Tomb of Iphinoe (Megara)",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.43.4."
+  },
+  {
+    "id": "grave-of-astycratea",
+    "name": "Grave of Astykrateia (Megara)",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.43.2."
+  },
+  {
+    "id": "grave-of-manto",
+    "name": "Grave of Manto (Megara)",
+    "kind": "tomb",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.43.2."
+  },
+  {
+    "id": "shrine-of-ino-leucothea",
+    "name": "Shrine of Ino Leukothea (Megara)",
+    "kind": "shrine",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-42"
+    ],
+    "region": "Attica",
+    "period": "Classical",
+    "notes": "Paus. 1.42.7."
+  },
+  {
+    "id": "statue-mnesimache",
+    "name": "Statue of Mnesimache (Rhamnous)",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-33"
+    ],
+    "region": "Diakria",
+    "period": "Classical",
+    "part_of": "rhamnous-sanctuary",
+    "notes": "Paus. 1.33.1."
+  },
+  {
+    "id": "statue-boy-hair-offering",
+    "name": "Statue of boy offering hair (Rhamnous)",
+    "kind": "monument",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-33"
+    ],
+    "region": "Diakria",
+    "period": "Classical",
+    "part_of": "rhamnous-sanctuary",
+    "notes": "Paus. 1.33.1."
+  },
+  {
+    "id": "unknown-gods-altars",
+    "name": "Altars of Unknown Gods (Phaleron)",
+    "kind": "altar",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "part_of": "phaleron",
+    "notes": "Paus. 1.1.4 ἀγνώστων θεῶν. Not the same as the NT 'Unknown God' on Areopagus (which Paus does not name)."
+  },
+  {
+    "id": "heroes-altars",
+    "name": "Altars of Heroes (Phaleron)",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "part_of": "phaleron",
+    "notes": "Paus. 1.1.4."
+  },
+  {
+    "id": "androgeos-altar",
+    "name": "Altar of Androgeos",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-1"
+    ],
+    "region": "Phaleron",
+    "period": "Classical",
+    "part_of": "phaleron",
+    "notes": "Paus. 1.1.4. Under alt name 'hero' — at Phaleron."
+  },
+  {
+    "id": "athens-piraeus-intermediate-urban-area",
+    "name": "Long Walls corridor (Athens–Piraeus)",
+    "kind": "landscape",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-2",
+      "thuc-1-107"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "The urbanized strip between the Long Walls. Paus. 1.2.1 walks it in reverse."
+  },
+  {
+    "id": "salamis-harbor",
+    "name": "Salamis harbor",
+    "kind": "harbour",
+    "confidence": "medium",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-35"
+    ],
+    "region": "Salamis",
+    "period": "Classical",
+    "part_of": "salamis-island",
+    "notes": "Main anchorage at Salamis town, NE of Kamatero."
+  },
+  {
+    "id": "megara-city-graves",
+    "name": "Graves in Megara city",
+    "kind": "cemetery",
+    "confidence": "low",
+    "evidence_level": "located",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "period": "Classical",
+    "part_of": "megara-asty",
+    "notes": "Paus. 1.43 mentions a cluster of ancestor/hero graves around agora + prytaneion. Not a single tomb; represents the cluster."
+  },
+  {
+    "id": "graves-of-argives-against-thebes",
+    "name": "Graves of the Argives (of the Seven Against Thebes)",
+    "kind": "cemetery",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-39"
+    ],
+    "region": "Eleusis",
+    "period": "Classical",
+    "notes": "Paus. 1.39.2 on Sacred Way near Eleusis. Mythic grave-cluster; not fixable today."
+  },
+  {
+    "id": "hearth-of-prodomeis",
+    "name": "Hearth of the Prodomeis",
+    "kind": "altar",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-43"
+    ],
+    "region": "Megaris",
+    "part_of": "megara-asty",
+    "period": "Classical",
+    "notes": "Paus. 1.43.1. Megaran hearth/altar for builders ('prodomeis')."
+  },
+  {
+    "id": "temple-demeter-kore-iacchus",
+    "name": "Temple of Demeter / Kore / Iakchos (Athens entry-side Sacred-Way temple)",
+    "kind": "temple",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-2",
+      "paus-periegesis-1-37"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.2.4; 1.37.4. At the Athens end of the Sacred Way — possibly the city Eleusinion, possibly the Lakiadai-deme shrine."
+  },
+  {
+    "id": "temple-demeter-kore-iacchus-entry",
+    "name": "Entry-gate temple of Demeter / Kore / Iakchos",
+    "kind": "temple",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-2"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Paus. 1.2.4. Near the Dipylon. Spelling variant of temple-demeter-kore-iacchus; Jacobs may alias."
+  },
+  {
+    "id": "stoa-of-the-twelve-gods-painting",
+    "name": "Stoa with Twelve-Gods painting (spelling variant)",
+    "kind": "civic_building",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-3"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Spelling variant of 'stoa-of-twelve-gods-painting' (already stubbed). Jacobs may alias."
+  },
+  {
+    "id": "stoa-with-twelve-gods-painting",
+    "name": "Stoa with Twelve-Gods painting (spelling variant 2)",
+    "kind": "civic_building",
+    "confidence": "low",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-3"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Second spelling variant. Jacobs may alias all three to a single canonical."
+  },
+  {
+    "id": "temple-athena-sounias",
+    "name": "Temple of Athena Sounias (Sounion)",
+    "kind": "temple",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "paus-periegesis-1-32"
+    ],
+    "region": "Paralia",
+    "part_of": "sounion-sanctuary",
+    "period": "Classical",
+    "notes": "Paus. 1.1.1 mentions Sounian Athena. The excavated Athena temple ~500 m N of Poseidon temple at Sounion."
+  },
+  {
+    "id": "altar-of-mercy-athens",
+    "name": "Altar of Eleos (Athens) — spelling variant",
+    "kind": "altar",
+    "confidence": "medium",
+    "evidence_level": "attested",
+    "source_ids": [
+      "paus-periegesis-1-17"
+    ],
+    "region": "urban_Athens",
+    "period": "Classical",
+    "notes": "Spelling variant of 'altar-of-mercy' already stubbed. Jacobs may alias."
+  },
+  {
+    "id": "corinth",
+    "name": "Corinth",
+    "kind": "polis",
+    "region": "Corinthia",
+    "confidence": "working",
+    "evidence_level": "attested",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ]
+  },
+  {
+    "id": "carystus",
+    "name": "Karystos",
+    "kind": "polis",
+    "region": "Euboea",
+    "confidence": "working",
+    "evidence_level": "attested",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-1",
+      "hdt-8-112"
+    ]
+  },
+  {
+    "id": "tanagra",
+    "name": "Tanagra",
+    "kind": "polis",
+    "region": "Boeotia",
+    "confidence": "working",
+    "evidence_level": "attested",
+    "period": "Classical",
+    "source_ids": [
+      "thuc-1-107"
+    ]
+  },
+  {
+    "id": "boeotia",
+    "name": "Boeotia",
+    "kind": "region",
+    "region": "Boeotia",
+    "confidence": "working",
+    "evidence_level": "attested",
+    "period": "Classical",
+    "source_ids": [
+      "paus-periegesis-1-44"
+    ]
   }
 ]
