@@ -1,0 +1,10 @@
+source_id,source_name,citation,url,type,notes
+travlos-1971,Travlos Pictorial Dictionary,"Travlos, J. (1971). Pictorial Dictionary of Ancient Athens. London: Thames & Hudson.",,book,Standard topographic dictionary; cited by Pafsa R11 stream B for Peisistratid aqueduct route and Sacred Way.
+travlos-1988,Travlos Bildlexikon Attika,"Travlos, J. (1988). Bildlexikon zur Topographie des antiken Attika. Tübingen: Wasmuth.",,book,Companion to Travlos 1971 covering Attic sites; cited for Sacred Way and aqueduct.
+camp-2001-agora,Camp Athenian Agora,"Camp, J. McK. (2001). The Athenian Agora: A Short Guide to the Excavations. Princeton: ASCSA.",,book,Cited for Enneakrounos / SE Fountain House location.
+tolle-kastenbein-1994,Tölle-Kastenbein archaic Athens water,"Tölle-Kastenbein, R. (1994). Das archaische Wasserleitungsnetz für Athen. Mainz: von Zabern.",,book,Standard treatment of Peisistratid aqueduct.
+korres-1995-pentelicon,Korres From Pentelicon to the Parthenon,"Korres, M. (1995). From Pentelicon to the Parthenon. Athens: Melissa.",,book,Cited for Pentelic quarry zone.
+vanderveer-1982-marathon-topo,Van der Veer Marathon topography,"Van der Veer, J. A. G. (1982). The Battle of Marathon: A Topographical Survey. Mnemosyne 35: 290-321.",,article,Already in register (verify); stream B re-cite for plain polygon.
+knigge-1991-kerameikos,Knigge Kerameikos guide,"Knigge, U. (1991). The Athenian Kerameikos: History, Monuments, Excavations. Athens: Krene.",,book,Cited for Eridanos visible reach across Kerameikos.
+conophagos-1980-laurion,Conophagos Le Laurium,"Conophagos, C. E. (1980). Le Laurium antique et la technique grecque de la production de l'argent. Athens: Ekdotike Hellados.",,book,Cited for Laurion district extent.
+osm-2026-r11,OpenStreetMap data 2026 R11,"OpenStreetMap contributors (2026, accessed via Overpass API for Pafsa R11 stream B).",https://www.openstreetmap.org/,dataset,Source for hydrology and quarry digitizations. ODbL.

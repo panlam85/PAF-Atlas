@@ -1,0 +1,88 @@
+{
+  "type": "Feature",
+  "properties": {
+    "id": "peisistratid-aqueduct",
+    "name": "Peisistratid aqueduct",
+    "kind": "aqueduct",
+    "confidence": "high",
+    "evidence_level": "identified",
+    "source_ids": [
+      "tolle-kastenbein-1994",
+      "camp-2001-agora",
+      "goette-2012",
+      "travlos-1971"
+    ],
+    "region": "urban_Athens",
+    "notes": "Peisistratid aqueduct polyline (12 hand-digitized vertices, ~5.2 km). Route: Hymettos piedmont collection (Goudi area) -> Vasilissis Sofias trunk (clay-pipe finds) -> Lykabettos S foot -> Syntagma/National Garden -> Olympieion area -> Agora SE corner (Enneakrounos / SE Fountain House). Authorities: Travlos 1971 (Pictorial Dictionary of Ancient Athens) p.204, Travlos 1988 (Bildlexikon Attika) Athen plate; Tolle-Kastenbein 1994 fig. 12; Camp 2001 The Athenian Agora ch.2 fig.14; Wycherley 1957 Agora III no.290. Concession: schematic anchor-line; mid-route course beneath modern Athens is reconstructed from intermittent excavated finds.",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "updated_by": {
+        "slug": "pafsa",
+        "role": "content_agent",
+        "display_name": "Pafsa"
+      },
+      "updated_at": "2026-04-24T00:00:00Z",
+      "version": 2,
+      "source_of_record": "manual",
+      "changeset_id": "pafsa-r11-stream-b-2026-04-24"
+    }
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        23.772,
+        37.987
+      ],
+      [
+        23.764,
+        37.981
+      ],
+      [
+        23.757,
+        37.9785
+      ],
+      [
+        23.748,
+        37.9785
+      ],
+      [
+        23.743,
+        37.976
+      ],
+      [
+        23.7375,
+        37.9745
+      ],
+      [
+        23.7355,
+        37.972
+      ],
+      [
+        23.733,
+        37.9697
+      ],
+      [
+        23.7305,
+        37.971
+      ],
+      [
+        23.7275,
+        37.9712
+      ],
+      [
+        23.724,
+        37.9745
+      ],
+      [
+        23.7235,
+        37.975
+      ]
+    ]
+  }
+}
