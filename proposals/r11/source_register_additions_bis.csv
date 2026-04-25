@@ -1,3 +1,4 @@
 source_id,source_name,citation,url,type,notes
 osm-2026-r11,OpenStreetMap data 2026 R11,"OpenStreetMap contributors (2026, accessed via Overpass API for Pafsa R11 stream B-bis).",https://www.openstreetmap.org/,webGIS,Source for archaeological-site polygons (Kerameikos relation 2903266) and other digitizations. ODbL.
 knigge-1991-kerameikos,Knigge Kerameikos guide,"Knigge, U. (1991). The Athenian Kerameikos: History, Monuments, Excavations. Athens: Krene.",,modern_scholarship,Standard site guide and plan of the Kerameikos excavation; cited for Pompeion / Sacred Gate / Dipylon central area.
+ducat-1971-ptoion,Ducat Les Kouroi du Ptoion,"Ducat, J. (1971). Les Kouroi du Ptoion: le sanctuaire d'Apollon Ptoieus à l'époque archaïque. Paris: De Boccard (BEFAR 219).",,modern_scholarship,Standard monograph on the Apollo Ptoios sanctuary near Akraiphia (excavations of the French School at Athens); cited for sanctuary extent.
