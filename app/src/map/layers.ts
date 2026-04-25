@@ -35,6 +35,7 @@ type LayerConfig = {
   layerId: string;
   type: "line" | "fill" | "circle";
   paint: Record<string, unknown>;
+  filter?: unknown[];
 };
 
 const layerConfigs: LayerConfig[] = [
@@ -127,12 +128,27 @@ const layerConfigs: LayerConfig[] = [
     sourceId: "infrastructure",
     layerId: "infrastructure-circle",
     type: "circle",
+    filter: ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false],
     paint: {
       "circle-color": "#8a7a3a",
       "circle-radius": 6,
       "circle-opacity": confidenceOpacity,
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 1.5
+    }
+  },
+  {
+    // Aqueducts and other linear infrastructure (e.g. peisistratid-aqueduct)
+    key: "infrastructure",
+    sourceId: "infrastructure",
+    layerId: "infrastructure-line",
+    type: "line",
+    filter: ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false],
+    paint: {
+      "line-color": "#7a5f3a",
+      "line-width": 2,
+      "line-opacity": confidenceOpacity,
+      "line-dasharray": [4, 3]
     }
   },
   {
@@ -194,6 +210,7 @@ export const interactiveLayerIds = [
   "defense-line",
   "funerary-circle",
   "infrastructure-circle",
+  "infrastructure-line",
   "hydrology-line",
   "roads-line",
   "terrain-fill",
@@ -217,7 +234,7 @@ const ANCHOR_POLYGONS_LAYER = "highlighted-anchor-polygons";
 // skips features whose geometry doesn't match the layer type, so circle layers
 // skip LineString/Polygon features and line layers skip Point features.
 const POINT_SOURCES = ["settlements", "sanctuaries", "funerary", "infrastructure", "culture", "terrain"] as const;
-const LINE_SOURCES = ["defense", "hydrology", "roads"] as const;
+const LINE_SOURCES = ["defense", "hydrology", "roads", "infrastructure"] as const;
 const POLYGON_SOURCES = ["battlefields", "terrain", "confidence_zones"] as const;
 
 // Kept for backward-compatibility with any external callers that read these
@@ -255,12 +272,16 @@ function addLayerIfMissing(map: Map, config: LayerConfig) {
   if (map.getLayer(config.layerId)) {
     return;
   }
-  map.addLayer({
+  const layerSpec: Record<string, unknown> = {
     id: config.layerId,
     source: config.sourceId,
     type: config.type,
     paint: config.paint
-  } as never);
+  };
+  if (config.filter !== undefined) {
+    layerSpec.filter = config.filter;
+  }
+  map.addLayer(layerSpec as never);
 }
 
 function ensureSettlementsLayers(map: Map) {
