@@ -246,6 +246,7 @@ export const interactiveLayerIds = [
   "roads-line",
   "terrain-fill",
   "confidence-zones-fill",
+  "sanctuaries-fill",
   DRAFTS_LAYER
 ];
 
@@ -266,7 +267,7 @@ const ANCHOR_POLYGONS_LAYER = "highlighted-anchor-polygons";
 // skip LineString/Polygon features and line layers skip Point features.
 const POINT_SOURCES = ["settlements", "sanctuaries", "funerary", "infrastructure", "culture", "terrain", "defense"] as const;
 const LINE_SOURCES = ["defense", "hydrology", "roads", "infrastructure"] as const;
-const POLYGON_SOURCES = ["battlefields", "terrain", "confidence_zones", "funerary"] as const;
+const POLYGON_SOURCES = ["battlefields", "terrain", "confidence_zones", "funerary", "sanctuaries"] as const;
 
 // Kept for backward-compatibility with any external callers that read these
 // constants to decide layer ordering.  The actual highlight is now spread
@@ -370,6 +371,21 @@ function ensureSettlementsLayers(map: Map) {
 }
 
 function ensureSanctuariesLayers(map: Map) {
+  // Polygon fill — sacred precincts (muted saffron, distinct from funerary purple)
+  if (!map.getLayer("sanctuaries-fill")) {
+    map.addLayer({
+      id: "sanctuaries-fill",
+      source: "sanctuaries",
+      type: "fill",
+      filter: ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false],
+      paint: {
+        "fill-color": "#c9963a",
+        "fill-opacity": 0.2,
+        "fill-outline-color": "#d4a843"
+      }
+    } as never);
+  }
+
   // Unclustered points
   if (!map.getLayer(SANCTUARIES_LAYER)) {
     map.addLayer({
