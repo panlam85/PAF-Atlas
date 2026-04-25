@@ -9,12 +9,17 @@
 import Ajv from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import featureSchema from "../../../data/schema/feature.schema.json";
+import reconstructionComponentSchema from "../../../data/schema/reconstruction_component.schema.json";
 import type { AddPointDraft } from "./useEditStore";
 
 // Ajv instance reused across calls — use 2020 build because feature.schema.json
 // declares $schema: draft/2020-12
 const ajv = new Ajv({ allErrors: true, strictTypes: false });
 addFormats(ajv);
+// Register sub-schemas referenced by feature.schema.json before compiling.
+// reconstruction_component.schema.json is opt-in (v0.3 RFC) but feature.schema.json
+// emits a $ref to it, so Ajv must know it exists or it throws at compile time.
+ajv.addSchema(reconstructionComponentSchema);
 const validate = ajv.compile(featureSchema);
 
 export interface ValidationResult {
