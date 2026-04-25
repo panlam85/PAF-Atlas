@@ -80,10 +80,28 @@ const layerConfigs: LayerConfig[] = [
     sourceId: "hydrology",
     layerId: "hydrology-line",
     type: "line",
+    filter: ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false],
     paint: {
       "line-color": "#4a7fb0",
       "line-width": 2,
       "line-opacity": confidenceOpacity
+    }
+  },
+  {
+    // Springs (Point features in hydrology, e.g. Klepsydra, Asklepieion spring).
+    // Schema v0.2.1 added kind: spring; the source carries Point geometries
+    // that the hydrology-line layer (type: line) skips.
+    key: "hydrology",
+    sourceId: "hydrology",
+    layerId: "hydrology-spring-circle",
+    type: "circle",
+    filter: ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false],
+    paint: {
+      "circle-color": "#4a7fb0",
+      "circle-radius": 5,
+      "circle-opacity": confidenceOpacity,
+      "circle-stroke-color": "#ffffff",
+      "circle-stroke-width": 1.5
     }
   },
   {

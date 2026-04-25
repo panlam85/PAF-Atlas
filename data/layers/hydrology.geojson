@@ -3570,6 +3570,112 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "klepsydra-spring-acropolis",
+        "name": "Klepsydra spring",
+        "name_grc_alt": ["Κλεψύδρα", "Ἐμπεδώ"],
+        "kind": "spring",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "paus-periegesis-1-28",
+          "travlos-1971"
+        ],
+        "region": "urban_Athens",
+        "period": "Periklean_5C_BCE",
+        "notes": "Cult-spring on the NW slope of the Acropolis, in the cave-and-spring complex later associated with Apollo Hypoakraios and Pan. Earlier name Empedo (lexicographers; renamed Klepsydra because the karst flow is intermittent). Excavated by Parsons (Hesperia 1943); standing archaeological feature. Coordinates derived from Travlos PDA (1971) plate of the Acropolis NW slope; verify against Pleiades in R10 back-port before claiming pleiades_id.",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-25T00:00:00Z",
+          "version": 1,
+          "source_of_record": "manual",
+          "changeset_id": "pafsa-r12-hydrology-batch-2026-04-25"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.7242, 37.9719]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "asklepieion-spring-acropolis",
+        "name": "Asklepieion sacred spring",
+        "kind": "spring",
+        "confidence": "high",
+        "evidence_level": "identified",
+        "source_ids": [
+          "paus-periegesis-1-21",
+          "travlos-1971"
+        ],
+        "region": "urban_Athens",
+        "period": "Periklean_5C_BCE",
+        "notes": "Cult-spring integral to the Athenian Asklepieion on the S slope of the Acropolis, E of the Theatre of Dionysos. No fixed proper name in classical sources (πηγή of the Asklepieion); the spring chamber is a standing archaeological feature within the Asklepieion precinct. Cult founded 420/419 BCE per IG II² 4960. Coordinates from Travlos PDA (1971) plan of the S Acropolis slope.",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-25T00:00:00Z",
+          "version": 1,
+          "source_of_record": "manual",
+          "changeset_id": "pafsa-r12-hydrology-batch-2026-04-25"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.72685, 37.97045]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "kephissos-river-eleusis",
+        "name": "Eleusinian Kephisos",
+        "name_grc_alt": ["Κηφισός (Ἐλευσίνιος)"],
+        "kind": "river",
+        "confidence": "high",
+        "evidence_level": "located",
+        "source_ids": [
+          "paus-periegesis-1-38",
+          "mylonas-1961-eleusis",
+          "goette-2012"
+        ],
+        "region": "Thriasian_plain",
+        "period": "Periklean_5C_BCE",
+        "notes": "Second Attic river bearing the name Kephisos, distinct from the Athenian Kephisos. Modern Sarantapotamos. Pausanias 1.38.5 (locus classicus): \"there flows also a Kephisos at Eleusis, more violent than the earlier Kephisos, and beside it is the place called Erineos.\" Rises on the W slopes of Pateras / Kithairon piedmont; flows SE through the Thriasian plain past Eleusis; discharges into the Bay of Eleusis NW of the sanctuary. Schematic 6-vertex anchor-line; mid-course traverses the modern Eleusis industrial zone where the channel is canalized. Field-check with QGIS over OSM Sarantapotamos polyline + Travlos 1988 Bildlexikon Eleusis plate is the next refinement.",
+        "authorship": {
+          "created_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "created_at": "2026-04-25T00:00:00Z",
+          "version": 1,
+          "source_of_record": "manual",
+          "changeset_id": "pafsa-r12-hydrology-batch-2026-04-25"
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.555, 38.135],
+          [23.545, 38.115],
+          [23.530, 38.095],
+          [23.520, 38.075],
+          [23.530, 38.055],
+          [23.535, 38.040]
+        ]
+      }
     }
   ]
 }
