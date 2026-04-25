@@ -17,7 +17,7 @@
           "petrakos-1996-marathon"
         ],
         "region": "Diakria",
-        "notes": "Polygon feature; point is centroid of the coastal plain between Mt. Agrieliki and the Charadra stream. Precise battle-line reconstruction debated (van der Veer 1982; Krentz 2010). Wikidata Q31900. Precision ±1500 m. [Audit 2026-04-24] Kept current coord; rejected authority wikidata:Q31900: Q31900 is the battle event, not the plain; our coord is the Marathon plain centroid.",
+        "notes": "Marathon plain polygon (11 vertices, ~21.9 km^2). Hand-digitized from Vanderveer 1982 + Krentz 2010 fig. 5 + Petrakos 1996. NE-SE-S edge follows Bay of Marathon coastline; SW-W follows foot of Mt Agrieliki and Marathon village; N follows the Charadra (Megalo Rema). Encompasses Soros (Athenian tumulus, 38.1170/23.9789) and the Plataian tumulus near the Vrana mouth. Wikidata Q31900 (battle event). Polygon represents the plain on which the battle took place; precise battle-line within the plain is debated. Concession: fixed-vertex outline; the foothill toe varies by ~50 m between sources.",
         "authorship": {
           "created_by": {
             "slug": "pafsa",
@@ -25,7 +25,13 @@
             "display_name": "Pafsa"
           },
           "created_at": "2026-04-24T11:23:18Z",
-          "version": 1,
+          "updated_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "updated_at": "2026-04-24T00:00:00Z",
+          "version": 2,
           "approved_by": [
             {
               "slug": "panlam",
@@ -34,15 +40,63 @@
           ],
           "approved_at": "2026-04-24T11:23:18Z",
           "source_of_record": "manual",
-          "changeset_id": "coord-audit-round9-2026-04-24"
+          "changeset_id": "pafsa-r11-stream-b-2026-04-24"
         },
         "wikidata_qid": "Q31900"
       },
       "geometry": {
-        "type": "Point",
+        "type": "Polygon",
         "coordinates": [
-          23.96,
-          38.135
+          [
+            [
+              24.0145,
+              38.131
+            ],
+            [
+              24.019,
+              38.118
+            ],
+            [
+              24.021,
+              38.108
+            ],
+            [
+              24.009,
+              38.092
+            ],
+            [
+              23.989,
+              38.089
+            ],
+            [
+              23.962,
+              38.098
+            ],
+            [
+              23.954,
+              38.111
+            ],
+            [
+              23.959,
+              38.12
+            ],
+            [
+              23.971,
+              38.129
+            ],
+            [
+              23.989,
+              38.134
+            ],
+            [
+              24.004,
+              38.1335
+            ],
+            [
+              24.0145,
+              38.131
+            ]
+          ]
         ]
       }
     }
