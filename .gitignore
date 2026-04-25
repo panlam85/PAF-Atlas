@@ -16,6 +16,12 @@ build/
 .env.local
 .env.*.local
 
+# secrets — never commit
+GITHUB APP CREDENTIALS/
+*.pem
+secrets/
+.secrets/
+
 # logs
 *.log
 npm-debug.log*
