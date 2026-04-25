@@ -98,10 +98,26 @@ const layerConfigs: LayerConfig[] = [
     }
   },
   {
+    // Gates, towers, garrison sites as Points (Dipylon Gate, Sacred Gate, etc.)
+    key: "defense",
+    sourceId: "defense",
+    layerId: "defense-circle",
+    type: "circle",
+    filter: ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false],
+    paint: {
+      "circle-color": "#6b4423",
+      "circle-radius": 7,
+      "circle-opacity": confidenceOpacity,
+      "circle-stroke-color": "#d4b896",
+      "circle-stroke-width": 2
+    }
+  },
+  {
     key: "defense",
     sourceId: "defense",
     layerId: "defense-line",
     type: "line",
+    filter: ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false],
     paint: {
       "line-color": "#6b4423",
       "line-width": 3,
@@ -111,10 +127,23 @@ const layerConfigs: LayerConfig[] = [
     }
   },
   {
+    // Burial enclosures / cemetery areas as Polygons
+    key: "funerary",
+    sourceId: "funerary",
+    layerId: "funerary-fill",
+    type: "fill",
+    filter: ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false],
+    paint: {
+      "fill-color": "#7a5c8a",
+      "fill-opacity": 0.2
+    }
+  },
+  {
     key: "funerary",
     sourceId: "funerary",
     layerId: "funerary-circle",
     type: "circle",
+    filter: ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false],
     paint: {
       "circle-color": "#7a5c8a",
       "circle-radius": 6,
@@ -207,8 +236,10 @@ export const interactiveLayerIds = [
   SETTLEMENTS_LAYER,
   SANCTUARIES_LAYER,
   "culture-circle",
+  "defense-circle",
   "defense-line",
   "funerary-circle",
+  "funerary-fill",
   "infrastructure-circle",
   "infrastructure-line",
   "hydrology-line",
@@ -233,9 +264,9 @@ const ANCHOR_POLYGONS_LAYER = "highlighted-anchor-polygons";
 // A single GeoJSON source can contain mixed geometry types; MapLibre silently
 // skips features whose geometry doesn't match the layer type, so circle layers
 // skip LineString/Polygon features and line layers skip Point features.
-const POINT_SOURCES = ["settlements", "sanctuaries", "funerary", "infrastructure", "culture", "terrain"] as const;
+const POINT_SOURCES = ["settlements", "sanctuaries", "funerary", "infrastructure", "culture", "terrain", "defense"] as const;
 const LINE_SOURCES = ["defense", "hydrology", "roads", "infrastructure"] as const;
-const POLYGON_SOURCES = ["battlefields", "terrain", "confidence_zones"] as const;
+const POLYGON_SOURCES = ["battlefields", "terrain", "confidence_zones", "funerary"] as const;
 
 // Kept for backward-compatibility with any external callers that read these
 // constants to decide layer ordering.  The actual highlight is now spread
