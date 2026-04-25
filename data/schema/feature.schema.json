@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://periklean-athens.local/schema/feature.v0.2.json",
   "title": "Periklean Athens Feature (v0.2)",
-  "$comment": "v0.2 migration path: (1) `authorship` promoted from optional to REQUIRED; all 83 existing features backfilled via scripts/backfill-authorship.ts with source_of_record='bulk_import'. (2) kind↔geometry.type enforced via allOf/if-then dispatch. The 5 known offenders (sacred-way-attica, ilissos-river, kephissos-river, peisistratid-aqueduct, laurion-district) listed in data/schema/grace-list.json — validator emits WARN not ERROR until Pafsa R10 digitizes them. (3) Optional pleiades_id + wikidata_qid added for R10 back-port of Round-2 verified identifiers. Supersedes feature.schema.json ($id feature.json).",
+  "$comment": "v0.2 migration path: (1) `authorship` promoted from optional to REQUIRED; all 83 existing features backfilled via scripts/backfill-authorship.ts with source_of_record='bulk_import'. (2) kind↔geometry.type enforced via allOf/if-then dispatch. The 5 known offenders (sacred-way-attica, ilissos-river, kephissos-river, peisistratid-aqueduct, laurion-district) listed in data/schema/grace-list.json — validator emits WARN not ERROR until Pafsa R10 digitizes them. (3) Optional pleiades_id + wikidata_qid added for R10 back-port of Round-2 verified identifiers. Supersedes feature.schema.json ($id feature.json). (4) v0.3 candidate, opt-in until v0.3 ships: optional properties.reconstructions[] block accepted, with optional components[] entries conforming to reconstruction_component.schema.json (Pafsa RFC at proposals/v0.3/component-epistemic-status-rfc.md). Existing features without reconstructions[] continue to validate unchanged; renderer falls back to feature-level epistemic_status when components[] is empty or absent.",
   "type": "object",
   "required": ["type", "geometry", "properties"],
   "properties": {
@@ -118,6 +118,22 @@
         "vertex_status": {
           "type": "array",
           "items": { "type": "string" }
+        },
+        "reconstructions": {
+          "$comment": "v0.3 candidate, opt-in until v0.3 ships. Optional array of competing geometric reconstructions per SCHEMA.md §5. v0.2 only enforces the optional component-level epistemic_status sub-shape; the full Reconstruction validator (geometry, attributed_to, valid_from, supersedes, etc.) lands in v0.3. Existing features without this field continue to validate.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "components": {
+                "$comment": "v0.3 candidate (Pafsa RFC, proposals/v0.3/component-epistemic-status-rfc.md). Optional array of ReconstructionComponent records. Each must validate against data/schema/reconstruction_component.schema.json. Renderer falls back to feature-level epistemic_status when this array is empty or absent.",
+                "type": "array",
+                "items": {
+                  "$ref": "https://periklean-athens.local/schema/reconstruction_component.json"
+                }
+              }
+            }
+          }
         },
         "authorship": {
           "$comment": "REQUIRED at v0.2. Bulk-import backfill stamps source_of_record='bulk_import', changeset_id='pre-audit-backfill-2026-04-24'.",

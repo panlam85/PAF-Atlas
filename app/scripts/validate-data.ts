@@ -110,6 +110,12 @@ async function main() {
   const repoRoot = path.resolve(appRoot, "..");
   const schemaPath = path.join(repoRoot, "data", "schema", "feature.schema.json");
   const sourceSchemaPath = path.join(repoRoot, "data", "schema", "source.schema.json");
+  const componentSchemaPath = path.join(
+    repoRoot,
+    "data",
+    "schema",
+    "reconstruction_component.schema.json"
+  );
   const sourceRegisterPath = path.join(repoRoot, "data", "source_register.csv");
   const layersDir = path.join(repoRoot, "data", "layers");
 
@@ -122,6 +128,11 @@ async function main() {
   const sourceRows = parseSourceRowsFromCsv(sourceRegisterCsv);
 
   const ajv = new Ajv2020({ allErrors: true, strict: false });
+  // Register the reconstruction_component sub-schema by $id so feature.schema.json
+  // can $ref it (v0.3 candidate, opt-in via Reconstruction.components[]).
+  const rawComponentSchema = await fs.readFile(componentSchemaPath, "utf8");
+  const componentSchema = JSON.parse(rawComponentSchema);
+  ajv.addSchema(componentSchema);
   const validateFeature = ajv.compile(schema);
   const validateSource = ajv.compile(sourceSchema);
 
@@ -200,6 +211,66 @@ async function main() {
           );
         }
       }
+
+      // v0.3-candidate: component-level inference_basis subset + FK checks.
+      // Schema enforces presence/non-emptiness; this enforces:
+      //   (1) every component source_id and inference_basis id is FK-valid,
+      //   (2) inference_basis is a SUBSET of sources (when status === 'inferred'),
+      //   (3) every rival_hypotheses[].attributed_to is FK-valid.
+      const reconstructions = Array.isArray(
+        (feature.properties as Record<string, unknown> | undefined)?.reconstructions
+      )
+        ? ((feature.properties as Record<string, unknown>).reconstructions as unknown[])
+        : [];
+      reconstructions.forEach((reconRaw, reconIdx) => {
+        const recon = reconRaw as Record<string, unknown>;
+        const components = Array.isArray(recon.components) ? (recon.components as unknown[]) : [];
+        components.forEach((compRaw, compIdx) => {
+          const comp = compRaw as Record<string, unknown>;
+          const featureId = String(feature.properties?.id ?? `index-${index}`);
+          const where = `${layerFile}#${index} (${featureId}).reconstructions[${reconIdx}].components[${compIdx}]`;
+          const compSources = Array.isArray(comp.sources) ? (comp.sources as unknown[]).map(String) : [];
+          for (const sId of compSources) {
+            if (!knownSourceIds.has(sId)) {
+              hasErrors = true;
+              process.stderr.write(`${where}: unknown source_id "${sId}" not in source_register.csv\n`);
+            }
+          }
+          const status = comp.epistemic_status;
+          const inferenceBasis = Array.isArray(comp.inference_basis)
+            ? (comp.inference_basis as unknown[]).map(String)
+            : [];
+          if (status === "inferred") {
+            const sourceSet = new Set(compSources);
+            for (const ibId of inferenceBasis) {
+              if (!knownSourceIds.has(ibId)) {
+                hasErrors = true;
+                process.stderr.write(
+                  `${where}: inference_basis source_id "${ibId}" not in source_register.csv\n`
+                );
+              }
+              if (!sourceSet.has(ibId)) {
+                hasErrors = true;
+                process.stderr.write(
+                  `${where}: inference_basis id "${ibId}" is not a subset of this component's sources[] (component-level v0.3 rule)\n`
+                );
+              }
+            }
+          }
+          if (status === "disputed" && Array.isArray(comp.rival_hypotheses)) {
+            (comp.rival_hypotheses as unknown[]).forEach((rhRaw, rhIdx) => {
+              const rh = rhRaw as Record<string, unknown>;
+              const attr = rh.attributed_to;
+              if (typeof attr === "string" && !knownSourceIds.has(attr)) {
+                hasErrors = true;
+                process.stderr.write(
+                  `${where}.rival_hypotheses[${rhIdx}]: attributed_to "${attr}" not in source_register.csv\n`
+                );
+              }
+            });
+          }
+        });
+      });
 
       // Warn (not error) on unresolved part_of references
       const partOf = feature.properties?.part_of;

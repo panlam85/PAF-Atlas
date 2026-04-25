@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://periklean-athens.local/schema/reconstruction_component.json",
+  "title": "Reconstruction Component (v0.3 candidate, opt-in until v0.3 ships)",
+  "$comment": "Sub-schema for component-level epistemic_status inside a Reconstruction. Per Pafsa's RFC at proposals/v0.3/component-epistemic-status-rfc.md (2026-04-25). v0.3 candidate: opt-in via Reconstruction.components[]; renderer falls back to feature-level epistemic_status when components[] is empty or absent. Backward-compatible additive change to the v0.2 contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "epistemic_status", "sources"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "$comment": "Slug-cased component id, unique within the parent Reconstruction.components[] array. Example: 'parthenon-east-pediment-central'."
+    },
+    "kind": {
+      "type": "string",
+      "$comment": "Controlled vocabulary for component kinds. Covers Greek temple, stoa, and altar components per Pafsa RFC §2. Use 'extension' (with sibling extension_kind) to introduce a new kind without a schema bump.",
+      "enum": [
+        "stylobate",
+        "krepidoma",
+        "foundation",
+        "column",
+        "capital",
+        "architrave",
+        "frieze",
+        "metope",
+        "triglyph",
+        "pediment_sculpture",
+        "cella_wall",
+        "cella_floor",
+        "cult_statue",
+        "cult_statue_base",
+        "roof",
+        "roof_truss",
+        "roof_tile",
+        "roof_coffering",
+        "acroterion",
+        "polychromy",
+        "base_pavement",
+        "pronaos",
+        "opisthodomos",
+        "interior_colonnade",
+        "colonnade",
+        "back_wall",
+        "side_wall",
+        "threshold",
+        "altar_table",
+        "altar_base",
+        "sacred_enclosure",
+        "caryatid",
+        "olive_tree_marker",
+        "sea_water_basin",
+        "tomb_kekrops",
+        "extension"
+      ]
+    },
+    "extension_kind": {
+      "type": "string",
+      "minLength": 1,
+      "$comment": "Forward-compat slot. Permitted only when kind === 'extension' (see allOf rule). Future v0.4+ kinds may be promoted from extension_kind into the enum proper."
+    },
+    "label": {
+      "type": "string",
+      "$comment": "Human-readable display label, e.g. 'East pediment central group'."
+    },
+    "geometry_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selector_type", "selector_value"],
+      "properties": {
+        "selector_type": {
+          "enum": ["sub_mesh", "vertex_group", "material_slot", "glb_node", "glb_primitive"],
+          "$comment": "How the component is located inside the associated 3D model. sub_mesh / vertex_group / material_slot follow the Pafsa RFC §4 lookup-texture model; glb_node and glb_primitive support glTF traversal addressing."
+        },
+        "selector_value": {
+          "type": "string",
+          "minLength": 1,
+          "$comment": "Selector payload — mesh name, vertex-group name, material-slot name, glTF node path, or glTF primitive index."
+        }
+      }
+    },
+    "epistemic_status": {
+      "enum": ["attested", "inferred", "disputed"],
+      "$comment": "Same taxonomy as feature-level epistemic_status (SCHEMA.md §2.4). Replicated per-component."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "$comment": "Direct anchoring source_ids for this component. FK to source_register.csv (validated outside this schema by validate-data.ts)."
+    },
+    "inference_basis": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+      "$comment": "Required and non-empty when epistemic_status === 'inferred'. MUST be a subset of sources[] — subset semantics enforced by validate-data.ts (JSON Schema 2020-12 cannot express array-subset directly)."
+    },
+    "rival_hypotheses": {
+      "type": "array",
+      "minItems": 1,
+      "$comment": "Required and non-empty when epistemic_status === 'disputed'. Each entry names a competing scholarly position.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["hypothesis_id", "attributed_to", "description"],
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "$comment": "Slug identifying this rival hypothesis within the component, e.g. 'praschniker-seated-zeus'."
+          },
+          "attributed_to": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "$comment": "FK to source_register.csv — the source_id that authored or canonically argues this rival hypothesis."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "$comment": "Short prose describing the rival reconstruction or interpretation."
+          },
+          "geometry_ref": {
+            "$ref": "#/properties/geometry_ref",
+            "$comment": "Optional alternate geometry selector, used when rivals carry distinct geometries on the same parent mesh."
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "$comment": "extension_kind is permitted only when kind === 'extension'.",
+      "if": {
+        "properties": { "kind": { "const": "extension" } },
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["extension_kind"]
+      },
+      "else": {
+        "not": { "required": ["extension_kind"] }
+      }
+    },
+    {
+      "$comment": "When epistemic_status === 'inferred', inference_basis must be present and non-empty. Subset-of-sources is enforced in validate-data.ts.",
+      "if": {
+        "properties": { "epistemic_status": { "const": "inferred" } },
+        "required": ["epistemic_status"]
+      },
+      "then": {
+        "required": ["inference_basis"]
+      }
+    },
+    {
+      "$comment": "When epistemic_status === 'disputed', rival_hypotheses must be present and non-empty.",
+      "if": {
+        "properties": { "epistemic_status": { "const": "disputed" } },
+        "required": ["epistemic_status"]
+      },
+      "then": {
+        "required": ["rival_hypotheses"]
+      }
+    },
+    {
+      "$comment": "inference_basis is permitted ONLY when status === 'inferred'.",
+      "if": {
+        "not": {
+          "properties": { "epistemic_status": { "const": "inferred" } },
+          "required": ["epistemic_status"]
+        }
+      },
+      "then": {
+        "not": { "required": ["inference_basis"] }
+      }
+    },
+    {
+      "$comment": "rival_hypotheses is permitted ONLY when status === 'disputed'.",
+      "if": {
+        "not": {
+          "properties": { "epistemic_status": { "const": "disputed" } },
+          "required": ["epistemic_status"]
+        }
+      },
+      "then": {
+        "not": { "required": ["rival_hypotheses"] }
+      }
+    }
+  ]
+}
