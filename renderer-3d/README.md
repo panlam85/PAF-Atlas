@@ -1,4 +1,4 @@
-# Renderer 3D — README v0.1 — 2026-04-25
+# Renderer 3D — README v0.2 — 2026-04-25, post-SCHEMA-v0.2 sync
 
 This directory contains the 3D renderer that consumes SCHEMA.md `Feature` records and produces a walkable 432 BCE Athens snapshot in Cesium. It is the bridge between the evidence substrate (SCHEMA.md, `source_register.csv`, the GeoJSON layers in `app/public/data/`) and a public-facing, browser-native 3D product. The 2D atlas persists as the scholar/editor tool; this renderer is the headline public experience.
 
@@ -33,7 +33,7 @@ This directory contains the 3D renderer that consumes SCHEMA.md `Feature` record
 - Hephaisteion
 - Altar of the Twelve Gods
 
-Each Feature is pulled from existing GeoJSON (`app/public/data/sanctuaries.geojson`, `culture.geojson`, `defense.geojson`, etc.) with reconstructed roof/wall geometry stored as `Reconstruction` records per SCHEMA.md §2.
+Each Feature is pulled from existing GeoJSON (`app/public/data/sanctuaries.geojson`, `culture.geojson`, `defense.geojson`, etc.) with reconstructed roof/wall geometry stored as `Reconstruction` records per SCHEMA.md §1. Per SCHEMA.md v0.2, `authorship` is a **required** ingest field on every Feature — see §3 hard-error guards.
 
 **Interaction.** Click any structure → side panel:
 
@@ -54,7 +54,7 @@ Each Feature is pulled from existing GeoJSON (`app/public/data/sanctuaries.geojs
 
 ## 3. The data pipeline: `Feature` → Cesium entity
 
-The `data-pipeline/` adapter is the load-bearing bridge. It reads canonical `Feature` records (SCHEMA.md §1) and emits Cesium entities.
+The `data-pipeline/` adapter is the load-bearing bridge. It reads canonical `Feature` records (SCHEMA.md §1) and emits Cesium entities. Geometry-type is dispatched by `Feature.kind` per SCHEMA.md §1.6: the pipeline reads `Feature.kind` first, then expects the matching `geometry.type` on the Feature footprint and the matching shape inside `Reconstruction.geometry`. A `kind`/`geometry.type` mismatch is a hard error at ingest, same severity as missing `epistemic_status`.
 
 ```ts
 // data-pipeline/feature-to-entity.ts
@@ -71,12 +71,20 @@ export function featureToEntity(
   feature: Feature,
   ctx: RenderContext
 ): Entity | null {
-  // Hard error — see §8 Scholarly Verification
+  // Hard error — see §7 Scholarly Verification
   if (!feature.epistemic_status) {
     throw new Error(`Feature ${feature.id}: missing epistemic_status`);
   }
   if (!feature.reconstructions || feature.reconstructions.length === 0) {
     throw new Error(`Feature ${feature.id}: reconstructions[] empty`);
+  }
+  if (!feature.authorship) {
+    // Required ingest field as of SCHEMA.md v0.2
+    throw new Error(`Feature ${feature.id}: missing authorship`);
+  }
+  // Dispatch check — SCHEMA.md §1.6
+  if (!kindMatchesGeometry(feature.kind, feature.geometry.type)) {
+    throw new Error(`Feature ${feature.id}: kind ${feature.kind} ↔ geometry.type ${feature.geometry.type} mismatch`);
   }
 
   // Time filter (see §1 Feature model: valid_from, valid_to)
@@ -125,22 +133,37 @@ Three epistemic states drive three materials:
 - `inferred` — normal PBR when toggle OFF; wireframe at 0.3 opacity when toggle ON.
 - `disputed` — normal PBR when toggle OFF; alternating hypothesis colors (per-reconstruction) when toggle ON.
 
+**Granularity — component-level epistemic_status (v0.2).** Per Pafsa's RFC at `proposals/v0.3/component-epistemic-status-rfc.md` and SCHEMA.md §9.11, epistemic_status is now expressible at the *component* level, not just the Feature level. We accept Pafsa's recommended **shape (a)**: a `Reconstruction.components[]` array on the Feature, where each component carries `{ kind, geometry_ref, epistemic_status, sources[], inference_basis[], rival_hypotheses[] }`. The Parthenon, for example, can mix `attested` block-stone walls with `inferred` roof timbers and `disputed` polychromy — all under one Feature, one Reconstruction, three components.
+
+The shader **keys off `Reconstruction.components[].epistemic_status` when `components[]` is non-empty**, and falls back to `Feature.epistemic_status` when it is empty. This is the graceful path: pre-v0.2 Features (no components[]) render exactly as before — no regression for W1–W4 buildings already on disk.
+
+**Implementation commitment — per-fragment material lookup, not mesh-splitting.** Pafsa flagged the open question: do we have to split the mesh by component_id (one primitive per component) to get per-component status, or can we keep one mesh and do a per-fragment material lookup keyed by `component_id` (carried as a vertex attribute or texture-indexed lookup)? **We commit in this README to the per-fragment-lookup approach.** It is cheaper at draw-call cost, preserves the single-Entity-per-Feature mental model in the click-panel, and avoids re-tessellating geometry every time the component taxonomy is edited. Escape hatch: if the W5 implementation proves per-fragment lookup impossible in Cesium primitives (e.g., custom material APIs are too restrictive), we fall back to mesh-splitting and document the regression in §11. This is the only architectural concession we accept here.
+
 ```glsl
 // pseudocode — expanded in docs/evidence-shader.md
 uniform bool u_confidenceOn;
-uniform int  u_status;           // 0 attested, 1 inferred, 2 disputed
-uniform int  u_hypothesisIndex;  // for disputed: 0..N
+uniform int  u_featureStatus;       // 0 attested, 1 inferred, 2 disputed (fallback)
+uniform sampler2D u_componentLUT;   // component_id -> {status, hypothesisIndex}
+uniform bool u_useComponents;       // true when Reconstruction.components[].length > 0
+
+varying float v_componentId;        // per-fragment component_id from vertex attr
 
 vec4 shade(vec4 basePBR) {
   if (!u_confidenceOn) return basePBR;
-  if (u_status == 0) return basePBR;                                 // attested stays solid
-  if (u_status == 1) return vec4(basePBR.rgb, 0.3);                  // inferred ghosted
-  if (u_status == 2) return mix(basePBR, hypothesisColor(u_hypothesisIndex), 0.6);
+  int status = u_useComponents
+    ? lookupStatus(u_componentLUT, v_componentId)
+    : u_featureStatus;
+  int hypIdx = u_useComponents
+    ? lookupHypothesis(u_componentLUT, v_componentId)
+    : 0;
+  if (status == 0) return basePBR;                                   // attested stays solid
+  if (status == 1) return vec4(basePBR.rgb, 0.3);                    // inferred ghosted
+  if (status == 2) return mix(basePBR, hypothesisColor(hypIdx), 0.6); // disputed tinted
   return basePBR;
 }
 ```
 
-Wireframe on `inferred` is emulated via a Cesium `PolylineGeometry` overlay when primitives don't support true line-mode. See `docs/evidence-shader.md` for the primitive-level implementation notes.
+Wireframe on `inferred` is emulated via a Cesium `PolylineGeometry` overlay when primitives don't support true line-mode. See `docs/evidence-shader.md` for the primitive-level implementation notes and the component_id LUT-encoding scheme.
 
 ---
 
@@ -233,6 +256,8 @@ Deep link format:
 - **Texturing.** PBR base colors only in W1–W8. AI-generated textures — only under the evidence-bounded inference rule — are a Year 2 question.
 - **VR export.** WebXR via Cesium works but is rough. Defer to Year 2.
 - **Athena Nike temple in 432 BCE.** Under construction. Options: (a) render scaffolding, (b) render bare foundation, (c) render completed form with `epistemic_status: inferred` and a panel note. **Decision needed by W3.** Recommended: (b), with a scaffolding flourish in W8 polish if time permits.
+- **Pafsa §9.11 RFC — contentious component-status assignments.** Cross-ref `proposals/v0.3/component-epistemic-status-rfc.md`. The RFC's most contentious assignment is the **Parthenon polychromy as `disputed`** — Brinkmann–Wünsche maximalists will argue the polychrome reconstruction is well-enough evidenced (pigment traces, UV-fluorescence imaging) to merit `inferred` rather than `disputed`. Runner-up: the **Erechtheion cella partition walls** — Lesk 2004 surveys five rival reconstructions, and a reviewer may insist each be materialized as a competing top-level `Reconstruction` rather than collapsed into `rival_hypotheses[]` on a single component. Both questions are deferred to W5 review with Papadopoulos-lead group.
+- **Per-fragment material lookup vs. mesh-splitting (W5).** Confirmed in §4 we ship per-fragment lookup. Open question is whether Cesium's `Material` API can be coerced into reading a per-vertex `component_id` attribute through a custom `fabric` definition, or whether we need to drop to raw `Primitive` + `ShaderProgram`. Track in `docs/evidence-shader.md` once W5 starts.
 
 ---
 
@@ -242,4 +267,5 @@ Same rule as SCHEMA.md: PRs against this README, dated decisions, immutable chan
 
 ### Changelog
 
+- **v0.2 — 2026-04-25** — Section-pointer fixes (SCHEMA.md §1, not §2); kind↔geometry dispatch acknowledged (SCHEMA.md §1.6); component-level epistemic_status (§9.11 RFC) integrated into the W5 shader spec; authorship promoted to required ingest field. Per-fragment material lookup committed; mesh-splitting documented as escape hatch.
 - **v0.1 — 2026-04-25** — Initial architecture. Cesium stack locked. 432 BCE snapshot scoped. 8-week Track A plan committed.
