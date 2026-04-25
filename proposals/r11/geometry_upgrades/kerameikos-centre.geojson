@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "properties": {
+    "name": "Kerameikos_centre",
+    "kind": "cemetery",
+    "confidence": "high",
+    "provenance": null,
+    "id": "kerameikos-centre",
+    "source_ids": [
+      "topos-kerameis",
+      "knigge-1991-kerameikos",
+      "osm-2026-r11"
+    ],
+    "period": "Periklean_5C_BCE",
+    "evidence_level": "located",
+    "wikidata_qid": "Q630974",
+    "notes": "Central excavated zone of the Kerameikos: Pompeion (OSM way 664834192, ~mid of polygon), Sacred Gate, Dipylon Gate area, and the Eridanos channel through the site. Polygon = eastern slice of the Kerameikos archaeological site (OSM relation 2903266) clipped at meridian 23.7180°E (verified inside the parent kerameikos polygon). Bounded extent ~190 m E-W × 180 m N-S, ~33% of the site area by polygon clip, concentrating the named monuments documented in Knigge 1991 (Pompeion, Sacred Gate, Dipylon). Geometry upgrade pafsa-r11 stream B-bis 2026-04-25 (was Point [23.7188, 37.9781]).",
+    "authorship": {
+      "created_by": {
+        "slug": "pre-audit",
+        "role": "content_agent",
+        "display_name": "Pre-audit bulk import"
+      },
+      "created_at": "2026-04-24T00:00:00Z",
+      "updated_by": {
+        "slug": "pafsa",
+        "role": "content_agent",
+        "display_name": "Pafsa"
+      },
+      "updated_at": "2026-04-25T00:00:00Z",
+      "version": 2,
+      "source_of_record": "manual",
+      "changeset_id": "pafsa-r11-stream-b-bis-2026-04-25"
+    }
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[23.7188375, 37.9777656], [23.7188179, 37.9777592], [23.7187902, 37.9777547], [23.7187635, 37.9777572], [23.7180567, 37.9778555], [23.718, 37.97786298381014], [23.718, 37.97939391339376], [23.7180961, 37.9792832], [23.7181298, 37.9792976], [23.7181871, 37.9793217], [23.7182828, 37.979362], [23.7183401, 37.979386], [23.7183922, 37.9794079], [23.7184193, 37.9793712], [23.7187574, 37.9789197], [23.7188068, 37.9789419], [23.7190201, 37.9790375], [23.7190366, 37.9790449], [23.7191768, 37.9788643], [23.7192769, 37.9789129], [23.7192997, 37.9788831], [23.719513, 37.9789803], [23.7195068, 37.9789888], [23.7197118, 37.9790808], [23.7197793, 37.9789872], [23.7197829, 37.9789822], [23.7199583, 37.978737], [23.7200822, 37.9787911], [23.7201601, 37.978681], [23.7201727, 37.9786628], [23.7200367, 37.9786043], [23.7198824, 37.9785378], [23.7196557, 37.9784402], [23.7196476, 37.9784373], [23.7198133, 37.9781986], [23.7196532, 37.9781281], [23.7189215, 37.9778042], [23.7188375, 37.9777656]]]
+  }
+}
