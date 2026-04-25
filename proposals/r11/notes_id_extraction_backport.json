@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "source": "proposals/r11/notes_id_extraction.md",
+    "date": "2026-04-24",
+    "agent": "pafsa r11 job 1",
+    "verdict_count": {"BACK_PORT": 3, "REJECT": 1}
+  },
+  "sounion-fort": {
+    "pleiades_id": "580086",
+    "_note": "Authority pin = Temple of Poseidon (444-440 BCE); feature = 413/12 BCE fortification enclosing the sanctuary (Thuc. 8.4). Co-located, 98 m drift."
+  },
+  "piraeus-kantharos": {
+    "pleiades_id": "579966"
+  },
+  "laurion-district": {
+    "wikidata_qid": "Q985449"
+  }
+}
