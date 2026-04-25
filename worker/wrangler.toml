@@ -1,0 +1,15 @@
+name = "athens-atlas-worker"
+main = "src/index.ts"
+compatibility_date = "2024-05-29"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Non-secret config — override with .dev.vars or wrangler secret for production
+ATLAS_ORIGIN = "https://panlam85.github.io"
+
+# Secrets — set with: wrangler secret put <NAME>
+# Required secrets (do NOT put real values here):
+#   GITHUB_APP_ID             — numeric App ID (3497714)
+#   GITHUB_APP_PRIVATE_KEY    — full PEM contents from GITHUB APP CREDENTIALS/
+#   GITHUB_APP_INSTALLATION_ID — numeric installation ID (see README)
+#   ATLAS_REPO                — e.g. "panlam85/athens_map"

@@ -120,3 +120,66 @@ Rationale: if editor merges first, every draft emitted mid-migration embeds stal
 For Phase 4, add an optional `geometry_history[]` to `feature.schema.json` to preserve prior coordinates when a move edit lands — required if we ever support drag-move. Spec that in the Phase 4 design doc, not now.
 
 — JonJon
+
+---
+
+## Phase 3 deployment (added 2026-04-24 by Jacobs)
+
+### Worker location
+
+`worker/` at the repo root — a sibling project to `app/`. TypeScript + Cloudflare Workers. JWT signing via `jose` (Workers-compatible; `@octokit/auth-app` is Node-only and was rejected).
+
+### The 4 secrets to populate
+
+Before deploying (or running `wrangler dev`), populate these. Real values are in `GITHUB APP CREDENTIALS/` at the repo root (gitignored).
+
+| Secret name | Description |
+|---|---|
+| `GITHUB_APP_ID` | `3497714` (the registered GitHub App) |
+| `GITHUB_APP_PRIVATE_KEY` | Full PEM contents of the private key |
+| `GITHUB_APP_INSTALLATION_ID` | Numeric installation ID — see below |
+| `ATLAS_REPO` | `panlam85/athens_map` |
+
+**Finding the Installation ID:** go to <https://github.com/settings/installations>, click Configure next to the app installation on `panlam85/athens_map`. The URL becomes `.../installations/<NUMBER>`. That number is `GITHUB_APP_INSTALLATION_ID`.
+
+### Local dev
+
+```bash
+cd worker
+cp .dev.vars.example .dev.vars   # fill in real values
+npm install
+npm run dev                       # starts on http://localhost:8787
+```
+
+Do NOT run `wrangler dev` if it prompts for Cloudflare login — use `npm run typecheck && npm test` to verify correctness without deploying.
+
+### Deploy command
+
+```bash
+cd worker
+wrangler secret put GITHUB_APP_PRIVATE_KEY        # paste PEM
+wrangler secret put GITHUB_APP_INSTALLATION_ID    # paste number
+wrangler secret put ATLAS_REPO                    # panlam85/athens_map
+npm run deploy
+```
+
+### Client env var to set on the deployed atlas
+
+After deploying the Worker, set `VITE_PROPOSE_ENDPOINT` in Cloudflare Pages (or your hosting env):
+
+```
+VITE_PROPOSE_ENDPOINT=https://athens-atlas-worker.<subdomain>.workers.dev
+```
+
+The "Open PR" button in the editor is gated on this variable — it is invisible when unset.
+
+### Phase 3.0 vs 3.1 split
+
+**Phase 3.0 (shipped):** The GitHub App acts as the commit author. Commits appear as
+`<editor-handle> via Atlas Editor <editor@dipylon-atlas.local>`. GitHub marks these commits as
+unverified/unknown contributor — expected trade-off. Per-editor identity is captured only by
+the author string in the commit message and PR title.
+
+**Phase 3.1 (deferred):** Per-scholar OAuth. Each editor authenticates with their own GitHub
+account; the PR and commit author become their real GitHub identity. Requires adding an OAuth
+flow to the editor UI and a token-exchange endpoint in the Worker. Out of scope for 3.0.

@@ -1,0 +1,11 @@
+# Copy this file to .dev.vars and fill in real values for local wrangler dev.
+# .dev.vars is gitignored — never commit it.
+# The PEM and IDs come from GITHUB APP CREDENTIALS/ at the repo root.
+
+GITHUB_APP_ID=3497714
+GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
+<paste PEM contents from GITHUB APP CREDENTIALS/*.pem here>
+-----END RSA PRIVATE KEY-----"
+GITHUB_APP_INSTALLATION_ID=<see README for how to find this>
+ATLAS_REPO=panlam85/athens_map
+ATLAS_ORIGIN=http://localhost:5173

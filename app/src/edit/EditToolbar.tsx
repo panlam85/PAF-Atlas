@@ -16,6 +16,7 @@ import { useEditStore } from "./useEditStore";
 import DraftsPanel from "./DraftsPanel";
 import { exportDrafts } from "./exportDrafts";
 import RasterOverlay from "./RasterOverlay";
+import { ProposeButton } from "./ProposeButton";
 
 type EditToolbarProps = {
   /** Installs a one-shot map-click callback for 2-point affine mode. */
@@ -244,6 +245,13 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled 
           >
             Download proposal
           </button>
+          {import.meta.env.VITE_PROPOSE_ENDPOINT && (
+            <ProposeButton
+              pendingDrafts={pendingDrafts}
+              author={author}
+              setAuthor={setAuthor}
+            />
+          )}
           <RasterOverlay
             onMapPickStart={onMapPickStart}
             onMapPickEnd={onMapPickEnd}
