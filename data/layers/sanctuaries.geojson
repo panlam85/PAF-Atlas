@@ -346,10 +346,30 @@
     {
       "type": "Feature",
       "geometry": {
-        "type": "Point",
+        "type": "Polygon",
         "coordinates": [
-          23.225441,
-          38.448329
+          [
+            [
+              23.24812,
+              38.45689
+            ],
+            [
+              23.25386,
+              38.45689
+            ],
+            [
+              23.25386,
+              38.46139
+            ],
+            [
+              23.24812,
+              38.46139
+            ],
+            [
+              23.24812,
+              38.45689
+            ]
+          ]
         ]
       },
       "properties": {
@@ -361,12 +381,15 @@
         "source_ids": [
           "hdt-8-135",
           "paus-periegesis-9-23",
-          "strabo-9-2-34"
+          "strabo-9-2-34",
+          "ducat-1971-ptoion",
+          "osm-2026-r11"
         ],
         "region": "Boeotia",
         "period": "Archaic",
         "name_grc": "Ἀκραιφία / Πτῶιον",
-        "notes": "Oracle of Apollo Ptoios (Hdt. 8.135 — Mardonios's envoy consults it). Archaic period peak; continued Classical. Coord covers the town + sanctuary terrace on Mt. Ptoon. Coord revised 2026-04-24 Round-9 audit: [23.225441, 38.448329] from wikidata:Q38280967 (was [23.24, 38.45]).",
+        "notes": "Oracle of Apollo Ptoios on the W slope of Mt. Ptoon, ~3 km NE of Akraiphia town (Hdt. 8.135 — Mardonios's envoy consults it; Paus. 9.23.6). Polygon = 500 m × 500 m hand-digitized box centred on the 4th c. BCE Temple of Apollo foundations (Pleiades 541078 reprPoint [23.2509939, 38.4591564]; OSM node 4424094401, wikidata Q94522462). Box covers the temple terrace plus the upslope oracle / spring area excavated by the French School (Holleaux 1885; Ducat 1971). Coord revised 2026-04-25 pafsa-r11 stream B-bis: previous coord [23.225441, 38.448329] tracked Akraiphia town centre (wikidata Q38280967), not the sanctuary 3 km to the NE — geometry now correctly identifies the sanctuary district per Pleiades 541078. OSM has no polygon at this scale, hence hand-digitized rectangle.",
+        "wikidata_qid": "Q94522462",
         "authorship": {
           "created_by": {
             "slug": "pafsa",
@@ -374,7 +397,13 @@
             "display_name": "Pafsa"
           },
           "created_at": "2026-04-24T11:23:18Z",
-          "version": 1,
+          "updated_by": {
+            "slug": "pafsa",
+            "role": "content_agent",
+            "display_name": "Pafsa"
+          },
+          "updated_at": "2026-04-25T00:00:00Z",
+          "version": 2,
           "approved_by": [
             {
               "slug": "panlam",
@@ -383,9 +412,8 @@
           ],
           "approved_at": "2026-04-24T11:23:18Z",
           "source_of_record": "manual",
-          "changeset_id": "coord-audit-round9-2026-04-24"
-        },
-        "wikidata_qid": "Q38280967"
+          "changeset_id": "pafsa-r11-stream-b-bis-2026-04-25"
+        }
       }
     },
     {
