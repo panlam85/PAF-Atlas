@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://periklean-athens.local/schema/feature.v0.2.json",
-  "title": "Periklean Athens Feature (v0.2)",
-  "$comment": "v0.2 migration path: (1) `authorship` promoted from optional to REQUIRED; all 83 existing features backfilled via scripts/backfill-authorship.ts with source_of_record='bulk_import'. (2) kind↔geometry.type enforced via allOf/if-then dispatch. The 5 known offenders (sacred-way-attica, ilissos-river, kephissos-river, peisistratid-aqueduct, laurion-district) listed in data/schema/grace-list.json — validator emits WARN not ERROR until Pafsa R10 digitizes them. (3) Optional pleiades_id + wikidata_qid added for R10 back-port of Round-2 verified identifiers. Supersedes feature.schema.json ($id feature.json). (4) v0.3 candidate, opt-in until v0.3 ships: optional properties.reconstructions[] block accepted, with optional components[] entries conforming to reconstruction_component.schema.json (Pafsa RFC at proposals/v0.3/component-epistemic-status-rfc.md). Existing features without reconstructions[] continue to validate unchanged; renderer falls back to feature-level epistemic_status when components[] is empty or absent.",
+  "title": "Periklean Athens Feature (v0.2.1)",
+  "$comment": "v0.2.1 (additive over v0.2; no migration required): (a) kind enum extended with `drain` (LineString, engineered hydraulic conveyance — e.g. the Great Drain of the Agora) and `marsh` (Polygon, e.g. Brexisa, Halai Aixonides salt-flats, Rheitoi outflow). (b) Optional properties added: `engineered: boolean` (supplementary discriminator for hydraulic features), `name_grc_alt: string[]` (ancient name-history, e.g. Empedo→Klepsydra), `precision_band_m: number` (1-σ positional uncertainty halo for working-confidence Point features). (c) `drain` routed to LINEAR dispatch, `marsh` to AREAL dispatch. v0.2 migration path retained: (1) `authorship` promoted from optional to REQUIRED; all 83 existing features backfilled via scripts/backfill-authorship.ts with source_of_record='bulk_import'. (2) kind↔geometry.type enforced via allOf/if-then dispatch. The 5 known offenders (sacred-way-attica, ilissos-river, kephissos-river, peisistratid-aqueduct, laurion-district) listed in data/schema/grace-list.json — validator emits WARN not ERROR until Pafsa R10 digitizes them. (3) Optional pleiades_id + wikidata_qid added for R10 back-port of Round-2 verified identifiers. Supersedes feature.schema.json ($id feature.json). (4) v0.3 candidate, opt-in until v0.3 ships: optional properties.reconstructions[] block accepted, with optional components[] entries conforming to reconstruction_component.schema.json (Pafsa RFC at proposals/v0.3/component-epistemic-status-rfc.md). Existing features without reconstructions[] continue to validate unchanged; renderer falls back to feature-level epistemic_status when components[] is empty or absent.",
   "type": "object",
   "required": ["type", "geometry", "properties"],
   "properties": {
@@ -76,7 +76,9 @@
             "settlement",
             "shrine",
             "street",
-            "tomb"
+            "tomb",
+            "drain",
+            "marsh"
           ]
         },
         "confidence": { "enum": ["high", "medium", "low", "working"] },
@@ -118,6 +120,20 @@
         "vertex_status": {
           "type": "array",
           "items": { "type": "string" }
+        },
+        "engineered": {
+          "$comment": "v0.2.1. Optional. True when the feature is wholly or substantially anthropogenic hydraulic infrastructure. Natural features captured/regraded in antiquity may set this true with a notes explanation. Primary discrimination is by `kind` (drain, aqueduct, fountain); this flag is supplementary metadata.",
+          "type": "boolean"
+        },
+        "name_grc_alt": {
+          "$comment": "v0.2.1. Optional. Ancient Greek alternative names (e.g. Empedo as former name of Klepsydra). Use this instead of duplicating features for name-history.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "precision_band_m": {
+          "$comment": "v0.2.1. Optional. Estimated 1-σ positional uncertainty in metres for Point features whose location is conjectural or working-confidence. Renderer uses this to draw an uncertainty halo.",
+          "type": "number",
+          "minimum": 0
         },
         "reconstructions": {
           "$comment": "v0.3 candidate, opt-in until v0.3 ships. Optional array of competing geometric reconstructions per SCHEMA.md §5. v0.2 only enforces the optional component-level epistemic_status sub-shape; the full Reconstruction validator (geometry, attributed_to, valid_from, supersedes, etc.) lands in v0.3. Existing features without this field continue to validate.",
@@ -187,13 +203,13 @@
   },
   "allOf": [
     {
-      "$comment": "kind→geometry.type dispatch. LINEAR kinds: road, street, aqueduct, wall, river, stream, spring-channel, camera_path. `wall` also permits Polygon (circuit walls may be closed rings).",
+      "$comment": "kind→geometry.type dispatch. LINEAR kinds: road, street, aqueduct, wall, river, stream, spring-channel, drain, camera_path. `wall` also permits Polygon (circuit walls may be closed rings).",
       "if": {
         "properties": {
           "properties": {
             "properties": {
               "kind": {
-                "enum": ["road", "street", "aqueduct", "river", "stream", "spring-channel", "camera_path"]
+                "enum": ["road", "street", "aqueduct", "river", "stream", "spring-channel", "drain", "camera_path"]
               }
             },
             "required": ["kind"]
@@ -233,7 +249,7 @@
       }
     },
     {
-      "$comment": "AREAL kinds: battlefield, confidence_zone, terrain_region, terrain, zone, mining_district, sanctuary_district, quarter, region, cemetery, landscape, quarry. These are extents, not pins.",
+      "$comment": "AREAL kinds: battlefield, confidence_zone, terrain_region, terrain, zone, mining_district, sanctuary_district, quarter, region, cemetery, landscape, quarry, marsh. These are extents, not pins.",
       "if": {
         "properties": {
           "properties": {
@@ -251,7 +267,8 @@
                   "region",
                   "cemetery",
                   "landscape",
-                  "quarry"
+                  "quarry",
+                  "marsh"
                 ]
               }
             },

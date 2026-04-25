@@ -51,9 +51,13 @@
         "divides",
         "fed_by",
         "flows_into",
-        "flows_from"
+        "flows_from",
+        "captured_by",
+        "confluent_with",
+        "discharges_into",
+        "same_as"
       ],
-      "$comment": "Canonical 29-predicate set (Pafsa Round 5). Widened from 23: added above, below, opposite_of, across, flows_into, flows_from."
+      "$comment": "Canonical predicate set. v0 (Pafsa Round 5): 29 predicates; widened from 23 — added above, below, opposite_of, across, flows_into, flows_from. v1 (JonJon hydrology RFC, 2026-04-25): +4 hydraulic/identity predicates — captured_by (natural watercourse intercepted by engineered conveyance, e.g. eridanos→great-drain), confluent_with (natural confluence), discharges_into (river→sea/lake; semantic synonym of flows_into kept distinct for outfalls vs. mid-course tributary joins), same_as (cross-layer identity assertion; pair with disputed:true for contested identifications like Kallirrhoe↔Enneakrounos)."
     },
     "predicate_detail": {
       "type": "string",
@@ -64,6 +68,10 @@
     },
     "qualifier": {
       "type": "string"
+    },
+    "disputed": {
+      "$comment": "JonJon hydrology RFC, 2026-04-25. Optional. Mark `true` when the relation itself is contested in the scholarly literature (e.g. Kallirrhoe↔Enneakrounos same_as under the single-fountain reading vs. distinct features under the two-fountain consensus). Pair with citation_note explaining the dispute.",
+      "type": "boolean"
     },
     "period": {
       "type": "string"
