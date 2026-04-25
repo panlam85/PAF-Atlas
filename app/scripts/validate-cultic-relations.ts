@@ -9,6 +9,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
+// @ts-expect-error — ajv-formats lacks bundled types for the default export under ESM resolution
+import addFormats from "ajv-formats";
 import type { ErrorObject } from "ajv";
 
 type CulticRelation = {
@@ -163,6 +165,7 @@ async function main() {
   const narrativeEntityIds = await collectNarrativeEntityIds(narrativeEntitiesPath);
 
   const ajv = new Ajv2020({ allErrors: true, strict: false });
+  addFormats(ajv);
   const validateRelation = ajv.compile(schema);
 
   let hasErrors = false;

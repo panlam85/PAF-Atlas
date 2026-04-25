@@ -31,6 +31,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const Ajv = require("ajv");
+const addFormats = require("ajv-formats");
 
 const ROOT = process.cwd();
 const LAYERS_DIR = path.join(ROOT, "data", "layers");
@@ -66,6 +67,7 @@ if (!proposal.drafts_version) {
 
 const schema = JSON.parse(await fs.readFile(SCHEMA_PATH, "utf8"));
 const ajv = new Ajv({ allErrors: true });
+addFormats(ajv);
 const validate = ajv.compile(schema);
 
 // ---- Helper: load a layer file --------------------------------------------

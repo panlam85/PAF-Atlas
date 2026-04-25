@@ -1,6 +1,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
+// @ts-expect-error — ajv-formats lacks bundled types for the default export under ESM resolution
+import addFormats from "ajv-formats";
 import type { ErrorObject } from "ajv";
 
 type FeatureCollection = {
@@ -128,6 +130,7 @@ async function main() {
   const sourceRows = parseSourceRowsFromCsv(sourceRegisterCsv);
 
   const ajv = new Ajv2020({ allErrors: true, strict: false });
+  addFormats(ajv);
   // Register the reconstruction_component sub-schema by $id so feature.schema.json
   // can $ref it (v0.3 candidate, opt-in via Reconstruction.components[]).
   const rawComponentSchema = await fs.readFile(componentSchemaPath, "utf8");
