@@ -27,7 +27,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "579966"
       },
       "geometry": {
         "type": "Point",
@@ -139,7 +140,8 @@
           "version": 2,
           "source_of_record": "manual",
           "changeset_id": "pafsa-r11-stream-b-2026-04-24"
-        }
+        },
+        "wikidata_qid": "Q985449"
       },
       "geometry": {
         "type": "Polygon",

@@ -101,7 +101,8 @@
           "version": 1,
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
-        }
+        },
+        "pleiades_id": "579884"
       },
       "geometry": {
         "type": "Point",
@@ -428,7 +429,8 @@
         },
         "candidate_ids": {
           "pleiades_id": "107524051"
-        }
+        },
+        "pleiades_id": "107524051"
       }
     },
     {
