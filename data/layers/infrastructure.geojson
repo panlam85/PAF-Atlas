@@ -64,7 +64,7 @@
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
         },
-        "wikidata_qid": "Q15940472"
+        "wikidata_qid": "Q1133291"
       },
       "geometry": {
         "type": "Point",
@@ -1347,7 +1347,7 @@
           "source_of_record": "manual",
           "changeset_id": "pafsa-r11-stream-b-2026-04-24"
         },
-        "wikidata_qid": "Q16737685"
+        "wikidata_qid": "Q3737100"
       },
       "geometry": {
         "type": "LineString",
@@ -1688,7 +1688,7 @@
           "source_of_record": "bulk_import",
           "changeset_id": "pre-audit-backfill-2026-04-24"
         },
-        "wikidata_qid": "Q1738703"
+        "wikidata_qid": "Q111565756"
       }
     },
     {
