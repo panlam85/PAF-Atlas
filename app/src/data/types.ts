@@ -16,8 +16,7 @@ export type LayerKey =
   | "terrain"
   | "confidence_zones"
   | "roads"
-  | "camera_path"
-  | "camera_path_points_1m";
+  | "camera_path";
 
 export type ThematicLayerKey =
   | "settlements"

@@ -1,5 +1,5 @@
 import type { LayerVisibility, ThematicLayerKey } from "../data/types";
-import { FOCUS_PRESETS } from "../map/MapView";
+import { FOCUS_PRESETS } from "../map/focusPresets";
 
 const labels: Record<ThematicLayerKey, string> = {
   settlements: "Settlements",

@@ -1,26 +1,23 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { FeatureCollection } from "geojson";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { loadLayers } from "./data/loadLayers";
+import { loadLayers, buildFeatureLayerIndex, loadTourPoints } from "./data/loadLayers";
 import { loadSourceRegister } from "./data/sourceRegister";
-import { loadStubs } from "./data/loadRelations";
+import { loadStubs, loadRelations } from "./data/loadRelations";
 import { loadNarrativeEntities } from "./data/loadNarrativeEntities";
 import type { AtlasFeature, LayerVisibility, LayersByKey, SourceRegisterRow } from "./data/types";
-import type { Stub } from "./data/loadRelations";
+import type { Stub, Relation } from "./data/loadRelations";
 import type { NarrativeEntity } from "./data/loadNarrativeEntities";
 import { bearingDegrees, nearestAnchorId } from "./map/camera";
+import type { FocusPreset } from "./map/focusPresets";
+import { FOCUS_PRESETS } from "./map/focusPresets";
 import FeaturePanel from "./ui/FeaturePanel";
 import FeatureDrawer from "./ui/FeatureDrawer";
 import LayerToggle from "./ui/LayerToggle";
 import Legend from "./ui/Legend";
 import StubsPanel from "./ui/StubsPanel";
 import TourControls from "./ui/TourControls";
-import FeatureForm from "./edit/FeatureForm";
-import LineFeatureForm from "./edit/LineFeatureForm";
-import PolygonFeatureForm from "./edit/PolygonFeatureForm";
-import RelationsEditor from "./edit/RelationsEditor";
-import MoveConfirmModal from "./edit/MoveConfirmModal";
-import DeleteConfirmModal from "./edit/DeleteConfirmModal";
 import MovePointLayer from "./edit/MovePointLayer";
 import DrawingLayer from "./edit/DrawingLayer";
 import EditGeometryLayer from "./edit/EditGeometryLayer";
@@ -32,6 +29,18 @@ import type { AddPointDraft, LineDraft, PolygonDraft, DeleteProposalDraft, Targe
 const EditToolbar = lazy(() => import("./edit/EditToolbar"));
 const ReferencePanel = lazy(() => import("./edit/ReferencePanel"));
 const MapView = lazy(() => import("./map/MapView"));
+
+// Lazy-loaded forms — only needed in contribute mode
+const FeatureForm = lazy(() => import("./edit/FeatureForm"));
+const LineFeatureForm = lazy(() => import("./edit/LineFeatureForm"));
+const PolygonFeatureForm = lazy(() => import("./edit/PolygonFeatureForm"));
+const RelationsEditor = lazy(() => import("./edit/RelationsEditor"));
+const MoveConfirmModal = lazy(() => import("./edit/MoveConfirmModal"));
+const DeleteConfirmModal = lazy(() => import("./edit/DeleteConfirmModal"));
+
+// Read once — outside React so no re-reads on re-render.
+const contributeMode =
+  new URLSearchParams(window.location.search).get("contribute") === "1";
 
 const initialVisibility: LayerVisibility = {
   settlements: true,
@@ -47,8 +56,44 @@ const initialVisibility: LayerVisibility = {
   confidence_zones: true
 };
 
+// ---- Error boundary --------------------------------------------------------
+
+type ErrorBoundaryState = { hasError: boolean; message: string };
+
+class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: "" };
+  }
+
+  static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
+    const message =
+      error instanceof Error ? error.message : "Unknown error";
+    return { hasError: true, message };
+  }
+
+  override componentDidCatch(error: unknown, info: { componentStack: string }) {
+    console.error("[ErrorBoundary] Caught render error:", error, info.componentStack);
+  }
+
+  override render() {
+    if (this.state.hasError) {
+      return (
+        <div className="error-boundary-fallback">
+          <p>Something went wrong loading the atlas. Please refresh.</p>
+          <p className="error-boundary-detail">{this.state.message}</p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// ---- App -------------------------------------------------------------------
+
 export default function App() {
   const [layers, setLayers] = useState<LayersByKey | null>(null);
+  const [featureLayerIndex, setFeatureLayerIndex] = useState<Map<string, string>>(new Map());
   const [visibility, setVisibility] = useState<LayerVisibility>(initialVisibility);
   const [sourcesById, setSourcesById] = useState<globalThis.Map<string, SourceRegisterRow>>(
     new globalThis.Map()
@@ -59,10 +104,18 @@ export default function App() {
   const [tourPlaying, setTourPlaying] = useState(false);
   const [tourSpeed, setTourSpeed] = useState(1);
   const [tourStep, setTourStep] = useState(0);
+  const [tourPoints, setTourPoints] = useState<AtlasFeature[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [showMap, setShowMap] = useState(false);
   const [refPanelOpen, setRefPanelOpen] = useState(false);
   const [formDraftId, setFormDraftId] = useState<string | null>(null);
+
+  // Relations and stubs — loaded in App, passed down as props to avoid duplicate fetches.
+  const [relations, setRelations] = useState<Relation[]>([]);
+  const [stubs, setStubs] = useState<Stub[]>([]);
+
+  // Narrative entities (mythic figures, deities) for relations autocomplete
+  const [narrativeEntities, setNarrativeEntities] = useState<NarrativeEntity[]>([]);
 
   // Edit store state
   const editMode = useEditStore((s) => s.mode);
@@ -90,16 +143,7 @@ export default function App() {
   const [snapEnabled, setSnapEnabled] = useState(false);
   const handleSnapToggle = useCallback(() => setSnapEnabled((v) => !v), []);
 
-  // Stubs loaded for relations editor autocomplete
-  const [stubs, setStubs] = useState<Stub[]>([]);
-
-  // Narrative entities (mythic figures, deities) for relations autocomplete
-  const [narrativeEntities, setNarrativeEntities] = useState<NarrativeEntity[]>([]);
-
   // Ref holding the one-shot callback for the 2-point affine map-click picker.
-  // When the 2-point georef UI wants to capture a map click, it installs a
-  // callback here; MapView delivers the click; the callback fires once and
-  // clears itself.
   const controlPointCallbackRef = useRef<((lnglat: [number, number]) => void) | null>(null);
 
   const handleMapPickStart = useCallback((cb: (lnglat: [number, number]) => void) => {
@@ -118,22 +162,36 @@ export default function App() {
     }
   }, []);
 
+  // Critical-path data load — layers + sources
   useEffect(() => {
-    Promise.all([loadLayers(), loadSourceRegister()])
+    const controller = new AbortController();
+
+    Promise.all([loadLayers(controller.signal), loadSourceRegister()])
       .then(([loadedLayers, sourceMap]) => {
         setLayers(loadedLayers);
+        setFeatureLayerIndex(buildFeatureLayerIndex(loadedLayers));
         setSourcesById(sourceMap);
       })
       .catch((loadError) => {
+        if ((loadError as { name?: string }).name === "AbortError") return;
         console.error(loadError);
         setError(loadError instanceof Error ? loadError.message : "Failed loading map data.");
       });
+
+    return () => controller.abort();
+  }, []);
+
+  // Low-priority loads that don't block the map
+  useEffect(() => {
+    loadRelations()
+      .then(setRelations)
+      .catch((err) => console.error("Failed loading relations:", err));
   }, []);
 
   useEffect(() => {
     loadStubs()
       .then(setStubs)
-      .catch((err) => console.error("Failed loading stubs for relations editor:", err));
+      .catch((err) => console.error("Failed loading stubs:", err));
   }, []);
 
   useEffect(() => {
@@ -142,18 +200,29 @@ export default function App() {
       .catch((err) => console.error("Failed loading narrative entities for relations editor:", err));
   }, []);
 
+  // Defer map init to after first idle frame
   useEffect(() => {
-    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
-    if (idle) {
-      const handle = idle(() => setShowMap(true));
-      return () => {
-        const cancelIdle = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-        cancelIdle?.(handle);
-      };
+    window.requestIdleCallback?.(() => setShowMap(true));
+    if (!window.requestIdleCallback) {
+      const timer = window.setTimeout(() => setShowMap(true), 900);
+      return () => window.clearTimeout(timer);
     }
-    const timer = window.setTimeout(() => setShowMap(true), 900);
-    return () => window.clearTimeout(timer);
   }, []);
+
+  // Low-priority tour points fetch — fires after map becomes interactive
+  useEffect(() => {
+    if (!showMap) return;
+    const controller = new AbortController();
+
+    loadTourPoints(controller.signal)
+      .then(setTourPoints)
+      .catch((err) => {
+        if ((err as { name?: string }).name === "AbortError") return;
+        console.warn("Failed loading tour points:", err);
+      });
+
+    return () => controller.abort();
+  }, [showMap]);
 
   // Collect all feature IDs for the "part of" autocomplete in FeatureForm
   const allFeatureIds = useMemo(() => {
@@ -169,7 +238,6 @@ export default function App() {
   }, [layers]);
 
   // Draft features as a GeoJSON FeatureCollection for the map layer
-  // Includes add_point, add_line, and add_polygon drafts for rendering
   const draftFeatureCollection = useMemo((): FeatureCollection => {
     const addPoints = pendingDrafts.filter(
       (d): d is AddPointDraft => d.kind === "add_point"
@@ -202,12 +270,10 @@ export default function App() {
     };
   }, [pendingDrafts]);
 
-  // Propose-delete overlay: collect geometries for pending propose_delete drafts
-  // and for committed features already flagged proposed_delete: true
+  // Propose-delete overlay
   const deleteOverlayCollection = useMemo((): FeatureCollection => {
     const features: FeatureCollection["features"] = [];
 
-    // Build a quick lookup from feature id → feature geometry across all layers
     const featureById = new Map<string, import("geojson").Feature>();
     if (layers) {
       const layerKeys = Object.keys(layers) as Array<keyof LayersByKey>;
@@ -216,7 +282,6 @@ export default function App() {
           if (f.properties?.id) {
             featureById.set(String(f.properties.id), f as import("geojson").Feature);
           }
-          // Committed features already flagged proposed_delete
           if (f.properties?.proposed_delete === true) {
             features.push(f as import("geojson").Feature);
           }
@@ -224,7 +289,6 @@ export default function App() {
       }
     }
 
-    // Pending propose_delete drafts — look up their geometry from layers
     const deleteDrafts = pendingDrafts.filter(
       (d): d is DeleteProposalDraft => d.kind === "propose_delete"
     );
@@ -241,12 +305,10 @@ export default function App() {
     return { type: "FeatureCollection", features };
   }, [pendingDrafts, layers]);
 
-  // Handle add-point click: create draft and open form
-  // Shift+click adds to existing MultiPoint draft instead of creating a new one
+  // Handle add-point click
   const handleAddPointClick = useCallback(
     (lngLat: { lng: number; lat: number }, shiftKey = false) => {
       if (shiftKey && formDraftId) {
-        // Add to existing draft (converts Point → MultiPoint)
         addPointToDraft(formDraftId, lngLat);
       } else {
         const draftId = addDraftPoint(lngLat);
@@ -260,8 +322,12 @@ export default function App() {
   const handleEditPropertiesSelect = useCallback(
     (feature: AtlasFeature | null) => {
       if (!feature) return;
-      // Determine which layer this feature belongs to — use target_layer if present
-      const targetLayer = (feature.properties.target_layer as string | undefined) ?? "settlements";
+      // Use featureLayerIndex for canonical features; fall back to target_layer
+      // (present on drafts), then "settlements" as last resort.
+      const targetLayer =
+        (feature.properties.target_layer as string | undefined) ??
+        featureLayerIndex.get(feature.properties.id) ??
+        "settlements";
       const id = addEditDraft(
         feature.properties.id,
         targetLayer as import("./edit/useEditStore").TargetLayer,
@@ -269,26 +335,13 @@ export default function App() {
       );
       setFormDraftId(id);
     },
-    [addEditDraft]
+    [addEditDraft, featureLayerIndex]
   );
 
   // Open form when selectedDraftId changes externally (e.g. from DraftsPanel)
   useEffect(() => {
     if (selectedDraftId) setFormDraftId(selectedDraftId);
   }, [selectedDraftId]);
-
-  const tourPoints = useMemo(() => {
-    if (!layers) {
-      return [];
-    }
-    return [...layers.camera_path_points_1m.features]
-      .filter((feature) => feature.geometry.type === "Point")
-      .sort(
-        (a, b) =>
-          Number(a.properties.step_m ?? Number.POSITIVE_INFINITY) -
-          Number(b.properties.step_m ?? Number.POSITIVE_INFINITY)
-      );
-  }, [layers]);
 
   // Collect all point features across thematic layers for tour nearest-feature lookup
   const anchors = useMemo(() => {
@@ -323,9 +376,6 @@ export default function App() {
   }, [map, tourPlaying, tourPoints, tourSpeed]);
 
   useEffect(() => {
-    // Only move the camera / hijack selection while the tour is actually playing.
-    // Previously fired on every re-render — caused feature clicks to reset the
-    // view and rotate to the camera-path heading.
     if (!map || !tourPlaying || tourPoints.length === 0) {
       return;
     }
@@ -380,7 +430,6 @@ export default function App() {
       if (editMode === "edit_properties" && feature) {
         handleEditPropertiesSelect(feature);
       } else if (editMode === "move_point" && feature) {
-        // Open move confirmation modal — geometry type must be Point
         if (feature.geometry.type === "Point") {
           setMoveTarget(feature);
         }
@@ -401,7 +450,7 @@ export default function App() {
       addMoveDraft(
         moveTarget.properties.id,
         coords,
-        coords, // initial new position = same; user drags the marker to the new spot
+        coords,
         reason
       );
       setMoveTarget(null);
@@ -413,7 +462,11 @@ export default function App() {
   const handleDeleteConfirm = useCallback(
     (reason: string) => {
       if (!deleteTarget) return;
-      const targetLayer = (deleteTarget.properties.target_layer as string | undefined) ?? "settlements";
+      // Use featureLayerIndex for canonical features; fall back to target_layer then "settlements".
+      const targetLayer =
+        (deleteTarget.properties.target_layer as string | undefined) ??
+        featureLayerIndex.get(deleteTarget.properties.id) ??
+        "settlements";
       addDeleteProposalDraft(
         deleteTarget.properties.id,
         targetLayer as TargetLayer,
@@ -421,7 +474,7 @@ export default function App() {
       );
       setDeleteTarget(null);
     },
-    [deleteTarget, addDeleteProposalDraft]
+    [deleteTarget, addDeleteProposalDraft, featureLayerIndex]
   );
 
   // Called by DrawingLayer when a line drawing is finalized
@@ -442,7 +495,7 @@ export default function App() {
     [addPolygonDraft]
   );
 
-  // Called by DrawingLayer when "Add part" is clicked — extends an existing draft
+  // Called by DrawingLayer when "Add part" is clicked
   const handleAddPart = useCallback(
     (coords: [number, number][], _mode: "draw_line" | "draw_polygon") => {
       const activeDraftId = lineDraftId ?? polygonDraftId;
@@ -453,6 +506,23 @@ export default function App() {
     [addPartToDraft, lineDraftId, polygonDraftId]
   );
 
+  // Focus preset handler — uses map ref to flyTo or fitBounds
+  const handleFocus = useCallback(
+    (presetKey: string) => {
+      if (!map) return;
+      const preset: FocusPreset | undefined =
+        FOCUS_PRESETS[presetKey as keyof typeof FOCUS_PRESETS];
+      if (!preset) return;
+      if (preset.bbox) {
+        const [west, south, east, north] = preset.bbox;
+        map.fitBounds([[west, south], [east, north]], { padding: 40 });
+      } else {
+        map.flyTo({ center: preset.center, zoom: preset.zoom });
+      }
+    },
+    [map]
+  );
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#map-region">
@@ -460,8 +530,15 @@ export default function App() {
       </a>
       <aside className="sidebar">
         <h1>Periklean Athens Atlas</h1>
-        <p className="subtitle">Scholarly interactive map of anchors, infrastructure, and confidence.</p>
-        <LayerToggle visibility={visibility} onChange={setVisibility} />
+        <p className="subtitle">
+          An evidence-graded atlas of Athens and Attica in the 5th century BCE — every wall,
+          sanctuary, and road mapped with its scholarly evidence weight.
+        </p>
+        <LayerToggle
+          visibility={visibility}
+          onChange={setVisibility}
+          onFocus={handleFocus}
+        />
         <Legend />
         <TourControls
           isPlaying={tourPlaying}
@@ -472,145 +549,169 @@ export default function App() {
           onSpeedChange={setTourSpeed}
           onScrub={setTourStep}
         />
-        <StubsPanel sourcesById={sourcesById} />
+        <StubsPanel sourcesById={sourcesById} stubs={stubs} />
         {!selectedFeature && (
           <FeaturePanel
             feature={null}
             sourcesById={sourcesById}
             highlightedAnchorId={highlightedAnchorId}
+            relations={relations}
           />
         )}
         {error && <p className="error">{error}</p>}
+        {!contributeMode && (
+          <a
+            href="?contribute=1"
+            className="contribute-link"
+          >
+            Contribute
+          </a>
+        )}
       </aside>
       <main className="map-shell" id="map-region" tabIndex={-1}>
-        <Suspense fallback={null}>
-          <EditToolbar
-            onMapPickStart={handleMapPickStart}
-            onMapPickEnd={handleMapPickEnd}
-            snapEnabled={snapEnabled}
-            onSnapToggle={handleSnapToggle}
-          />
-        </Suspense>
-        {/* Toggle reference panel */}
-        <button
-          className="ref-panel-toggle"
-          onClick={() => setRefPanelOpen((o) => !o)}
-          aria-label={refPanelOpen ? "Close reference panel" : "Open reference panel"}
-          title="Reference PDF/image panel"
-        >
-          📄
-        </button>
+        {contributeMode && (
+          <Suspense fallback={null}>
+            <EditToolbar
+              onMapPickStart={handleMapPickStart}
+              onMapPickEnd={handleMapPickEnd}
+              snapEnabled={snapEnabled}
+              onSnapToggle={handleSnapToggle}
+            />
+          </Suspense>
+        )}
+        {contributeMode && (
+          <button
+            className="ref-panel-toggle"
+            onClick={() => setRefPanelOpen((o) => !o)}
+            aria-label={refPanelOpen ? "Close reference panel" : "Open reference panel"}
+            title="Reference PDF/image panel"
+          >
+            📄
+          </button>
+        )}
         <div className="map-and-ref">
           {showMap ? (
-            <Suspense fallback={<div className="map-loading">Loading map...</div>}>
-              <MapView
-                layers={layers}
-                visibility={visibility}
-                onFeatureSelect={handleFeatureSelect}
-                onMapReady={setMap}
-                selectedFeatureId={selectedFeature?.properties.id ?? null}
-                highlightedAnchorId={highlightedAnchorId}
-                editMode={editMode}
-                onAddPointClick={handleAddPointClick}
-                draftFeatureCollection={draftFeatureCollection}
-                rasterOverlay={rasterOverlay}
-                onControlPointClick={handleControlPointClick}
-                deleteOverlayCollection={deleteOverlayCollection}
-              />
-            </Suspense>
+            <ErrorBoundary>
+              <Suspense fallback={<div className="map-loading">Loading map...</div>}>
+                <MapView
+                  layers={layers}
+                  visibility={visibility}
+                  onFeatureSelect={handleFeatureSelect}
+                  onMapReady={setMap}
+                  selectedFeatureId={selectedFeature?.properties.id ?? null}
+                  highlightedAnchorId={highlightedAnchorId}
+                  editMode={editMode}
+                  onAddPointClick={handleAddPointClick}
+                  draftFeatureCollection={draftFeatureCollection}
+                  rasterOverlay={rasterOverlay}
+                  onControlPointClick={handleControlPointClick}
+                  deleteOverlayCollection={deleteOverlayCollection}
+                />
+              </Suspense>
+            </ErrorBoundary>
           ) : (
             <div className="map-loading">Preparing map...</div>
           )}
 
-          {/* Phase 4: Move-point markers + dashed displacement lines */}
-          <MovePointLayer map={map} />
+          {contributeMode && <MovePointLayer map={map} />}
 
-          {/* Phase 4: In-progress line/polygon drawing */}
-          <DrawingLayer
-            map={map}
-            editMode={editMode}
-            onLineFinished={handleLineFinished}
-            onPolygonFinished={handlePolygonFinished}
-            snapEnabled={snapEnabled}
-            onAddPart={handleAddPart}
-            activeDraftIdForPart={lineDraftId ?? polygonDraftId}
-          />
+          {contributeMode && (
+            <DrawingLayer
+              map={map}
+              editMode={editMode}
+              onLineFinished={handleLineFinished}
+              onPolygonFinished={handlePolygonFinished}
+              snapEnabled={snapEnabled}
+              onAddPart={handleAddPart}
+              activeDraftIdForPart={lineDraftId ?? polygonDraftId}
+            />
+          )}
 
-          {/* Phase 5: Vertex editing for committed lines/polygons */}
-          <EditGeometryLayer map={map} editMode={editMode} layers={layers} />
+          {contributeMode && (
+            <EditGeometryLayer map={map} editMode={editMode} layers={layers} />
+          )}
 
-          <Suspense fallback={null}>
-            <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
-          </Suspense>
+          {contributeMode && (
+            <Suspense fallback={null}>
+              <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
+            </Suspense>
+          )}
 
           <FeatureDrawer
             feature={selectedFeature}
             sourcesById={sourcesById}
             highlightedAnchorId={highlightedAnchorId}
+            relations={relations}
             onClose={() => setSelectedFeature(null)}
           />
         </div>
 
-        {/* Phase 4: Move confirmation modal */}
-        {moveTarget && (
-          <MoveConfirmModal
-            featureId={moveTarget.properties.id}
-            featureName={moveTarget.properties.name}
-            onConfirm={handleMoveConfirm}
-            onCancel={() => setMoveTarget(null)}
-          />
+        {contributeMode && moveTarget && (
+          <Suspense fallback={null}>
+            <MoveConfirmModal
+              featureId={moveTarget.properties.id}
+              featureName={moveTarget.properties.name}
+              onConfirm={handleMoveConfirm}
+              onCancel={() => setMoveTarget(null)}
+            />
+          </Suspense>
         )}
 
-        {/* Phase 4: Delete proposal confirmation modal */}
-        {deleteTarget && (
-          <DeleteConfirmModal
-            featureId={deleteTarget.properties.id}
-            featureName={deleteTarget.properties.name}
-            onConfirm={handleDeleteConfirm}
-            onCancel={() => setDeleteTarget(null)}
-          />
+        {contributeMode && deleteTarget && (
+          <Suspense fallback={null}>
+            <DeleteConfirmModal
+              featureId={deleteTarget.properties.id}
+              featureName={deleteTarget.properties.name}
+              onConfirm={handleDeleteConfirm}
+              onCancel={() => setDeleteTarget(null)}
+            />
+          </Suspense>
         )}
 
-        {/* Existing add-point / edit-properties form */}
-        {formDraftId && (
-          <FeatureForm
-            mode={editMode === "edit_properties" ? "edit_properties" : "add_point"}
-            draftId={formDraftId}
-            sourcesById={sourcesById}
-            existingFeatureIds={allFeatureIds}
-            onClose={() => setFormDraftId(null)}
-          />
+        {contributeMode && formDraftId && (
+          <Suspense fallback={null}>
+            <FeatureForm
+              mode={editMode === "edit_properties" ? "edit_properties" : "add_point"}
+              draftId={formDraftId}
+              sourcesById={sourcesById}
+              existingFeatureIds={allFeatureIds}
+              onClose={() => setFormDraftId(null)}
+            />
+          </Suspense>
         )}
 
-        {/* Phase 4: Line feature form (opens after drawing finalized) */}
-        {lineDraftId && (
-          <LineFeatureForm
-            draftId={lineDraftId}
-            sourcesById={sourcesById}
-            existingFeatureIds={allFeatureIds}
-            onClose={() => setLineDraftId(null)}
-          />
+        {contributeMode && lineDraftId && (
+          <Suspense fallback={null}>
+            <LineFeatureForm
+              draftId={lineDraftId}
+              sourcesById={sourcesById}
+              existingFeatureIds={allFeatureIds}
+              onClose={() => setLineDraftId(null)}
+            />
+          </Suspense>
         )}
 
-        {/* Phase 4: Polygon feature form (opens after drawing finalized) */}
-        {polygonDraftId && (
-          <PolygonFeatureForm
-            draftId={polygonDraftId}
-            sourcesById={sourcesById}
-            existingFeatureIds={allFeatureIds}
-            onClose={() => setPolygonDraftId(null)}
-          />
+        {contributeMode && polygonDraftId && (
+          <Suspense fallback={null}>
+            <PolygonFeatureForm
+              draftId={polygonDraftId}
+              sourcesById={sourcesById}
+              existingFeatureIds={allFeatureIds}
+              onClose={() => setPolygonDraftId(null)}
+            />
+          </Suspense>
         )}
 
-        {/* Phase 4: Relations editor panel (form-only, no map interaction) */}
-        {editMode === "edit_relations" && (
-          <RelationsEditor
-            sourcesById={sourcesById}
-            layers={layers}
-            stubs={stubs}
-            narrativeEntities={narrativeEntities}
-            selectedFeature={selectedFeature}
-          />
+        {contributeMode && editMode === "edit_relations" && (
+          <Suspense fallback={null}>
+            <RelationsEditor
+              sourcesById={sourcesById}
+              layers={layers}
+              stubs={stubs}
+              narrativeEntities={narrativeEntities}
+              selectedFeature={selectedFeature}
+            />
+          </Suspense>
         )}
       </main>
     </div>

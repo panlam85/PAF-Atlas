@@ -393,8 +393,12 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
         return; // clicking on a vertex — handled by the handle's dragend
       }
 
-      // No active feature — select one
-      const lineLayerIds = ["defense-line", "hydrology-line", "infrastructure-circle", "roads-line",
+      // No active feature — select one.
+      // NOTE: "roads-line" is intentionally excluded. Roads are not yet added to TargetLayer
+      // or LineTargetLayer, so clicking a road would stamp target_layer: "infrastructure" and
+      // ingest would fail to find the road's id in infrastructure.geojson. Enable roads once
+      // "roads" is added to TargetLayer + LineTargetLayer and a roads.geojson layer exists.
+      const lineLayerIds = ["defense-line", "hydrology-line", "infrastructure-circle",
         "terrain-fill", "battlefields-fill"];
       const match = map.queryRenderedFeatures(e.point, { layers: lineLayerIds })[0];
       if (!match) return;
@@ -407,12 +411,12 @@ export default function EditGeometryLayer({ map, editMode, layers }: Props) {
       const featureId = String(match.properties?.id ?? "");
       if (!featureId) return;
 
-      // Determine target layer
+      // Determine target layer.
+      // NOTE: "roads-line" is absent here for the same reason as above — see lineLayerIds comment.
       const layerIdToTargetLayer: Record<string, TargetLayer> = {
         "defense-line": "defense",
         "hydrology-line": "hydrology",
         "infrastructure-circle": "infrastructure",
-        "roads-line": "infrastructure",
         "terrain-fill": "terrain",
         "battlefields-fill": "battlefields"
       };

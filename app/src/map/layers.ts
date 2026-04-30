@@ -274,9 +274,17 @@ const SANCTUARIES_CLUSTER_COUNT_LAYER = "sanctuaries-cluster-count";
 export const DRAFTS_LAYER = "drafts-circle";
 const DRAFTS_SOURCE = "drafts";
 
+/** Cluster layer IDs — exported so MapView can special-case them in click handlers. */
+export const CLUSTER_LAYER_IDS = [
+  SETTLEMENTS_CLUSTER_LAYER,
+  SANCTUARIES_CLUSTER_LAYER
+] as const;
+
 export const interactiveLayerIds = [
   SETTLEMENTS_LAYER,
+  SETTLEMENTS_CLUSTER_LAYER,
   SANCTUARIES_LAYER,
+  SANCTUARIES_CLUSTER_LAYER,
   "culture-circle",
   "defense-circle",
   "defense-line",

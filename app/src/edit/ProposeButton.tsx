@@ -63,11 +63,17 @@ export function ProposeButton({ pendingDrafts, author, setAuthor }: Props) {
 
     setState({ phase: "loading" });
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => {
+      controller.abort();
+    }, 30_000);
+
     try {
       const resp = await fetch(`${endpoint}/api/propose`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(result.payload)
+        body: JSON.stringify(result.payload),
+        signal: controller.signal
       });
 
       if (!resp.ok) {
@@ -80,8 +86,14 @@ export function ProposeButton({ pendingDrafts, author, setAuthor }: Props) {
       const data = await resp.json() as ProposeSuccess;
       setState({ phase: "success", result: data });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Network error";
-      setState({ phase: "error", message: msg });
+      if (err instanceof DOMException && err.name === "AbortError") {
+        setState({ phase: "error", message: "Request timed out — please try again." });
+      } else {
+        const msg = err instanceof Error ? err.message : "Network error";
+        setState({ phase: "error", message: msg });
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

@@ -1312,3 +1312,21 @@ input:focus-visible {
 .form-btn--danger:hover {
   background: #fff2f2;
 }
+
+/* Contribute footer link — subtle, matches sidebar palette */
+.contribute-link {
+  display: block;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.contribute-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}

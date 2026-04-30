@@ -1,21 +1,15 @@
-import { useEffect, useState } from "react";
-import { loadStubs } from "../data/loadRelations";
+import { useState } from "react";
 import type { Stub } from "../data/loadRelations";
 import type { SourceRegisterRow } from "../data/types";
+import { label } from "../data/labels";
 
 type StubsPanelProps = {
   sourcesById: Map<string, SourceRegisterRow>;
+  stubs: Stub[];
 };
 
-export default function StubsPanel({ sourcesById }: StubsPanelProps) {
-  const [stubs, setStubs] = useState<Stub[]>([]);
+export default function StubsPanel({ sourcesById, stubs }: StubsPanelProps) {
   const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    loadStubs()
-      .then(setStubs)
-      .catch((err) => console.error("Failed loading stubs:", err));
-  }, []);
 
   if (stubs.length === 0) return null;
 
@@ -39,11 +33,11 @@ export default function StubsPanel({ sourcesById }: StubsPanelProps) {
               <li key={stub.id} className="stub-card">
                 <strong>{stub.name}</strong>
                 <span className="stub-meta">
-                  {stub.kind}
-                  {stub.confidence && ` · ${stub.confidence}`}
-                  {stub.evidence_level && ` · ${stub.evidence_level}`}
+                  {label(stub.kind)}
+                  {stub.confidence && ` · ${label(stub.confidence)}`}
+                  {stub.evidence_level && ` · ${label(stub.evidence_level)}`}
                 </span>
-                {stub.period && <span className="stub-period">{stub.period}</span>}
+                {stub.period && <span className="stub-period">{label(stub.period)}</span>}
                 {citations.length > 0 && (
                   <ul className="stub-citations">
                     {citations.map((s) => (

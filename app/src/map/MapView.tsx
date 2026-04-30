@@ -7,6 +7,7 @@ import type { EditMode } from "../edit/useEditStore";
 import {
   ensureDraftsLayer,
   interactiveLayerIds,
+  CLUSTER_LAYER_IDS,
   removeDeleteOverlay,
   removeOverlayLayer,
   setHighlightedAnchorFilter,
@@ -17,43 +18,8 @@ import {
 } from "./layers";
 import type { RasterOverlay } from "../edit/useEditStore";
 import { baseStyle } from "./style";
-
-export type FocusPresetKey =
-  | "attica"
-  | "athens_core"
-  | "piraeus"
-  | "laurion"
-  | "marathon"
-  | "greek_mainland"
-  | "aegean";
-
-export type FocusPreset = {
-  center: [number, number];
-  zoom: number;
-  /** Optional bbox [west, south, east, north] for fitBounds-style navigation. */
-  bbox?: [number, number, number, number];
-  label: string;
-};
-
-export const FOCUS_PRESETS: Record<FocusPresetKey, FocusPreset> = {
-  attica: { center: [23.725, 37.975], zoom: 9.5, label: "Attica" },
-  athens_core: { center: [23.723, 37.9745], zoom: 14.2, label: "Athens Core" },
-  piraeus: { center: [23.645, 37.938], zoom: 13.0, label: "Piraeus" },
-  laurion: { center: [24.030, 37.715], zoom: 12.5, label: "Laurion" },
-  marathon: { center: [23.964, 38.153], zoom: 12.0, label: "Marathon" },
-  greek_mainland: {
-    center: [24.0, 38.0],
-    zoom: 6.5,
-    bbox: [20, 35, 28, 41],
-    label: "Greek Mainland"
-  },
-  aegean: {
-    center: [26.0, 37.5],
-    zoom: 6.0,
-    bbox: [22, 34, 30, 41],
-    label: "Aegean"
-  }
-};
+export type { FocusPresetKey, FocusPreset } from "./focusPresets";
+export { FOCUS_PRESETS } from "./focusPresets";
 
 const ATTICA_BBOX: LngLatBoundsLike = [
   [23.40, 37.60],
@@ -203,6 +169,35 @@ export default function MapView({
       // edit_geometry: clicks handled by EditGeometryLayer
       if (currentMode === "edit_geometry") {
         return;
+      }
+
+      // Check for cluster clicks first — expand the cluster instead of opening panel
+      const existingClusterIds = CLUSTER_LAYER_IDS.filter((id) => Boolean(map.getLayer(id)));
+      if (existingClusterIds.length > 0) {
+        const clusterHit = map.queryRenderedFeatures(event.point, { layers: existingClusterIds })[0];
+        if (clusterHit) {
+          const props = clusterHit.properties as Record<string, unknown>;
+          const clusterId = props.cluster_id as number | undefined;
+          const sourceId = (clusterHit.layer as { source?: string }).source ?? "";
+          if (clusterId !== undefined && sourceId) {
+            const source = map.getSource(sourceId) as unknown as {
+              getClusterExpansionZoom?: (
+                id: number,
+                cb: (err: unknown, zoom: number) => void
+              ) => void;
+            };
+            source.getClusterExpansionZoom?.(clusterId, (err, zoom) => {
+              if (err) return;
+              if (clusterHit.geometry.type === "Point") {
+                map.easeTo({
+                  center: clusterHit.geometry.coordinates as [number, number],
+                  zoom
+                });
+              }
+            });
+          }
+          return;
+        }
       }
 
       const layerIds = getExistingInteractiveLayerIds(map);

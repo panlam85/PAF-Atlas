@@ -7,6 +7,8 @@ const srcLayersDir = path.join(repoRoot, "data", "layers");
 const destDir = path.join(appRoot, "public", "data");
 
 async function main() {
+  // Wipe destination first so stale files from old schema versions cannot accumulate.
+  await fs.rm(destDir, { recursive: true, force: true });
   await fs.mkdir(destDir, { recursive: true });
 
   // Copy GeoJSON layers

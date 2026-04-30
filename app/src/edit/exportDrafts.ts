@@ -80,8 +80,16 @@ export function exportDrafts(drafts: DraftFeature[], author: string): ExportResu
 
   // Strict validation of add-line drafts (require ≥2 coords and name)
   for (const draft of lines) {
-    if (draft.geometry.coordinates.length < 2) {
-      allErrors.push(`[${draft._draft_id}] Line must have at least 2 vertices`);
+    const geom = draft.geometry;
+    if (geom.type === "LineString") {
+      if (geom.coordinates.length < 2) {
+        allErrors.push(`[${draft._draft_id}] Line must have at least 2 vertices`);
+      }
+    } else {
+      // MultiLineString: every sub-line must have ≥2 vertices
+      if (!geom.coordinates.every((line) => line.length >= 2)) {
+        allErrors.push(`[${draft._draft_id}] Every sub-line in MultiLineString must have at least 2 vertices`);
+      }
     }
     if (!draft.properties.name) {
       allErrors.push(`[${draft._draft_id}] Line draft requires a name`);
@@ -90,10 +98,18 @@ export function exportDrafts(drafts: DraftFeature[], author: string): ExportResu
 
   // Strict validation of add-polygon drafts (require ≥3 unique coords and name)
   for (const draft of polygons) {
-    const ring = draft.geometry.coordinates[0] ?? [];
-    // ring is closed so effective vertex count = length - 1
-    if (ring.length - 1 < 3) {
-      allErrors.push(`[${draft._draft_id}] Polygon must have at least 3 vertices`);
+    const geom = draft.geometry;
+    if (geom.type === "Polygon") {
+      // Ring is closed so effective vertex count = length - 1
+      const ring = geom.coordinates[0] ?? [];
+      if (ring.length - 1 < 3) {
+        allErrors.push(`[${draft._draft_id}] Polygon must have at least 3 vertices`);
+      }
+    } else {
+      // MultiPolygon: every sub-polygon's exterior ring must have ≥3 unique vertices
+      if (!geom.coordinates.every((poly) => (poly[0]?.length ?? 0) - 1 >= 3)) {
+        allErrors.push(`[${draft._draft_id}] Every sub-polygon in MultiPolygon must have at least 3 vertices`);
+      }
     }
     if (!draft.properties.name) {
       allErrors.push(`[${draft._draft_id}] Polygon draft requires a name`);

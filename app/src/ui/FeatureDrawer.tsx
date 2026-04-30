@@ -16,18 +16,20 @@
 
 import { useEffect, useState } from "react";
 import type { AtlasFeature, SourceRegisterRow } from "../data/types";
+import type { Relation } from "../data/loadRelations";
 import FeaturePanel from "./FeaturePanel";
 
 type Props = {
   feature: AtlasFeature | null;
   sourcesById: Map<string, SourceRegisterRow>;
   highlightedAnchorId: string | null;
+  relations?: Relation[];
   onClose: () => void;
 };
 
 const STORAGE_KEY = "atlas_feature_drawer_collapsed_v1";
 
-export default function FeatureDrawer({ feature, sourcesById, highlightedAnchorId, onClose }: Props) {
+export default function FeatureDrawer({ feature, sourcesById, highlightedAnchorId, relations = [], onClose }: Props) {
   const [collapsed, setCollapsed] = useState<boolean>(
     () => typeof window !== "undefined" && localStorage.getItem(STORAGE_KEY) === "1"
   );
@@ -109,6 +111,7 @@ export default function FeatureDrawer({ feature, sourcesById, highlightedAnchorI
           feature={feature}
           sourcesById={sourcesById}
           highlightedAnchorId={highlightedAnchorId}
+          relations={relations}
           compact
         />
       </div>

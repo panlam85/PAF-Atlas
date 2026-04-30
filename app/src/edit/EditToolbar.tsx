@@ -89,7 +89,7 @@ export default function EditToolbar({ onMapPickStart, onMapPickEnd, snapEnabled 
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [setMode]);
+  }, [setMode, onSnapToggle]);
 
   async function handleDownload() {
     setExportError(null);

@@ -193,12 +193,15 @@ export async function handlePropose(request: Request, env: Env): Promise<Respons
 
     // 3. Create blob with file content
     const fileContent = JSON.stringify(payload, null, 2);
+    // Use TextEncoder for UTF-8 safe base64 encoding (btoa/unescape/encodeURIComponent is deprecated).
+    const fileBytes = new TextEncoder().encode(fileContent);
+    const fileB64 = btoa(Array.from(new Uint8Array(fileBytes)).map(b => String.fromCharCode(b)).join(""));
     const blobData = await ghFetch<GHBlob>(
       `https://api.github.com/repos/${repo}/git/blobs`,
       token,
       {
         method: "POST",
-        body: JSON.stringify({ content: btoa(unescape(encodeURIComponent(fileContent))), encoding: "base64" })
+        body: JSON.stringify({ content: fileB64, encoding: "base64" })
       }
     );
 

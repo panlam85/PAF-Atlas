@@ -261,11 +261,41 @@ const LS_OVERLAY_KEY = "atlas_raster_overlay_v1";
 export const OVERLAY_MAX_BYTES = 20 * 1024 * 1024; // 20 MB
 export const OVERLAY_PERSIST_BYTES = 3.5 * 1024 * 1024; // 3.5 MB
 
+/**
+ * Versioned envelope for atlas_drafts_v1.
+ *
+ * Shape on disk (version 1): { version: 1, payload: DraftFeature[] }
+ * Legacy (version 0): a raw DraftFeature[] array (pre-envelope era)
+ *
+ * Migration rules:
+ *   - Array (legacy v0) → wrap as v1 transparently
+ *   - { version: 1, payload } → use payload
+ *   - Unknown version → discard and warn (prefer data loss to type corruption)
+ */
+interface DraftsEnvelope {
+  version: 1;
+  payload: DraftFeature[];
+}
+
 function loadDrafts(): DraftFeature[] {
   try {
     const raw = localStorage.getItem(LS_DRAFTS_KEY);
     if (!raw) return [];
-    return JSON.parse(raw) as DraftFeature[];
+    const parsed: unknown = JSON.parse(raw);
+    // v0 legacy: raw array
+    if (Array.isArray(parsed)) {
+      return parsed as DraftFeature[];
+    }
+    // v1 envelope
+    if (parsed !== null && typeof parsed === "object" && "version" in parsed) {
+      const env = parsed as DraftsEnvelope;
+      if (env.version === 1 && Array.isArray(env.payload)) {
+        return env.payload;
+      }
+      console.warn(`atlas: atlas_drafts_v1 has unknown version ${String((parsed as Record<string, unknown>).version)}; discarding`);
+      return [];
+    }
+    return [];
   } catch {
     return [];
   }
@@ -273,7 +303,8 @@ function loadDrafts(): DraftFeature[] {
 
 function saveDrafts(drafts: DraftFeature[]): void {
   try {
-    localStorage.setItem(LS_DRAFTS_KEY, JSON.stringify(drafts));
+    const envelope: DraftsEnvelope = { version: 1, payload: drafts };
+    localStorage.setItem(LS_DRAFTS_KEY, JSON.stringify(envelope));
   } catch {
     // QuotaExceededError — drafts stay in memory only
     console.warn("atlas: localStorage quota exceeded; drafts not persisted");
@@ -296,11 +327,40 @@ function saveAuthor(author: string): void {
   }
 }
 
+/**
+ * Versioned envelope for atlas_raster_overlay_v1.
+ *
+ * Shape on disk (version 1): { version: 1, payload: RasterOverlay }
+ * Legacy (version 0): a raw RasterOverlay object (pre-envelope era) — detected
+ *   by absence of a top-level `version` field.
+ *
+ * Migration rules:
+ *   - Object without `version` (legacy v0) → use directly
+ *   - { version: 1, payload } → use payload
+ *   - Unknown version → discard and warn
+ */
+interface OverlayEnvelope {
+  version: 1;
+  payload: RasterOverlay;
+}
+
 function loadOverlay(): RasterOverlay | null {
   try {
     const raw = localStorage.getItem(LS_OVERLAY_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as RasterOverlay;
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed === null || typeof parsed !== "object") return null;
+    const obj = parsed as Record<string, unknown>;
+    // v1 envelope
+    if ("version" in obj) {
+      if (obj.version === 1 && obj.payload && typeof obj.payload === "object") {
+        return obj.payload as RasterOverlay;
+      }
+      console.warn(`atlas: atlas_raster_overlay_v1 has unknown version ${String(obj.version)}; discarding`);
+      return null;
+    }
+    // v0 legacy: raw RasterOverlay object (no version field)
+    return parsed as RasterOverlay;
   } catch {
     return null;
   }
@@ -316,7 +376,8 @@ function saveOverlay(overlay: RasterOverlay | null): void {
     // Larger overlays stay in memory but won't survive a reload.
     const approxBytes = overlay.image_data_url.length * 0.75; // base64 → bytes approx
     if (approxBytes <= OVERLAY_PERSIST_BYTES) {
-      localStorage.setItem(LS_OVERLAY_KEY, JSON.stringify(overlay));
+      const envelope: OverlayEnvelope = { version: 1, payload: overlay };
+      localStorage.setItem(LS_OVERLAY_KEY, JSON.stringify(envelope));
     } else {
       // Remove any stale persisted value; the overlay lives in memory only.
       localStorage.removeItem(LS_OVERLAY_KEY);
@@ -510,7 +571,29 @@ export const useEditStore = create<EditState>((set, get) => ({
       if (d.kind === "add_point") {
         return { ...d, ...(patch as Partial<AddPointDraft>) } as AddPointDraft;
       }
-      return { ...d, ...(patch as Partial<EditPropertiesDraft>) } as EditPropertiesDraft;
+      if (d.kind === "add_line") {
+        // Only merge fields valid for LineDraft: properties, target_layer, geometry
+        const p = patch as Partial<LineDraft>;
+        return {
+          ...d,
+          ...(p.properties !== undefined ? { properties: { ...d.properties, ...p.properties } } : {}),
+          ...(p.target_layer !== undefined ? { target_layer: p.target_layer } : {}),
+          ...(p.geometry !== undefined ? { geometry: p.geometry } : {})
+        } as LineDraft;
+      }
+      if (d.kind === "add_polygon") {
+        // Only merge fields valid for PolygonDraft: properties, target_layer, geometry
+        const p = patch as Partial<PolygonDraft>;
+        return {
+          ...d,
+          ...(p.properties !== undefined ? { properties: { ...d.properties, ...p.properties } } : {}),
+          ...(p.target_layer !== undefined ? { target_layer: p.target_layer } : {}),
+          ...(p.geometry !== undefined ? { geometry: p.geometry } : {})
+        } as PolygonDraft;
+      }
+      // edit_properties, move_point, propose_delete, add_relation, edit_geometry:
+      // spread patch generically — these callers are responsible for correct fields.
+      return { ...d, ...patch } as DraftFeature;
     });
     saveDrafts(updated);
     set({ pendingDrafts: updated });
@@ -742,9 +825,10 @@ export const useEditStore = create<EditState>((set, get) => ({
         : newCoords;
       let newGeom: PolygonDraft["geometry"];
       if (polyDraft.geometry.type === "Polygon") {
+        // Preserve all rings (exterior + any holes) from the source polygon.
         newGeom = {
           type: "MultiPolygon",
-          coordinates: [[polyDraft.geometry.coordinates[0] ?? []], [closed]]
+          coordinates: [polyDraft.geometry.coordinates, [closed]]
         };
       } else {
         newGeom = {
