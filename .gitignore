@@ -41,3 +41,10 @@ coverage/
 
 # misc
 *.tsbuildinfo
+
+# research / large assets — not tracked in git
+RESEARCH/
+SCREENSHOTS /
+tryout.qgz
+.git.backup-pre-filter/
+3D models/
