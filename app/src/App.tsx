@@ -15,7 +15,6 @@ import LayerToggle from "./ui/LayerToggle";
 import Legend from "./ui/Legend";
 import StubsPanel from "./ui/StubsPanel";
 import TourControls from "./ui/TourControls";
-import EditToolbar from "./edit/EditToolbar";
 import FeatureForm from "./edit/FeatureForm";
 import LineFeatureForm from "./edit/LineFeatureForm";
 import PolygonFeatureForm from "./edit/PolygonFeatureForm";
@@ -25,10 +24,13 @@ import DeleteConfirmModal from "./edit/DeleteConfirmModal";
 import MovePointLayer from "./edit/MovePointLayer";
 import DrawingLayer from "./edit/DrawingLayer";
 import EditGeometryLayer from "./edit/EditGeometryLayer";
-import ReferencePanel from "./edit/ReferencePanel";
 import { useEditStore } from "./edit/useEditStore";
 import type { AddPointDraft, LineDraft, PolygonDraft, DeleteProposalDraft, TargetLayer, LineTargetLayer, PolygonTargetLayer } from "./edit/useEditStore";
 
+// Lazy-loaded to defer pdfjs-dist (~2.2 MB worker + core) until first use.
+// EditToolbar pulls in RasterOverlayUploader → pdfjs; ReferencePanel imports pdfjs directly.
+const EditToolbar = lazy(() => import("./edit/EditToolbar"));
+const ReferencePanel = lazy(() => import("./edit/ReferencePanel"));
 const MapView = lazy(() => import("./map/MapView"));
 
 const initialVisibility: LayerVisibility = {
@@ -481,12 +483,14 @@ export default function App() {
         {error && <p className="error">{error}</p>}
       </aside>
       <main className="map-shell" id="map-region" tabIndex={-1}>
-        <EditToolbar
-          onMapPickStart={handleMapPickStart}
-          onMapPickEnd={handleMapPickEnd}
-          snapEnabled={snapEnabled}
-          onSnapToggle={handleSnapToggle}
-        />
+        <Suspense fallback={null}>
+          <EditToolbar
+            onMapPickStart={handleMapPickStart}
+            onMapPickEnd={handleMapPickEnd}
+            snapEnabled={snapEnabled}
+            onSnapToggle={handleSnapToggle}
+          />
+        </Suspense>
         {/* Toggle reference panel */}
         <button
           className="ref-panel-toggle"
@@ -535,7 +539,9 @@ export default function App() {
           {/* Phase 5: Vertex editing for committed lines/polygons */}
           <EditGeometryLayer map={map} editMode={editMode} layers={layers} />
 
-          <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
+          <Suspense fallback={null}>
+            <ReferencePanel open={refPanelOpen} onClose={() => setRefPanelOpen(false)} />
+          </Suspense>
 
           <FeatureDrawer
             feature={selectedFeature}
