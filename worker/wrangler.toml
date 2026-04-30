@@ -5,7 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Non-secret config — override with .dev.vars or wrangler secret for production
-ATLAS_ORIGIN = "https://panlam85.github.io"
+ATLAS_ORIGIN = "https://periklean-athens-atlas.pages.dev"
 
 # Secrets — set with: wrangler secret put <NAME>
 # Required secrets (do NOT put real values here):

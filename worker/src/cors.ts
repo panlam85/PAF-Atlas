@@ -2,7 +2,8 @@
  * cors.ts — CORS helpers for the Atlas Worker.
  *
  * Allowed origins:
- *   - ATLAS_ORIGIN env var (production deployed atlas)
+ *   - ATLAS_ORIGIN env var — one origin or comma-separated list
+ *     e.g. "https://periklean-athens-atlas.pages.dev,https://example.com"
  *   - http://localhost:5173  (Vite dev)
  *   - http://127.0.0.1:5173 (Vite dev — some browsers treat differently)
  *   - http://localhost:4173  (Vite preview)
@@ -22,7 +23,10 @@ export function getAllowedOrigin(
 ): string | null {
   if (!requestOrigin) return null;
   if (DEV_ORIGINS.has(requestOrigin)) return requestOrigin;
-  if (atlasOrigin && requestOrigin === atlasOrigin) return requestOrigin;
+  if (atlasOrigin) {
+    const allowed = new Set(atlasOrigin.split(",").map(s => s.trim()).filter(Boolean));
+    if (allowed.has(requestOrigin)) return requestOrigin;
+  }
   return null;
 }
 

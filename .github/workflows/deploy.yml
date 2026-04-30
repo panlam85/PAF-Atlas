@@ -1,0 +1,80 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── App: validate + build + deploy to Cloudflare Pages ──────────────────────
+  deploy-app:
+    name: App → Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: app
+
+      - name: Validate data + build
+        run: npm run build
+        working-directory: app
+        env:
+          VITE_PROPOSE_ENDPOINT: ${{ secrets.VITE_PROPOSE_ENDPOINT }}
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=periklean-athens-atlas
+          workingDirectory: app
+        # Only deploy on push to main, not on PRs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+  # ── Worker: typecheck + test + deploy ───────────────────────────────────────
+  deploy-worker:
+    name: Worker → Cloudflare Workers
+    runs-on: ubuntu-latest
+    # Only deploy worker if its source changed
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: worker
+
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: worker
+
+      - name: Test
+        run: npm test
+        working-directory: worker
+
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          workingDirectory: worker
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
