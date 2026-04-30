@@ -17,6 +17,30 @@ export const confidenceOpacity: unknown[] = [
   0.5
 ];
 
+/**
+ * Period-dimming factor for the default (Periklean-focus) view.
+ *
+ * Periklean_5C_BCE and Classical features render at full weight.
+ * Features with no period field (null / absent) are treated as in-scope.
+ * Everything else (Hellenistic, Roman, Archaic, Late_Classical_4C_BCE, …)
+ * is de-emphasised to 60% of whatever the base opacity would be.
+ *
+ * Cluster layers (settlements, sanctuaries cluster circles + count symbols)
+ * aggregate across periods and are intentionally left untouched.
+ */
+const periodFactor: unknown[] = [
+  "case",
+  ["==", ["get", "period"], "Periklean_5C_BCE"], 1.0,
+  ["==", ["get", "period"], "Classical"], 1.0,
+  ["!", ["has", "period"]], 1.0,
+  0.6
+];
+
+/** Multiply any opacity expression (or literal) by the period-dimming factor. */
+function withPeriodDimming(base: unknown): unknown[] {
+  return ["*", periodFactor, base];
+}
+
 const confidenceZoneColor: unknown[] = [
   "match",
   ["get", "kind"],
@@ -47,7 +71,7 @@ const layerConfigs: LayerConfig[] = [
     type: "fill",
     paint: {
       "fill-color": "#e8e2d3",
-      "fill-opacity": confidenceOpacity
+      "fill-opacity": withPeriodDimming(confidenceOpacity)
     }
   },
   {
@@ -60,7 +84,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "circle-color": "#c8b87a",
       "circle-radius": 5,
-      "circle-opacity": confidenceOpacity,
+      "circle-opacity": withPeriodDimming(confidenceOpacity),
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 1
     }
@@ -72,7 +96,7 @@ const layerConfigs: LayerConfig[] = [
     type: "fill",
     paint: {
       "fill-color": confidenceZoneColor,
-      "fill-opacity": 0.2
+      "fill-opacity": withPeriodDimming(0.2)
     }
   },
   {
@@ -84,7 +108,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "line-color": "#4a7fb0",
       "line-width": 2,
-      "line-opacity": confidenceOpacity
+      "line-opacity": withPeriodDimming(confidenceOpacity)
     }
   },
   {
@@ -99,7 +123,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "circle-color": "#4a7fb0",
       "circle-radius": 5,
-      "circle-opacity": confidenceOpacity,
+      "circle-opacity": withPeriodDimming(confidenceOpacity),
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 1.5
     }
@@ -112,7 +136,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "line-color": "#b08a5a",
       "line-width": 2,
-      "line-opacity": confidenceOpacity
+      "line-opacity": withPeriodDimming(confidenceOpacity)
     }
   },
   {
@@ -125,7 +149,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "circle-color": "#6b4423",
       "circle-radius": 7,
-      "circle-opacity": confidenceOpacity,
+      "circle-opacity": withPeriodDimming(confidenceOpacity),
       "circle-stroke-color": "#d4b896",
       "circle-stroke-width": 2
     }
@@ -139,7 +163,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "line-color": "#6b4423",
       "line-width": 3,
-      "line-opacity": confidenceOpacity,
+      "line-opacity": withPeriodDimming(confidenceOpacity),
       // MapLibre does not allow data expressions in line-dasharray; static pattern only.
       "line-dasharray": [2, 2]
     }
@@ -153,7 +177,7 @@ const layerConfigs: LayerConfig[] = [
     filter: ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false],
     paint: {
       "fill-color": "#7a5c8a",
-      "fill-opacity": 0.2
+      "fill-opacity": withPeriodDimming(0.2)
     }
   },
   {
@@ -165,7 +189,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "circle-color": "#7a5c8a",
       "circle-radius": 6,
-      "circle-opacity": confidenceOpacity,
+      "circle-opacity": withPeriodDimming(confidenceOpacity),
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 1.5
     }
@@ -179,7 +203,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "circle-color": "#8a7a3a",
       "circle-radius": 6,
-      "circle-opacity": confidenceOpacity,
+      "circle-opacity": withPeriodDimming(confidenceOpacity),
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 1.5
     }
@@ -194,7 +218,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "line-color": "#7a5f3a",
       "line-width": 2,
-      "line-opacity": confidenceOpacity,
+      "line-opacity": withPeriodDimming(confidenceOpacity),
       "line-dasharray": [4, 3]
     }
   },
@@ -206,7 +230,7 @@ const layerConfigs: LayerConfig[] = [
     paint: {
       "circle-color": "#b8860b",
       "circle-radius": 6,
-      "circle-opacity": confidenceOpacity,
+      "circle-opacity": withPeriodDimming(confidenceOpacity),
       "circle-stroke-color": "#ffffff",
       "circle-stroke-width": 1.5
     }
@@ -218,7 +242,7 @@ const layerConfigs: LayerConfig[] = [
     type: "fill",
     paint: {
       "fill-color": "#c04040",
-      "fill-opacity": 0.25
+      "fill-opacity": withPeriodDimming(0.25)
     }
   },
   {
@@ -345,7 +369,7 @@ function ensureSettlementsLayers(map: Map) {
       paint: {
         "circle-color": "#a8322c",
         "circle-radius": 6,
-        "circle-opacity": confidenceOpacity,
+        "circle-opacity": withPeriodDimming(confidenceOpacity),
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": 1.5
       }
@@ -398,7 +422,7 @@ function ensureSanctuariesLayers(map: Map) {
       filter: ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false],
       paint: {
         "fill-color": "#c9963a",
-        "fill-opacity": 0.2,
+        "fill-opacity": withPeriodDimming(0.2),
         "fill-outline-color": "#d4a843"
       }
     } as never);
@@ -414,7 +438,7 @@ function ensureSanctuariesLayers(map: Map) {
       paint: {
         "circle-color": "#d4a843",
         "circle-radius": 7,
-        "circle-opacity": confidenceOpacity,
+        "circle-opacity": withPeriodDimming(confidenceOpacity),
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": 1.5
       }

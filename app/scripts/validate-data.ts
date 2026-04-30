@@ -298,6 +298,26 @@ async function main() {
           `WARN ${layerFile}#${index} (${featureId}): region "${featureRegion}" is outside Attic-9 — period field required\n`
         );
       }
+
+      // Warn when a Hellenistic feature sits inside Attica-9 (or has no region,
+      // implying Attic scope). Author must document the structural reason in notes.
+      // Suppressed if notes already contains the string "Hellenistic".
+      if (featurePeriod === "Hellenistic") {
+        const insideAttica9 =
+          !featureRegion ||
+          (typeof featureRegion === "string" && ATTIC_9_REGIONS.has(featureRegion));
+        if (insideAttica9) {
+          const featureNotes = feature.properties?.notes;
+          const suppressed =
+            typeof featureNotes === "string" && featureNotes.includes("Hellenistic");
+          if (!suppressed) {
+            const featureId = String(feature.properties?.id ?? `index-${index}`);
+            process.stderr.write(
+              `WARN ${layerFile}#${index} (${featureId}): period "Hellenistic" inside Attic-9 scope — add a notes entry explaining the structural reason (e.g. "structure post-dates 323 BCE but occupies Periklean platform"). Suppress by including "Hellenistic" in the notes field.\n`
+            );
+          }
+        }
+      }
     });
   }
 
@@ -358,6 +378,25 @@ async function main() {
           process.stderr.write(
             `WARN ${stubFile}#${index} (${stubId}): region "${String(stubRegion)}" is outside Attic-9 — period field required\n`
           );
+        }
+
+        // Warn when a Hellenistic stub sits inside Attica-9 (or has no region).
+        // Suppressed if notes already contains the string "Hellenistic".
+        if (stubPeriod === "Hellenistic") {
+          const insideAttica9 =
+            !stubRegion ||
+            (typeof stubRegion === "string" && ATTIC_9_REGIONS.has(stubRegion));
+          if (insideAttica9) {
+            const stubNotes = stubRecord.notes;
+            const suppressed =
+              typeof stubNotes === "string" && stubNotes.includes("Hellenistic");
+            if (!suppressed) {
+              const stubId = String(stubRecord.id ?? `index-${index}`);
+              process.stderr.write(
+                `WARN ${stubFile}#${index} (${stubId}): period "Hellenistic" inside Attic-9 scope — add a notes entry explaining the structural reason (e.g. "structure post-dates 323 BCE but occupies Periklean platform"). Suppress by including "Hellenistic" in the notes field.\n`
+              );
+            }
+          }
         }
       });
     }
